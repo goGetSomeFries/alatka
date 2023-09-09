@@ -1,0 +1,7 @@
+alatka:
+  upstream:
+    socket:
+      enabled: true
+      port: 10000
+  downstream:
+    http:
