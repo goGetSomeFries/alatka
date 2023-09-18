@@ -3,5 +3,7 @@ alatka:
     socket:
       enabled: true
       port: 10000
+      connectTimeout: 1000
+      readTimeout: 3000
   downstream:
     http:

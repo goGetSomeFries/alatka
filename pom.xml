@@ -17,12 +17,8 @@
     <modules>
         <module>alatka-parsed</module>
         <module>alatka-gateway</module>
+        <module>alatka-gateway-socket-spring-boot-starter</module>
     </modules>
-
-    <properties>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
-    </properties>
 
     <repositories>
         <repository>
