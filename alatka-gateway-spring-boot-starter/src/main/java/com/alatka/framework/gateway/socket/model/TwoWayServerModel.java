@@ -2,7 +2,7 @@ package com.alatka.framework.gateway.socket.model;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@ConfigurationProperties("alatka.upstream.socket")
+@ConfigurationProperties("alatka.gateway.upstream.socket")
 public class TwoWayServerModel {
 
     private Boolean enabled;

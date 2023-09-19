@@ -1,9 +1,38 @@
 alatka:
-  upstream:
-    socket:
-      enabled: true
-      port: 10000
-      connectTimeout: 1000
-      readTimeout: 3000
-  downstream:
-    http:
+  gateway:
+    routes:
+      - id: 1
+        upstream:
+          socket:
+            enabled: true
+            port: 10000
+            connectTimeout: 1000
+            readTimeout: 3000
+            serializer: null
+            deserializer:
+            bytesMessageMapper:
+          proccessor:
+            - 123
+            - 234
+            - 345
+        downstream:
+          http:
+      - id: 2
+        upstream:
+          socket:
+            enabled: true
+            port: 9999
+            connectTimeout: 1000
+            readTimeout: 3000
+            serializer: null
+            deserializer:
+            bytesMessageMapper:
+          proccessor:
+            - 123
+            - 234
+            - 345
+        downstream:
+          http:
+    default:
+      connectTimeout:
+      readTimeout:
