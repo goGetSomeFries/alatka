@@ -17,8 +17,19 @@
     <modules>
         <module>alatka-parsed</module>
         <module>alatka-gateway</module>
-        <module>alatka-gateway-socket-spring-boot-starter</module>
+        <module>alatka-gateway-spring-boot-starter</module>
+        <module>alatka-tool</module>
     </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.alatka.framework</groupId>
+                <artifactId>alatka-tool</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <repositories>
         <repository>

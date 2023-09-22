@@ -1,0 +1,29 @@
+alatka.gateway:
+  routes:
+    - id: 1
+      upstream:
+        socket:
+          enabled: true
+          type: TWO_WAY
+          port: 10000
+          usingNio: false
+          connectTimeout: 1000
+          readTimeout: 3000
+          serializer: null
+          deserializer:
+          bytesMessageMapper:
+      proccessor:
+        - 123
+        - 234
+        - 345
+      downstream:
+        http:
+  common:
+    connectTimeout:
+    readTimeout:
+    taskExecutor:
+      corePoolSize:
+      maxPoolSize:
+      queueCapacity:
+      keepAliveSeconds:
+      threadNamePrefix:

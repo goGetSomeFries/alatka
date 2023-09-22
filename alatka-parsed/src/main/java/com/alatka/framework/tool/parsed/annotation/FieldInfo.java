@@ -1,6 +1,6 @@
-package com.alatka.framework.parsed.annotation;
+package com.alatka.framework.tool.parsed.annotation;
 
-import com.alatka.framework.parsed.context.FieldMeta;
+import com.alatka.framework.tool.parsed.context.FieldMeta;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
