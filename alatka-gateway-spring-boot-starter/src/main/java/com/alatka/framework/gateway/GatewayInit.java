@@ -56,16 +56,6 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
     }
 
     private void registerTcpConnectionFactoryFactoryBean(String id, SocketModel model) {
-        BeanDefinitionBuilder beanDefinitionBuilder = BeanDefinitionBuilder
-                .genericBeanDefinition(TcpConnectionFactoryFactoryBean.class, TcpConnectionFactoryFactoryBean::new)
-                .addPropertyValue("type", "server")
-                .addPropertyValue("port", model.getPort())
-                .addPropertyValue("connectTimeout", model.getConnectTimeout() / 1000)
-                .addPropertyValue("soTimeout", model.getReadTimeout())
-                .addPropertyValue("usingNio", model.getUsingNio())
-                .addPropertyValue("soKeepAlive", null)
-                .addPropertyValue("singleUse", null);
-        this.registry.registerBeanDefinition("", beanDefinitionBuilder.getBeanDefinition());
 
     }
 
@@ -97,7 +87,7 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
                 .map(ClassPathResource::new)
                 .filter(ClassPathResource::exists)
                 .findFirst()
-                .orElseThrow(() -> new FileSystemNotFoundException(CONFIG_FILE_NAME_SUFFIX + "配置文件未找到"));
+                .orElseThrow(() -> new FileSystemNotFoundException(CONFIG_FILE_NAME_PREFIX + "配置文件未找到"));
     }
 
     private String[] getProfiles() {

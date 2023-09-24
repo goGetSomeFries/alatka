@@ -9,18 +9,19 @@ alatka.gateway:
           usingNio: false
           connectTimeout: 1000
           readTimeout: 3000
-          serializer: null
-          deserializer:
+          serializer: byteArrayCrLfSerializer
+          deserializer: byteArrayCrLfSerializer
           bytesMessageMapper:
-      proccessor:
+      processor:
         - 123
         - 234
         - 345
       downstream:
         http:
   common:
-    connectTimeout:
-    readTimeout:
+    serializer:
+      byteArraySingleTerminatorSerializer:
+        terminator: 125
     taskExecutor:
       corePoolSize:
       maxPoolSize:

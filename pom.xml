@@ -17,6 +17,7 @@
     <modules>
         <module>alatka-parsed</module>
         <module>alatka-gateway</module>
+        <module>alatka-temp</module>
         <module>alatka-gateway-spring-boot-starter</module>
         <module>alatka-tool</module>
     </modules>
