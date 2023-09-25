@@ -4,13 +4,11 @@ import com.alatka.framework.gateway.model.*;
 import com.alatka.framework.tool.YamlUtil;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
-import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProcessor;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.integration.ip.config.TcpConnectionFactoryFactoryBean;
 
 import java.io.File;
 import java.io.IOException;
@@ -44,10 +42,6 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
     private void registerUpstream(UpstreamModel model) {
         SocketModel socketModel = model.getSocket();
         if (socketModel.getEnabled()) {
-            if (socketModel.getType() == SocketModel.Type.TWO_WAY) {
-            } else if (socketModel.getType() == SocketModel.Type.ONE_WAY) {
-
-            }
         }
     }
 

@@ -4,11 +4,18 @@ alatka.gateway:
       upstream:
         socket:
           enabled: true
-          type: TWO_WAY
+          socketType: TWO_WAY
           port: 10000
+          backlog:
+          singleUse:
+          soKeepAlive:
+          soLinger:
           usingNio: false
+          usingDirectBuffers:
           connectTimeout: 1000
           readTimeout: 3000
+          soReceiveBufferSize:
+          soSendBufferSize:
           serializer: byteArrayCrLfSerializer
           deserializer: byteArrayCrLfSerializer
           bytesMessageMapper:

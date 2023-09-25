@@ -1,5 +1,6 @@
 package com.alatka.framework.gateway.register;
 
+import com.alatka.framework.tool.Validator;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 
@@ -12,10 +13,12 @@ public abstract class BeanDefinitionRegister<T> {
     }
 
     public String register(String beanNamePrefix, T param, boolean custom) {
-        BeanDefinition beanDefinition = doRegister(param);
+        Validator.validateByException(param);
 
+        BeanDefinition beanDefinition = doRegister(param);
         String beanName = custom ? beanNamePrefix :
                 beanNamePrefix == null ? beanName() : beanNamePrefix.concat(beanName());
+
         registry.registerBeanDefinition(beanName, beanDefinition);
         return beanName;
     }

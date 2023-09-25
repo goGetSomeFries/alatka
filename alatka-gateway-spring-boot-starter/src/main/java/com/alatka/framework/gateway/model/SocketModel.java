@@ -1,19 +1,46 @@
 package com.alatka.framework.gateway.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import javax.validation.constraints.Max;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+
 public class SocketModel {
 
     private String id;
-    private Boolean enabled;
-    private Type type;
+    private Boolean enabled = true;
+    @NotNull
+    private SocketType socketType;
+    @NotNull
+    @JsonIgnore
+    private Boolean server;
+    private String host;
+    @Min(0)
+    @Max(65535)
     private Integer port;
     private Boolean usingNio;
+    private Boolean usingDirectBuffers;
+    private Boolean singleUse;
+    // socket参数
+    private Integer backlog;
+    private Boolean soKeepAlive;
+    private Integer soLinger;
     private Integer connectTimeout;
     private Integer readTimeout;
+    private Integer soReceiveBufferSize;
+    private Integer soSendBufferSize;
+    private Boolean soTcpNoDelay;
+
+    @NotEmpty
     private String serializer;
+    @NotEmpty
     private String deserializer;
+    @NotEmpty
     private String bytesMessageMapper;
 
-    public static enum Type {
+    public static enum SocketType {
         ONE_WAY, TWO_WAY
     }
 
@@ -33,20 +60,28 @@ public class SocketModel {
         this.enabled = enabled;
     }
 
-    public Boolean getUsingNio() {
-        return usingNio;
+    public SocketType getSocketType() {
+        return socketType;
     }
 
-    public void setUsingNio(Boolean usingNio) {
-        this.usingNio = usingNio;
+    public void setSocketType(SocketType socketType) {
+        this.socketType = socketType;
     }
 
-    public Type getType() {
-        return type;
+    public Boolean getServer() {
+        return server;
     }
 
-    public void setType(Type type) {
-        this.type = type;
+    public void setServer(Boolean server) {
+        this.server = server;
+    }
+
+    public String getHost() {
+        return host;
+    }
+
+    public void setHost(String host) {
+        this.host = host;
     }
 
     public Integer getPort() {
@@ -55,6 +90,54 @@ public class SocketModel {
 
     public void setPort(Integer port) {
         this.port = port;
+    }
+
+    public Boolean getUsingNio() {
+        return usingNio;
+    }
+
+    public void setUsingNio(Boolean usingNio) {
+        this.usingNio = usingNio;
+    }
+
+    public Boolean getUsingDirectBuffers() {
+        return usingDirectBuffers;
+    }
+
+    public void setUsingDirectBuffers(Boolean usingDirectBuffers) {
+        this.usingDirectBuffers = usingDirectBuffers;
+    }
+
+    public Boolean getSingleUse() {
+        return singleUse;
+    }
+
+    public void setSingleUse(Boolean singleUse) {
+        this.singleUse = singleUse;
+    }
+
+    public Integer getBacklog() {
+        return backlog;
+    }
+
+    public void setBacklog(Integer backlog) {
+        this.backlog = backlog;
+    }
+
+    public Boolean getSoKeepAlive() {
+        return soKeepAlive;
+    }
+
+    public void setSoKeepAlive(Boolean soKeepAlive) {
+        this.soKeepAlive = soKeepAlive;
+    }
+
+    public Integer getSoLinger() {
+        return soLinger;
+    }
+
+    public void setSoLinger(Integer soLinger) {
+        this.soLinger = soLinger;
     }
 
     public Integer getConnectTimeout() {
@@ -71,6 +154,30 @@ public class SocketModel {
 
     public void setReadTimeout(Integer readTimeout) {
         this.readTimeout = readTimeout;
+    }
+
+    public Integer getSoReceiveBufferSize() {
+        return soReceiveBufferSize;
+    }
+
+    public void setSoReceiveBufferSize(Integer soReceiveBufferSize) {
+        this.soReceiveBufferSize = soReceiveBufferSize;
+    }
+
+    public Integer getSoSendBufferSize() {
+        return soSendBufferSize;
+    }
+
+    public void setSoSendBufferSize(Integer soSendBufferSize) {
+        this.soSendBufferSize = soSendBufferSize;
+    }
+
+    public Boolean getSoTcpNoDelay() {
+        return soTcpNoDelay;
+    }
+
+    public void setSoTcpNoDelay(Boolean soTcpNoDelay) {
+        this.soTcpNoDelay = soTcpNoDelay;
     }
 
     public String getSerializer() {
