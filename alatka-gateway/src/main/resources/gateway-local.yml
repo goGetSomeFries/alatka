@@ -1,6 +1,6 @@
 alatka.gateway:
   routes:
-    - id: 1
+    - id: test1
       upstream:
         socket:
           enabled: true
@@ -18,11 +18,9 @@ alatka.gateway:
           soSendBufferSize:
           serializer: byteArrayCrLfSerializer
           deserializer: byteArrayCrLfSerializer
-          bytesMessageMapper:
+          tcpMessageMapper: passThroughTcpMessageMapper
+          taskExecutor:
       processor:
-        - 123
-        - 234
-        - 345
       downstream:
         http:
   common:

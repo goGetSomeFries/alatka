@@ -1,5 +1,6 @@
 package com.alatka.framework.gateway;
 
+import com.alatka.framework.gateway.config.BeanDefinitionRegisterConfig;
 import com.alatka.framework.gateway.config.SerializerConfig;
 import com.alatka.framework.gateway.model.GatewayModel;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
@@ -8,6 +9,6 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @EnableConfigurationProperties(GatewayModel.class)
-@ImportAutoConfiguration(SerializerConfig.class)
+@ImportAutoConfiguration({SerializerConfig.class, BeanDefinitionRegisterConfig.class})
 public class AutoConfiguration {
 }

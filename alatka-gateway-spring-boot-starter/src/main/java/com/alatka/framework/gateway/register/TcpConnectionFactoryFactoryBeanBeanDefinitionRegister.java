@@ -1,34 +1,52 @@
 package com.alatka.framework.gateway.register;
 
 import com.alatka.framework.gateway.model.SocketModel;
-import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
+import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.integration.ip.config.TcpConnectionFactoryFactoryBean;
 import org.springframework.util.StringUtils;
 
 public class TcpConnectionFactoryFactoryBeanBeanDefinitionRegister extends BeanDefinitionRegister<SocketModel> {
+
+    public TcpConnectionFactoryFactoryBeanBeanDefinitionRegister() {
+        super();
+    }
+
+    public TcpConnectionFactoryFactoryBeanBeanDefinitionRegister(BeanDefinitionRegistry registry) {
+        super(registry);
+    }
+
     @Override
-    protected BeanDefinition doRegister(SocketModel param) {
+    protected BeanDefinitionBuilder doRegister(SocketModel param) {
         BeanDefinitionBuilder builder = BeanDefinitionBuilder
                 .genericBeanDefinition(TcpConnectionFactoryFactoryBean.class, TcpConnectionFactoryFactoryBean::new)
+                .addPropertyValue("type", param.getServer() ? "server" : "client")
                 .addPropertyValue("port", param.getPort())
                 .addPropertyValue("connectTimeout", param.getConnectTimeout() / 1000)
                 .addPropertyValue("soTimeout", param.getReadTimeout())
-                .addPropertyValue("type", param.getServer() ? "server" : "client");
+                .addPropertyValue("singleUse", param.getSingleUse())
+                .addPropertyValue("usingNio", param.getUsingNio())
+                .addPropertyValue("usingDirectBuffers", param.getUsingDirectBuffers())
+                .addPropertyValue("soKeepAlive", param.getSoKeepAlive())
+                .addPropertyValue("backlog", param.getBacklog())
+                .addPropertyValue("soTcpNoDelay", param.getSoTcpNoDelay())
+                .addPropertyValue("soLinger", param.getSoLinger());
         if (StringUtils.hasText(param.getHost())) {
             builder.addPropertyValue("host", param.getHost());
         }
-        if (param.getUsingNio() != null) {
-            builder.addPropertyValue("usingNio", param.getUsingNio());
+        if (param.getSoSendBufferSize() != null) {
+            builder.addPropertyValue("soSendBufferSize", param.getSoSendBufferSize());
         }
-        if (param.getSoKeepAlive() != null) {
-            builder.addPropertyValue("soKeepAlive", param.getSoKeepAlive());
+        if (param.getSoReceiveBufferSize() != null) {
+            builder.addPropertyValue("soReceiveBufferSize", param.getSoReceiveBufferSize());
         }
-        if (param.getSingleUse() != null) {
-            builder.addPropertyValue("singleUse", param.getSingleUse());
+        builder.addPropertyReference("serializer", param.getSerializer());
+        builder.addPropertyReference("deserializer", param.getDeserializer());
+        builder.addPropertyReference("tcpMessageMapper", param.getTcpMessageMapper());
+        if (param.getTaskExecutor() != null) {
+            builder.addPropertyReference("taskExecutor", param.getTaskExecutor());
         }
-        builder.addPropertyReference("taskExecutor", null);
-        return builder.getBeanDefinition();
+        return builder;
     }
 
     @Override

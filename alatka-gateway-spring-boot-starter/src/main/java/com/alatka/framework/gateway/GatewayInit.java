@@ -1,6 +1,9 @@
 package com.alatka.framework.gateway;
 
 import com.alatka.framework.gateway.model.*;
+import com.alatka.framework.gateway.register.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
+import com.alatka.framework.gateway.register.TcpInboundGatewayBeanDefinitionRegister;
+import com.alatka.framework.gateway.register.TcpReceivingChannelAdapterBeanDefinitionRegister;
 import com.alatka.framework.tool.YamlUtil;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
@@ -9,6 +12,7 @@ import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProce
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.util.StringUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -33,23 +37,45 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
 
         GatewayModel model = this.getGatewayModel();
         for (RouteModel route : model.getRoutes()) {
-            this.registerUpstream(route.getUpstream());
-            this.registerDownstream(route.getDownstream());
+            this.buildUpstream(route);
+            this.buildDownstream(route);
         }
 
     }
 
-    private void registerUpstream(UpstreamModel model) {
-        SocketModel socketModel = model.getSocket();
-        if (socketModel.getEnabled()) {
+    private void buildUpstream(RouteModel model) {
+        UpstreamModel upstreamModel = model.getUpstream();
+        SocketModel socketModel = upstreamModel.getSocket();
+        if (socketModel != null && socketModel.getEnabled()) {
+            String prefix = model.getId().concat(StringUtils.hasText(upstreamModel.getId()) ? upstreamModel.getId() : ".upstream.");
+            socketModel.setServer(true);
+            String beanName = beanFactory.getBean(TcpConnectionFactoryFactoryBeanBeanDefinitionRegister.class)
+                    .register(prefix, socketModel, false);
+
+            TcpChannelAdapterModel channelAdapterModel = new TcpChannelAdapterModel();
+            channelAdapterModel.setRequestChannel("");
+            channelAdapterModel.setSource(beanName);
+            channelAdapterModel.setClientMode(false);
+
+            String id = socketModel.getId();
+            if (socketModel.getSocketType() == SocketModel.SocketType.ONE_WAY) {
+                beanFactory.getBean(TcpReceivingChannelAdapterBeanDefinitionRegister.class)
+                        .register(StringUtils.hasText(id) ? id : prefix, channelAdapterModel, StringUtils.hasText(id));
+            } else {
+                channelAdapterModel.setResponseChannel("");
+                beanFactory.getBean(TcpInboundGatewayBeanDefinitionRegister.class)
+                        .register(StringUtils.hasText(id) ? id : prefix, channelAdapterModel, StringUtils.hasText(id));
+            }
+        }
+
+        HttpModel httpModel = model.getDownstream().getHttp();
+        if (httpModel != null && httpModel.getEnabled()) {
         }
     }
 
-    private void registerDownstream(DownstreamModel model) {
-
-    }
-
-    private void registerTcpConnectionFactoryFactoryBean(String id, SocketModel model) {
+    private void buildDownstream(RouteModel model) {
+        DownstreamModel downstreamModel = model.getDownstream();
+        String prefix = model.getId().concat(".downstream.");
 
     }
 

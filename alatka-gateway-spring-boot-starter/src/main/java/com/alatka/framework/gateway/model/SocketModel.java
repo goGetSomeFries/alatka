@@ -20,25 +20,27 @@ public class SocketModel {
     @Min(0)
     @Max(65535)
     private Integer port;
-    private Boolean usingNio;
-    private Boolean usingDirectBuffers;
-    private Boolean singleUse;
+    private Boolean usingNio = false;
+    private Boolean usingDirectBuffers = false;
+    private Boolean singleUse = false;
     // socket参数
-    private Integer backlog;
-    private Boolean soKeepAlive;
-    private Integer soLinger;
-    private Integer connectTimeout;
-    private Integer readTimeout;
+    private Integer backlog = 5;
+    private Boolean soKeepAlive = false;
+    private Integer soLinger = -1;
     private Integer soReceiveBufferSize;
     private Integer soSendBufferSize;
-    private Boolean soTcpNoDelay;
+    private Boolean soTcpNoDelay = false;
+    private Integer connectTimeout = 60000;
+    private Integer readTimeout = -1;
 
     @NotEmpty
     private String serializer;
     @NotEmpty
     private String deserializer;
     @NotEmpty
-    private String bytesMessageMapper;
+    private String tcpMessageMapper;
+
+    private String taskExecutor;
 
     public static enum SocketType {
         ONE_WAY, TWO_WAY
@@ -140,22 +142,6 @@ public class SocketModel {
         this.soLinger = soLinger;
     }
 
-    public Integer getConnectTimeout() {
-        return connectTimeout;
-    }
-
-    public void setConnectTimeout(Integer connectTimeout) {
-        this.connectTimeout = connectTimeout;
-    }
-
-    public Integer getReadTimeout() {
-        return readTimeout;
-    }
-
-    public void setReadTimeout(Integer readTimeout) {
-        this.readTimeout = readTimeout;
-    }
-
     public Integer getSoReceiveBufferSize() {
         return soReceiveBufferSize;
     }
@@ -180,6 +166,22 @@ public class SocketModel {
         this.soTcpNoDelay = soTcpNoDelay;
     }
 
+    public Integer getConnectTimeout() {
+        return connectTimeout;
+    }
+
+    public void setConnectTimeout(Integer connectTimeout) {
+        this.connectTimeout = connectTimeout;
+    }
+
+    public Integer getReadTimeout() {
+        return readTimeout;
+    }
+
+    public void setReadTimeout(Integer readTimeout) {
+        this.readTimeout = readTimeout;
+    }
+
     public String getSerializer() {
         return serializer;
     }
@@ -196,11 +198,19 @@ public class SocketModel {
         this.deserializer = deserializer;
     }
 
-    public String getBytesMessageMapper() {
-        return bytesMessageMapper;
+    public String getTcpMessageMapper() {
+        return tcpMessageMapper;
     }
 
-    public void setBytesMessageMapper(String bytesMessageMapper) {
-        this.bytesMessageMapper = bytesMessageMapper;
+    public void setTcpMessageMapper(String tcpMessageMapper) {
+        this.tcpMessageMapper = tcpMessageMapper;
+    }
+
+    public String getTaskExecutor() {
+        return taskExecutor;
+    }
+
+    public void setTaskExecutor(String taskExecutor) {
+        this.taskExecutor = taskExecutor;
     }
 }

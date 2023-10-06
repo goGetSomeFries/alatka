@@ -75,8 +75,10 @@ public class SerializerConfig {
         return new ByteArrayLengthHeaderSerializer(ByteArrayLengthHeaderSerializer.HEADER_SIZE_UNSIGNED_BYTE).inclusive();
     }
 
+/*
     @Bean
     public ByteArraySingleTerminatorSerializer byteArraySingleTerminatorSerializer() {
         return new ByteArraySingleTerminatorSerializer();
     }
+*/
 }
