@@ -20,7 +20,9 @@ alatka.gateway:
           deserializer: byteArrayCrLfSerializer
           tcpMessageMapper: passThroughTcpMessageMapper
           taskExecutor:
-      processor:
+      processors:
+        - sync: true
+          name:
       downstream:
         http:
   common:

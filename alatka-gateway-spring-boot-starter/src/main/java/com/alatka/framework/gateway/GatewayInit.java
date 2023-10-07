@@ -1,9 +1,9 @@
 package com.alatka.framework.gateway;
 
 import com.alatka.framework.gateway.model.*;
-import com.alatka.framework.gateway.register.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
-import com.alatka.framework.gateway.register.TcpInboundGatewayBeanDefinitionRegister;
-import com.alatka.framework.gateway.register.TcpReceivingChannelAdapterBeanDefinitionRegister;
+import com.alatka.framework.gateway.register.adapter.TcpInboundGatewayBeanDefinitionRegister;
+import com.alatka.framework.gateway.register.adapter.TcpReceivingChannelAdapterBeanDefinitionRegister;
+import com.alatka.framework.gateway.register.support.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
 import com.alatka.framework.tool.YamlUtil;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
@@ -17,6 +17,7 @@ import org.springframework.util.StringUtils;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.FileSystemNotFoundException;
+import java.util.List;
 import java.util.stream.Stream;
 
 public class GatewayInit implements BeanDefinitionRegistryPostProcessor, ApplicationContextAware {
@@ -26,18 +27,26 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
 
     private ApplicationContext applicationContext;
     private ConfigurableListableBeanFactory beanFactory;
-    private BeanDefinitionRegistry registry;
 
     @Override
     public void postProcessBeanDefinitionRegistry(BeanDefinitionRegistry beanDefinitionRegistry) throws BeansException {
         if (beanDefinitionRegistry instanceof ConfigurableListableBeanFactory) {
             this.beanFactory = (ConfigurableListableBeanFactory) beanDefinitionRegistry;
         }
-        this.registry = beanDefinitionRegistry;
 
         GatewayModel model = this.getGatewayModel();
         for (RouteModel route : model.getRoutes()) {
             this.buildUpstream(route);
+
+            List<ProcessorModel> processors = route.getProcessors();
+            if (processors == null || processors.size() == 0) {
+
+            } else {
+                for (ProcessorModel processor : processors) {
+
+                }
+            }
+
             this.buildDownstream(route);
         }
 
@@ -47,7 +56,8 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
         UpstreamModel upstreamModel = model.getUpstream();
         SocketModel socketModel = upstreamModel.getSocket();
         if (socketModel != null && socketModel.getEnabled()) {
-            String prefix = model.getId().concat(StringUtils.hasText(upstreamModel.getId()) ? upstreamModel.getId() : ".upstream.");
+            String prefix = model.getId().concat(".")
+                    .concat(StringUtils.hasText(upstreamModel.getId()) ? upstreamModel.getId() : "upstream");
             socketModel.setServer(true);
             String beanName = beanFactory.getBean(TcpConnectionFactoryFactoryBeanBeanDefinitionRegister.class)
                     .register(prefix, socketModel, false);

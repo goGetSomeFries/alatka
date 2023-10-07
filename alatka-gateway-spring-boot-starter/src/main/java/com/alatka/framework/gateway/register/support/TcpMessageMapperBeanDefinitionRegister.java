@@ -1,5 +1,6 @@
-package com.alatka.framework.gateway.register;
+package com.alatka.framework.gateway.register.support;
 
+import com.alatka.framework.gateway.register.BeanDefinitionRegister;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.integration.ip.tcp.connection.TcpMessageMapper;
@@ -18,12 +19,12 @@ public class TcpMessageMapperBeanDefinitionRegister extends BeanDefinitionRegist
     @Override
     protected BeanDefinitionBuilder doRegister(BytesMessageMapper param) {
         return BeanDefinitionBuilder
-                .genericBeanDefinition(TcpMessageMapper.class, TcpMessageMapper::new)
+                .genericBeanDefinition(beanClass(), TcpMessageMapper::new)
                 .addPropertyValue("bytesMessageMapper", param);
     }
 
     @Override
-    protected String beanName() {
-        return "tcpMessageMapper";
+    protected Class<TcpMessageMapper> beanClass() {
+        return TcpMessageMapper.class;
     }
 }

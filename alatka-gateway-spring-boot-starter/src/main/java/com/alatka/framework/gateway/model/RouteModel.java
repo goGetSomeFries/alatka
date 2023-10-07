@@ -1,11 +1,13 @@
 package com.alatka.framework.gateway.model;
 
+import java.util.List;
+
 public class RouteModel {
 
     private String id;
     private UpstreamModel upstream;
     private DownstreamModel downstream;
-    private ProcessorModel processor;
+    private List<ProcessorModel> processors;
 
     public String getId() {
         return id;
@@ -31,11 +33,11 @@ public class RouteModel {
         this.downstream = downstream;
     }
 
-    public ProcessorModel getProcessor() {
-        return processor;
+    public List<ProcessorModel> getProcessors() {
+        return processors;
     }
 
-    public void setProcessor(ProcessorModel processor) {
-        this.processor = processor;
+    public void setProcessors(List<ProcessorModel> processors) {
+        this.processors = processors;
     }
 }

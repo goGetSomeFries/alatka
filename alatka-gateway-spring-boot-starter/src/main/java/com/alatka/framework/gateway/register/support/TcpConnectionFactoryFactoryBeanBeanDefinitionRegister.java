@@ -1,6 +1,7 @@
-package com.alatka.framework.gateway.register;
+package com.alatka.framework.gateway.register.support;
 
 import com.alatka.framework.gateway.model.SocketModel;
+import com.alatka.framework.gateway.register.BeanDefinitionRegister;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.integration.ip.config.TcpConnectionFactoryFactoryBean;
@@ -19,7 +20,7 @@ public class TcpConnectionFactoryFactoryBeanBeanDefinitionRegister extends BeanD
     @Override
     protected BeanDefinitionBuilder doRegister(SocketModel param) {
         BeanDefinitionBuilder builder = BeanDefinitionBuilder
-                .genericBeanDefinition(TcpConnectionFactoryFactoryBean.class, TcpConnectionFactoryFactoryBean::new)
+                .genericBeanDefinition(beanClass(), TcpConnectionFactoryFactoryBean::new)
                 .addPropertyValue("type", param.getServer() ? "server" : "client")
                 .addPropertyValue("port", param.getPort())
                 .addPropertyValue("connectTimeout", param.getConnectTimeout() / 1000)
@@ -50,7 +51,7 @@ public class TcpConnectionFactoryFactoryBeanBeanDefinitionRegister extends BeanD
     }
 
     @Override
-    protected String beanName() {
-        return "tcpConnectionFactoryFactoryBean";
+    protected Class<TcpConnectionFactoryFactoryBean> beanClass() {
+        return TcpConnectionFactoryFactoryBean.class;
     }
 }

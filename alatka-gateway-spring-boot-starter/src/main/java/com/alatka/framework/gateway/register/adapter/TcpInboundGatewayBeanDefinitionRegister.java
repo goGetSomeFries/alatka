@@ -1,6 +1,7 @@
-package com.alatka.framework.gateway.register;
+package com.alatka.framework.gateway.register.adapter;
 
 import com.alatka.framework.gateway.model.TcpChannelAdapterModel;
+import com.alatka.framework.gateway.register.adapter.ChannelAdapterBeanDefinitionRegister;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.integration.ip.tcp.TcpInboundGateway;
 
@@ -9,7 +10,7 @@ public class TcpInboundGatewayBeanDefinitionRegister extends ChannelAdapterBeanD
     @Override
     protected BeanDefinitionBuilder doRegister(TcpChannelAdapterModel param) {
         BeanDefinitionBuilder builder = BeanDefinitionBuilder
-                .genericBeanDefinition(TcpInboundGateway.class, TcpInboundGateway::new)
+                .genericBeanDefinition(beanClass(), TcpInboundGateway::new)
                 .addPropertyValue("clientMode", param.getClientMode())
                 .addPropertyReference("connectionFactory", param.getSource())
                 .addPropertyValue("requestChannelName", param.getRequestChannel())
@@ -18,7 +19,7 @@ public class TcpInboundGatewayBeanDefinitionRegister extends ChannelAdapterBeanD
     }
 
     @Override
-    protected String beanName() {
-        return "tcpInboundGateway";
+    protected Class<TcpInboundGateway> beanClass() {
+        return TcpInboundGateway.class;
     }
 }

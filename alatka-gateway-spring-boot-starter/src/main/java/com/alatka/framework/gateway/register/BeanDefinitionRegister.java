@@ -7,6 +7,7 @@ import org.springframework.beans.factory.BeanFactoryAware;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
+import org.springframework.util.Assert;
 
 public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, InitializingBean {
 
@@ -25,13 +26,9 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
 
     public String register(String beanNamePrefix, T param, boolean custom) {
         Validator.validateByException(param);
-
         BeanDefinitionBuilder builder = doRegister(param);
         postRegister(builder);
-
-        String beanName = custom ? beanNamePrefix :
-                beanNamePrefix == null ? beanName() : beanNamePrefix.concat(beanName());
-
+        String beanName = resolveBeanName(beanNamePrefix, custom);
         this.registry.registerBeanDefinition(beanName, builder.getBeanDefinition());
         return beanName;
     }
@@ -42,10 +39,8 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
     }
 
     @Override
-    public void afterPropertiesSet() throws Exception {
-        if (this.registry == null) {
-            throw new NullPointerException("registry is null");
-        }
+    public void afterPropertiesSet() {
+        Assert.notNull(this.registry, "registry must not be null");
     }
 
     protected void postRegister(BeanDefinitionBuilder builder) {
@@ -53,5 +48,14 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
 
     protected abstract BeanDefinitionBuilder doRegister(T param);
 
-    protected abstract String beanName();
+    protected String resolveBeanName(String beanNamePrefix, boolean custom) {
+        return custom ? beanNamePrefix :
+                beanNamePrefix == null ? beanClassName() : beanNamePrefix.concat(".").concat(beanClassName());
+    }
+
+    protected String beanClassName() {
+        return this.beanClass().getSimpleName();
+    }
+
+    protected abstract <C> Class<C> beanClass();
 }
