@@ -1,6 +1,7 @@
 package com.alatka.framework.gateway;
 
 import com.alatka.framework.gateway.model.*;
+import com.alatka.framework.gateway.register.BeanDefinitionRegister;
 import com.alatka.framework.gateway.register.adapter.TcpInboundGatewayBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.adapter.TcpReceivingChannelAdapterBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.support.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
@@ -17,6 +18,7 @@ import org.springframework.util.StringUtils;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.FileSystemNotFoundException;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -40,16 +42,21 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
 
             List<ProcessorModel> processors = route.getProcessors();
             if (processors == null || processors.size() == 0) {
-
-            } else {
-                for (ProcessorModel processor : processors) {
-
-                }
+                ProcessorModel processor = new ProcessorModel();
+//                PassThroughEndpointBeanDefinitionRegister.IDENTITY
+                processors = Collections.singletonList(processor);
+            }
+            for (ProcessorModel processor : processors) {
+                this.registerBean(processor.getName(), route.getId().concat("."), processor, false);
             }
 
             this.buildDownstream(route);
         }
 
+    }
+
+    private String buildChannel() {
+        return "";
     }
 
     private void buildUpstream(RouteModel model) {
@@ -59,8 +66,8 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
             String prefix = model.getId().concat(".")
                     .concat(StringUtils.hasText(upstreamModel.getId()) ? upstreamModel.getId() : "upstream");
             socketModel.setServer(true);
-            String beanName = beanFactory.getBean(TcpConnectionFactoryFactoryBeanBeanDefinitionRegister.class)
-                    .register(prefix, socketModel, false);
+            String beanName = this.registerBean(TcpConnectionFactoryFactoryBeanBeanDefinitionRegister.class,
+                    prefix, socketModel, false);
 
             TcpChannelAdapterModel channelAdapterModel = new TcpChannelAdapterModel();
             channelAdapterModel.setRequestChannel("");
@@ -69,12 +76,12 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
 
             String id = socketModel.getId();
             if (socketModel.getSocketType() == SocketModel.SocketType.ONE_WAY) {
-                beanFactory.getBean(TcpReceivingChannelAdapterBeanDefinitionRegister.class)
-                        .register(StringUtils.hasText(id) ? id : prefix, channelAdapterModel, StringUtils.hasText(id));
+                this.registerBean(TcpReceivingChannelAdapterBeanDefinitionRegister.class,
+                        StringUtils.hasText(id) ? id : prefix, channelAdapterModel, StringUtils.hasText(id));
             } else {
                 channelAdapterModel.setResponseChannel("");
-                beanFactory.getBean(TcpInboundGatewayBeanDefinitionRegister.class)
-                        .register(StringUtils.hasText(id) ? id : prefix, channelAdapterModel, StringUtils.hasText(id));
+                this.registerBean(TcpInboundGatewayBeanDefinitionRegister.class,
+                        StringUtils.hasText(id) ? id : prefix, channelAdapterModel, StringUtils.hasText(id));
             }
         }
 
@@ -87,6 +94,18 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
         DownstreamModel downstreamModel = model.getDownstream();
         String prefix = model.getId().concat(".downstream.");
 
+    }
+
+    private <C extends BeanDefinitionRegister, T> String registerBean(Class<C> registerClass, String prefix, T model, boolean custom) {
+        return beanFactory.getBean(registerClass).register(prefix, model, custom);
+    }
+
+    private <T> String registerBean(String aliasName, String prefix, T model, boolean custom) {
+        String[] aliases = beanFactory.getAliases(aliasName);
+        if (aliases.length != 1) {
+            throw new RuntimeException("aliasName: '" + aliasName + "' size: " + aliases.length);
+        }
+        return beanFactory.getBean(aliases[0], BeanDefinitionRegister.class).register(prefix, model, custom);
     }
 
     /**

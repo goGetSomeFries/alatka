@@ -30,6 +30,9 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
         postRegister(builder);
         String beanName = resolveBeanName(beanNamePrefix, custom);
         this.registry.registerBeanDefinition(beanName, builder.getBeanDefinition());
+        if (this.aliasName() != null) {
+            this.registry.registerAlias(beanName, this.aliasName());
+        }
         return beanName;
     }
 
@@ -44,6 +47,10 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
     }
 
     protected void postRegister(BeanDefinitionBuilder builder) {
+    }
+
+    protected String aliasName() {
+        return null;
     }
 
     protected abstract BeanDefinitionBuilder doRegister(T param);

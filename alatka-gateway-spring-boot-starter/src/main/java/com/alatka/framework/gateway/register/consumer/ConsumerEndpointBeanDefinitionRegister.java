@@ -20,7 +20,8 @@ public abstract class ConsumerEndpointBeanDefinitionRegister<T extends ConsumerE
     }
 
     @Override
-    protected Class beanClass() {
+    protected Class<ConsumerEndpointFactoryBean> beanClass() {
         return ConsumerEndpointFactoryBean.class;
     }
+
 }
