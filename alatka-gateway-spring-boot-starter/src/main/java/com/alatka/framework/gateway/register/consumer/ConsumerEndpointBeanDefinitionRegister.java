@@ -8,6 +8,8 @@ import org.springframework.messaging.MessageHandler;
 
 public abstract class ConsumerEndpointBeanDefinitionRegister<T extends ConsumerEndpointModel> extends BeanDefinitionRegister<T> {
 
+    protected static final String ALIAS_PREFIX = "processor.";
+
     protected abstract MessageHandler buildMessageHandler(ConsumerEndpointModel param);
 
     @Override

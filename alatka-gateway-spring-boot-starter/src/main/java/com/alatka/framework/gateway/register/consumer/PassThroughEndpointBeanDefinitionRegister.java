@@ -6,7 +6,7 @@ import org.springframework.messaging.MessageHandler;
 
 public class PassThroughEndpointBeanDefinitionRegister extends ConsumerEndpointBeanDefinitionRegister {
 
-    public static final String ALIAS_NAME = "passThrough";
+    private static final String ALIAS_NAME = "passThrough";
 
     @Override
     protected MessageHandler buildMessageHandler(ConsumerEndpointModel param) {
@@ -17,6 +17,6 @@ public class PassThroughEndpointBeanDefinitionRegister extends ConsumerEndpointB
 
     @Override
     protected String aliasName() {
-        return ALIAS_NAME;
+        return ALIAS_PREFIX + ALIAS_NAME;
     }
 }

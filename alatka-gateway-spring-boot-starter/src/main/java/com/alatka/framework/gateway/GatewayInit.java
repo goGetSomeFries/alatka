@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.nio.file.FileSystemNotFoundException;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class GatewayInit implements BeanDefinitionRegistryPostProcessor, ApplicationContextAware {
@@ -36,16 +37,19 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
             this.beanFactory = (ConfigurableListableBeanFactory) beanDefinitionRegistry;
         }
 
-        GatewayModel model = this.getGatewayModel();
-        for (RouteModel route : model.getRoutes()) {
-            this.buildUpstream(route);
-
+        GatewayModel gateway = this.getGatewayModel();
+        for (RouteModel route : gateway.getRoutes()) {
             List<ProcessorModel> processors = route.getProcessors();
             if (processors == null || processors.size() == 0) {
                 ProcessorModel processor = new ProcessorModel();
 //                PassThroughEndpointBeanDefinitionRegister.IDENTITY
                 processors = Collections.singletonList(processor);
             }
+            List<String> channelNames = processors.stream().map(processor -> {
+                return "";
+            }).collect(Collectors.toList());
+
+            this.buildUpstream(route);
             for (ProcessorModel processor : processors) {
                 this.registerBean(processor.getName(), route.getId().concat("."), processor, false);
             }
@@ -102,7 +106,7 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
 
     private <T> String registerBean(String aliasName, String prefix, T model, boolean custom) {
         String[] aliases = beanFactory.getAliases(aliasName);
-        if (aliases.length != 1) {
+        if (aliases.length == 0) {
             throw new RuntimeException("aliasName: '" + aliasName + "' size: " + aliases.length);
         }
         return beanFactory.getBean(aliases[0], BeanDefinitionRegister.class).register(prefix, model, custom);

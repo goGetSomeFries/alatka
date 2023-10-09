@@ -12,6 +12,7 @@ import org.springframework.util.Assert;
 public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, InitializingBean {
 
     private BeanDefinitionRegistry registry;
+    private BeanFactory beanFactory;
 
     public BeanDefinitionRegister() {
     }
@@ -39,6 +40,7 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
     @Override
     public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
         this.registry = (BeanDefinitionRegistry) beanFactory;
+        this.beanFactory = beanFactory;
     }
 
     @Override
@@ -54,6 +56,10 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
     }
 
     protected abstract BeanDefinitionBuilder doRegister(T param);
+
+    protected final BeanFactory getBeanFactory() {
+        return this.beanFactory;
+    }
 
     protected String resolveBeanName(String beanNamePrefix, boolean custom) {
         return custom ? beanNamePrefix :

@@ -21,8 +21,8 @@ alatka.gateway:
           tcpMessageMapper: passThroughTcpMessageMapper
           taskExecutor:
       processors:
-        - sync: true
-          name:
+        - channel: channel.direct
+          name: processor.passThrough
       downstream:
         http:
   common:
