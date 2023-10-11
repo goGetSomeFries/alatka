@@ -21,11 +21,18 @@ alatka.gateway:
           tcpMessageMapper: passThroughTcpMessageMapper
           taskExecutor:
       processors:
-        - channel: channel.direct
-          name: processor.passThrough
+        - type: all
+          channel:
+            name: channel.direct
+          handler:
+            name: handler.passThrough
       downstream:
         http:
-  common:
+          enabled: true
+          uri:
+          method:
+          responseType:
+  definition:
     serializer:
       byteArraySingleTerminatorSerializer:
         terminator: 125

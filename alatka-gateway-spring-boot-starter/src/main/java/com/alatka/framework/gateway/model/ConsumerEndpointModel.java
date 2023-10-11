@@ -2,8 +2,20 @@ package com.alatka.framework.gateway.model;
 
 public class ConsumerEndpointModel {
 
+    /**
+     * bean name of inputChannel
+     */
     private String inputChannel;
-    private String outputChannel;
+
+    /**
+     * bean name of messageHandler
+     */
+    private String messageHandler;
+
+    /**
+     * bean name of pollerMetadata
+     */
+    private String pollerMetadata;
 
     public String getInputChannel() {
         return inputChannel;
@@ -13,11 +25,19 @@ public class ConsumerEndpointModel {
         this.inputChannel = inputChannel;
     }
 
-    public String getOutputChannel() {
-        return outputChannel;
+    public String getMessageHandler() {
+        return messageHandler;
     }
 
-    public void setOutputChannel(String outputChannel) {
-        this.outputChannel = outputChannel;
+    public void setMessageHandler(String messageHandler) {
+        this.messageHandler = messageHandler;
+    }
+
+    public String getPollerMetadata() {
+        return pollerMetadata;
+    }
+
+    public void setPollerMetadata(String pollerMetadata) {
+        this.pollerMetadata = pollerMetadata;
     }
 }

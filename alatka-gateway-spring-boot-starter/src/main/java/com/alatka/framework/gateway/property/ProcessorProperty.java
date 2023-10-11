@@ -1,0 +1,40 @@
+package com.alatka.framework.gateway.property;
+
+import javax.validation.constraints.NotNull;
+
+public class ProcessorProperty {
+
+    private Type type;
+
+    private ChannelProperty channel;
+    @NotNull
+    private HandlerProperty handler;
+
+    public enum Type {
+        all, request, reply
+    }
+
+    public Type getType() {
+        return type;
+    }
+
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+    public ChannelProperty getChannel() {
+        return channel;
+    }
+
+    public void setChannel(ChannelProperty channel) {
+        this.channel = channel;
+    }
+
+    public HandlerProperty getHandler() {
+        return handler;
+    }
+
+    public void setHandler(HandlerProperty handler) {
+        this.handler = handler;
+    }
+}

@@ -4,19 +4,15 @@ import com.alatka.framework.gateway.model.ConsumerEndpointModel;
 import com.alatka.framework.gateway.register.BeanDefinitionRegister;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.integration.config.ConsumerEndpointFactoryBean;
-import org.springframework.messaging.MessageHandler;
 
 public abstract class ConsumerEndpointBeanDefinitionRegister<T extends ConsumerEndpointModel> extends BeanDefinitionRegister<T> {
-
-    protected static final String ALIAS_PREFIX = "processor.";
-
-    protected abstract MessageHandler buildMessageHandler(ConsumerEndpointModel param);
 
     @Override
     protected BeanDefinitionBuilder doRegister(ConsumerEndpointModel param) {
         BeanDefinitionBuilder builder = BeanDefinitionBuilder
                 .genericBeanDefinition(beanClass(), ConsumerEndpointFactoryBean::new)
-                .addPropertyValue("handler", this.buildMessageHandler(param))
+                .addPropertyReference("handler", param.getMessageHandler())
+                .addPropertyReference("pollerMetadata", param.getPollerMetadata())
                 .addPropertyValue("inputChannelName", param.getInputChannel());
         return builder;
     }
@@ -26,4 +22,8 @@ public abstract class ConsumerEndpointBeanDefinitionRegister<T extends ConsumerE
         return ConsumerEndpointFactoryBean.class;
     }
 
+    @Override
+    protected String beanClassName() {
+        return "ConsumerEndpoint";
+    }
 }

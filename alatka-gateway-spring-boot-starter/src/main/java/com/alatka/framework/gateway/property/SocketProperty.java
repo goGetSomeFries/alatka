@@ -1,4 +1,4 @@
-package com.alatka.framework.gateway.model;
+package com.alatka.framework.gateway.property;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -7,7 +7,7 @@ import javax.validation.constraints.Min;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 
-public class SocketModel {
+public class SocketProperty {
 
     private String id;
     private Boolean enabled = true;

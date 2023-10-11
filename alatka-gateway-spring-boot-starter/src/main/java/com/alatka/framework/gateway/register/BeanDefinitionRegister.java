@@ -21,14 +21,14 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
         this.registry = registry;
     }
 
-    public String register(String beanName, T param) {
-        return this.register(beanName, param, true);
+    public String register(T param, String beanName) {
+        return this.register(param, beanName, true);
     }
 
-    public String register(String beanNamePrefix, T param, boolean custom) {
+    public String register(T param, String beanNamePrefix, boolean custom) {
         Validator.validateByException(param);
         BeanDefinitionBuilder builder = doRegister(param);
-        postRegister(builder);
+        postRegister(builder, param);
         String beanName = resolveBeanName(beanNamePrefix, custom);
         this.registry.registerBeanDefinition(beanName, builder.getBeanDefinition());
         if (this.aliasName() != null) {
@@ -46,9 +46,10 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
     @Override
     public void afterPropertiesSet() {
         Assert.notNull(this.registry, "registry must not be null");
+        Assert.notNull(this.beanFactory, "beanFactory must not be null");
     }
 
-    protected void postRegister(BeanDefinitionBuilder builder) {
+    protected void postRegister(BeanDefinitionBuilder builder, T param) {
     }
 
     protected String aliasName() {
@@ -56,6 +57,8 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
     }
 
     protected abstract BeanDefinitionBuilder doRegister(T param);
+
+    protected abstract <C> Class<C> beanClass();
 
     protected final BeanFactory getBeanFactory() {
         return this.beanFactory;
@@ -70,5 +73,4 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
         return this.beanClass().getSimpleName();
     }
 
-    protected abstract <C> Class<C> beanClass();
 }

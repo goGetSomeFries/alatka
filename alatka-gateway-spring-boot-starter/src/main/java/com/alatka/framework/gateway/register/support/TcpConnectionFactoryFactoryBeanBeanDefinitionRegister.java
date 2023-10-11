@@ -1,13 +1,13 @@
 package com.alatka.framework.gateway.register.support;
 
-import com.alatka.framework.gateway.model.SocketModel;
+import com.alatka.framework.gateway.property.SocketProperty;
 import com.alatka.framework.gateway.register.BeanDefinitionRegister;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.integration.ip.config.TcpConnectionFactoryFactoryBean;
 import org.springframework.util.StringUtils;
 
-public class TcpConnectionFactoryFactoryBeanBeanDefinitionRegister extends BeanDefinitionRegister<SocketModel> {
+public class TcpConnectionFactoryFactoryBeanBeanDefinitionRegister extends BeanDefinitionRegister<SocketProperty> {
 
     public TcpConnectionFactoryFactoryBeanBeanDefinitionRegister() {
         super();
@@ -18,7 +18,7 @@ public class TcpConnectionFactoryFactoryBeanBeanDefinitionRegister extends BeanD
     }
 
     @Override
-    protected BeanDefinitionBuilder doRegister(SocketModel param) {
+    protected BeanDefinitionBuilder doRegister(SocketProperty param) {
         BeanDefinitionBuilder builder = BeanDefinitionBuilder
                 .genericBeanDefinition(beanClass(), TcpConnectionFactoryFactoryBean::new)
                 .addPropertyValue("type", param.getServer() ? "server" : "client")

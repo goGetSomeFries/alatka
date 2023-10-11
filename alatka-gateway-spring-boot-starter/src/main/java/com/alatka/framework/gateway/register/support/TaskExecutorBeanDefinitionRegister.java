@@ -1,12 +1,12 @@
 package com.alatka.framework.gateway.register.support;
 
-import com.alatka.framework.gateway.model.TaskExecutorModel;
+import com.alatka.framework.gateway.property.TaskExecutorProperty;
 import com.alatka.framework.gateway.register.BeanDefinitionRegister;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
-public class TaskExecutorBeanDefinitionRegister extends BeanDefinitionRegister<TaskExecutorModel> {
+public class TaskExecutorBeanDefinitionRegister extends BeanDefinitionRegister<TaskExecutorProperty> {
 
     public TaskExecutorBeanDefinitionRegister() {
         super();
@@ -17,7 +17,7 @@ public class TaskExecutorBeanDefinitionRegister extends BeanDefinitionRegister<T
     }
 
     @Override
-    protected BeanDefinitionBuilder doRegister(TaskExecutorModel param) {
+    protected BeanDefinitionBuilder doRegister(TaskExecutorProperty param) {
         return BeanDefinitionBuilder
                 .genericBeanDefinition(beanClass(), ThreadPoolTaskExecutor::new)
                 .addPropertyValue("corePoolSize", param.getCorePoolSize())
