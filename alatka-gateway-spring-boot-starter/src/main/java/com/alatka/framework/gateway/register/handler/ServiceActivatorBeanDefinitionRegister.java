@@ -11,8 +11,7 @@ public abstract class ServiceActivatorBeanDefinitionRegister<T extends MessageHa
     protected BeanDefinitionBuilder doRegister(T param) {
         BeanDefinitionBuilder builder = BeanDefinitionBuilder
                 .genericBeanDefinition(beanClass(),
-                        () -> new ServiceActivatingHandler(message -> processMessage(message, param)))
-                .addPropertyValue("outputChannelName", param.getOutputChannel());
+                        () -> new ServiceActivatingHandler(message -> processMessage(message, param)));
         return builder;
     }
 

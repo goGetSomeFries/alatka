@@ -1,7 +1,6 @@
 package com.alatka.framework.gateway.register.adapter;
 
 import com.alatka.framework.gateway.model.TcpChannelAdapterModel;
-import com.alatka.framework.gateway.register.adapter.ChannelAdapterBeanDefinitionRegister;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.integration.ip.tcp.TcpReceivingChannelAdapter;
 
@@ -12,8 +11,7 @@ public class TcpReceivingChannelAdapterBeanDefinitionRegister extends ChannelAda
         BeanDefinitionBuilder builder = BeanDefinitionBuilder
                 .genericBeanDefinition(beanClass(), TcpReceivingChannelAdapter::new)
                 .addPropertyValue("clientMode", param.getClientMode())
-                .addPropertyReference("connectionFactory", param.getSource())
-                .addPropertyValue("outputChannelName", param.getRequestChannel());
+                .addPropertyReference("connectionFactory", param.getSource());
         return builder;
     }
 

@@ -2,7 +2,6 @@ package com.alatka.framework.gateway;
 
 import com.alatka.framework.gateway.model.TcpChannelAdapterModel;
 import com.alatka.framework.gateway.property.*;
-import com.alatka.framework.gateway.register.BeanDefinitionRegister;
 import com.alatka.framework.gateway.register.BeanDefinitionRegisterUtil;
 import com.alatka.framework.gateway.register.adapter.TcpInboundGatewayBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.adapter.TcpReceivingChannelAdapterBeanDefinitionRegister;
@@ -20,6 +19,7 @@ import org.springframework.util.StringUtils;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.FileSystemNotFoundException;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -54,64 +54,66 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
     private void buildRoutes(List<RouteProperty> routes) {
         for (RouteProperty route : routes) {
             String routeId = route.getId();
+
             List<ProcessorProperty> processors = route.getProcessors();
             if (processors == null || processors.size() == 0) {
                 ProcessorProperty processor = new ProcessorProperty();
+                processor.setType(ProcessorProperty.defaultType(route.getType()));
                 processor.setChannel(ChannelProperty.DEFAULT);
                 processor.setHandler(HandlerProperty.DEFAULT);
                 processors = Collections.singletonList(processor);
             }
 
-            List<String> requestChannelNames = this.buildChannels(ProcessorProperty.Type.request, processors, routeId);
-            List<String> replyChannelNames = this.buildChannels(ProcessorProperty.Type.reply, processors, routeId);
-
-            this.buildUpstream(route);
-            for (ProcessorProperty processor : processors) {
-                this.registerBean(processor.getName(), route.getId().concat("."), processor, false);
-            }
+            List<String> requestChannelNames = this.buildChannels(routeId, route.getType(), ProcessorProperty.Type.request, processors);
+            List<String> replyChannelNames = this.buildChannels(routeId, route.getType(), ProcessorProperty.Type.reply, processors);
 
             this.buildDownstream(route);
+            this.buildProcessors(routeId, null);
+            this.buildUpstream(route);
+
         }
     }
 
-    private List<String> buildChannels(ProcessorProperty.Type type, List<ProcessorProperty> processors, String routeId) {
+    private List<String> buildChannels(String routeId, RouteProperty.Type routeType, ProcessorProperty.Type type, List<ProcessorProperty> processors) {
         Stream<ChannelProperty> stream = processors.stream()
-                .filter(processor -> ProcessorProperty.Type.all == processor.getType() || type == processor.getType())
+                .peek(processor -> Optional.ofNullable(processor.getType()).orElse(ProcessorProperty.defaultType(routeType)))
+                .filter(processor -> processor.getType() == type || processor.getType() == ProcessorProperty.Type.all)
                 .map(ProcessorProperty::getChannel)
                 .peek(channel -> Optional.ofNullable(channel).orElse(ChannelProperty.DEFAULT));
 
         AtomicInteger index = new AtomicInteger(0);
         return Stream.concat(stream, Stream.of(ChannelProperty.DEFAULT))
                 .map(channel -> BeanDefinitionRegisterUtil.registerChannel(channel.getName(), channel,
-                        this.generateChannelPrefix(routeId, type, channel, index.getAndIncrement())))
+                        this.generatePrefix(false, routeId, type.name(), channel.getName(), String.valueOf(index.getAndIncrement()))))
                 .collect(Collectors.toList());
     }
 
-    private void buildProcessors(List<ProcessorProperty> processors, String routeId) {
-
+    private void buildProcessors(String routeId, List<ProcessorProperty> processors) {
+        processors.stream()
     }
 
-    private String generateChannelPrefix(String routeId, ProcessorProperty.Type type, ChannelProperty channel, int index) {
-        return routeId.concat(".").concat(type.name()).concat(channel.getName()).concat(String.valueOf(index));
+    private String generatePrefix(boolean suffix, String... params) {
+        return Arrays.stream(params).collect(Collectors.joining(".", "", suffix ? "." : ""));
     }
 
-    private void buildUpstream(RouteProperty model) {
-        UpstreamProperty upstreamModel = model.getUpstream();
-        SocketProperty socketProperty = upstreamModel.getSocket();
-        if (socketProperty != null && socketProperty.getEnabled()) {
-            String prefix = model.getId().concat(".")
-                    .concat(StringUtils.hasText(upstreamModel.getId()) ? upstreamModel.getId() : "upstream");
-            socketProperty.setServer(true);
+    private void buildUpstream(UpstreamProperty upstream, String routeId) {
+        SocketProperty socket = upstream.getSocket();
+        SocketProperty socketR = upstream.getSocketR();
+        SocketProperty socketS = upstream.getSocketS();
+        if (socket != null && socket.getEnabled()) {
+            String prefix = routeId.concat(".")
+                    .concat(StringUtils.hasText(upstream.getId()) ? upstream.getId() : "upstream");
+            socket.setServer(true);
             String beanName = this.registerBean(TcpConnectionFactoryFactoryBeanBeanDefinitionRegister.class,
-                    prefix, socketProperty, false);
+                    prefix, socket, false);
 
             TcpChannelAdapterModel channelAdapterModel = new TcpChannelAdapterModel();
-            channelAdapterModel.setRequestChannel("");
+            channelAdapterModel.setInputChannel("");
             channelAdapterModel.setSource(beanName);
             channelAdapterModel.setClientMode(false);
 
-            String id = socketProperty.getId();
-            if (socketProperty.getSocketType() == SocketProperty.SocketType.ONE_WAY) {
+            String id = socket.getId();
+            if (socket.getSocketType() == SocketProperty.SocketType.ONE_WAY) {
                 this.registerBean(TcpReceivingChannelAdapterBeanDefinitionRegister.class,
                         StringUtils.hasText(id) ? id : prefix, channelAdapterModel, StringUtils.hasText(id));
             } else {
@@ -121,21 +123,20 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
             }
         }
 
-        HttpProperty httpProperty = upstreamModel.getHttp();
-        if (httpProperty != null && httpProperty.getEnabled()) {
+        HttpClientProperty httpClientProperty = upstream.getHttp();
+        if (httpClientProperty != null && httpClientProperty.getEnabled()) {
         }
     }
 
-    private void buildDownstream(RouteProperty route) {
-        DownstreamProperty downstream = route.getDownstream();
-        HttpProperty http = downstream.getHttp();
-        if (http != null && http.getEnabled()) {
-        }
-    }
+    private void buildDownstream(String routeId, DownstreamProperty downstream) {
+        SocketProperty socket = downstream.getSocket();
+        if (socket != null && socket.getEnabled()) {
+            socket.setServer(false);
+            String prefix = this.generatePrefix(true, routeId, "downstream", "socket");
+            BeanDefinitionRegisterUtil.registerSupport(TcpConnectionFactoryFactoryBeanBeanDefinitionRegister.class, socket, prefix, false);
 
-    @Deprecated
-    private <C extends BeanDefinitionRegister, T> String registerBean(Class<C> registerClass, String prefix, T model, boolean custom) {
-        return beanFactory.getBean(registerClass).register(model, prefix, custom);
+        }
+
     }
 
     /**

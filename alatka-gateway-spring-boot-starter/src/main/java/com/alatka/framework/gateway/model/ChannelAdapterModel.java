@@ -5,24 +5,24 @@ import com.fasterxml.jackson.annotation.JsonIgnoreType;
 @JsonIgnoreType
 public class ChannelAdapterModel {
 
-    private String requestChannel;
-    private String responseChannel;
+    private String inputChannel;
+    private String outputChannel;
     private String source;
 
-    public String getRequestChannel() {
-        return requestChannel;
+    public String getInputChannel() {
+        return inputChannel;
     }
 
-    public void setRequestChannel(String requestChannel) {
-        this.requestChannel = requestChannel;
+    public void setInputChannel(String inputChannel) {
+        this.inputChannel = inputChannel;
     }
 
-    public String getResponseChannel() {
-        return responseChannel;
+    public String getOutputChannel() {
+        return outputChannel;
     }
 
-    public void setResponseChannel(String responseChannel) {
-        this.responseChannel = responseChannel;
+    public void setOutputChannel(String outputChannel) {
+        this.outputChannel = outputChannel;
     }
 
     public String getSource() {

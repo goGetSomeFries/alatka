@@ -14,6 +14,10 @@ public class ProcessorProperty {
         all, request, reply
     }
 
+    public static Type defaultType(RouteProperty.Type type) {
+        return type == RouteProperty.Type.SYNC_S ? Type.request : Type.all;
+    }
+
     public Type getType() {
         return type;
     }

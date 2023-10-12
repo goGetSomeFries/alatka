@@ -12,8 +12,6 @@ public class SocketProperty {
     private String id;
     private Boolean enabled = true;
     @NotNull
-    private SocketType socketType;
-    @NotNull
     @JsonIgnore
     private Boolean server;
     private String host;
@@ -42,10 +40,6 @@ public class SocketProperty {
 
     private String taskExecutor;
 
-    public static enum SocketType {
-        ONE_WAY, TWO_WAY
-    }
-
     public String getId() {
         return id;
     }
@@ -60,14 +54,6 @@ public class SocketProperty {
 
     public void setEnabled(Boolean enabled) {
         this.enabled = enabled;
-    }
-
-    public SocketType getSocketType() {
-        return socketType;
-    }
-
-    public void setSocketType(SocketType socketType) {
-        this.socketType = socketType;
     }
 
     public Boolean getServer() {

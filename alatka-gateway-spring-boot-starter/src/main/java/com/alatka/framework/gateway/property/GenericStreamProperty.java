@@ -2,17 +2,19 @@ package com.alatka.framework.gateway.property;
 
 public class GenericStreamProperty {
 
-    private String id;
+    /**
+     * 单工接收
+     */
+    private SocketProperty socketR;
+    /**
+     * 单工发送
+     */
+    private SocketProperty socketS;
+    /**
+     * 双工接收发送
+     */
     private SocketProperty socket;
-    private HttpProperty http;
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
 
     public SocketProperty getSocket() {
         return socket;
@@ -22,11 +24,19 @@ public class GenericStreamProperty {
         this.socket = socket;
     }
 
-    public HttpProperty getHttp() {
-        return http;
+    public SocketProperty getSocketR() {
+        return socketR;
     }
 
-    public void setHttp(HttpProperty http) {
-        this.http = http;
+    public void setSocketR(SocketProperty socketR) {
+        this.socketR = socketR;
+    }
+
+    public SocketProperty getSocketS() {
+        return socketS;
+    }
+
+    public void setSocketS(SocketProperty socketS) {
+        this.socketS = socketS;
     }
 }

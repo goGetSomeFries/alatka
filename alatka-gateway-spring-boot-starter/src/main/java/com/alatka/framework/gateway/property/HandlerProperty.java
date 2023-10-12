@@ -2,7 +2,6 @@ package com.alatka.framework.gateway.property;
 
 import com.alatka.framework.gateway.model.MessageHandlerModel;
 import com.alatka.framework.gateway.register.handler.PassThroughBeanDefinitionRegister;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class HandlerProperty extends MessageHandlerModel {
 

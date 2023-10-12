@@ -1,20 +1,17 @@
 package com.alatka.framework.gateway.register.adapter;
 
 import com.alatka.framework.gateway.model.TcpChannelAdapterModel;
-import com.alatka.framework.gateway.register.adapter.ChannelAdapterBeanDefinitionRegister;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.integration.ip.tcp.TcpInboundGateway;
 
-public class TcpInboundGatewayBeanDefinitionRegister extends ChannelAdapterBeanDefinitionRegister<TcpChannelAdapterModel> {
+public class TcpInboundGatewayBeanDefinitionRegister extends GatewayBeanDefinitionRegister<TcpChannelAdapterModel> {
 
     @Override
     protected BeanDefinitionBuilder doRegister(TcpChannelAdapterModel param) {
         BeanDefinitionBuilder builder = BeanDefinitionBuilder
                 .genericBeanDefinition(beanClass(), TcpInboundGateway::new)
                 .addPropertyValue("clientMode", param.getClientMode())
-                .addPropertyReference("connectionFactory", param.getSource())
-                .addPropertyValue("requestChannelName", param.getRequestChannel())
-                .addPropertyValue("replyChannelName", param.getResponseChannel());
+                .addPropertyReference("connectionFactory", param.getSource());
         return builder;
     }
 

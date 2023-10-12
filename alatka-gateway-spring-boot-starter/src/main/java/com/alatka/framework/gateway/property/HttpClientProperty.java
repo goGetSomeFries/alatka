@@ -7,7 +7,7 @@ import org.springframework.util.ClassUtils;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
-public class HttpProperty extends MessageHandlerModel {
+public class HttpClientProperty extends MessageHandlerModel {
 
     private Boolean enabled = true;
     @NotBlank
@@ -48,4 +48,5 @@ public class HttpProperty extends MessageHandlerModel {
     public void setEnabled(Boolean enabled) {
         this.enabled = enabled;
     }
+
 }

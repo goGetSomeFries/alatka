@@ -4,24 +4,20 @@ alatka.gateway:
       upstream:
         socket:
           enabled: true
-          socketType: TWO_WAY
           port: 10000
-          backlog:
-          singleUse:
-          soKeepAlive:
-          soLinger:
-          usingNio: false
-          usingDirectBuffers:
           connectTimeout: 1000
           readTimeout: 3000
-          soReceiveBufferSize:
-          soSendBufferSize:
           serializer: byteArrayCrLfSerializer
           deserializer: byteArrayCrLfSerializer
           tcpMessageMapper: passThroughTcpMessageMapper
           taskExecutor:
+        http:
+          enabled: false
+          uri:
+          method:
+          bodyType:
       processors:
-        - type: all
+        - type: request
           channel:
             name: channel.direct
           handler:
@@ -31,7 +27,7 @@ alatka.gateway:
           enabled: true
           uri:
           method:
-          responseType:
+          bodyType:
   definition:
     serializer:
       byteArraySingleTerminatorSerializer:

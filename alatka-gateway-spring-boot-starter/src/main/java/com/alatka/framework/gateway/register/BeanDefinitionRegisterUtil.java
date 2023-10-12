@@ -19,7 +19,7 @@ public class BeanDefinitionRegisterUtil {
     }
 
     public static String registerChannel(String aliasName, ChannelProperty model, String prefix) {
-        return registerByAlias(aliasName, ChannelBeanDefinitionRegister.class, model, prefix, false);
+        return registerByAlias(aliasName, ChannelBeanDefinitionRegister.class, model, prefix, true);
     }
 
     public static <T> void registerConsumerEndpoint(String aliasName, T model, String prefix) {
@@ -28,6 +28,7 @@ public class BeanDefinitionRegisterUtil {
         consumerEndpointModel.setMessageHandler(messageHandlerBeanName);
         consumerEndpointModel.setInputChannel(null);
         consumerEndpointModel.setPollerMetadata(null);
+        consumerEndpointModel.setTaskExecutor(null);
         registerByType(ConsumerEndpointBeanDefinitionRegister.class, consumerEndpointModel, null, false);
     }
 
@@ -38,6 +39,11 @@ public class BeanDefinitionRegisterUtil {
 
     public static String registerMessageHandler(String aliasName, MessageHandlerModel model, String prefix) {
         return registerByAlias(aliasName, MessageHandlerBeanDefinitionRegister.class, model, prefix, false);
+    }
+
+    public static <C extends BeanDefinitionRegister, T>
+    String registerSupport(Class<C> registerClass, T model, String prefix, boolean custom) {
+        return registerByType(registerClass, model, prefix, custom);
     }
 
     private static <C extends BeanDefinitionRegister, T>
