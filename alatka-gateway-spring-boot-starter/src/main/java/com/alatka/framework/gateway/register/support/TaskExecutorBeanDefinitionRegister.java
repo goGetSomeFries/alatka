@@ -6,6 +6,11 @@ import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
+/**
+ * 线程池BeanDefinition注册器
+ *
+ * @author ybliu
+ */
 public class TaskExecutorBeanDefinitionRegister extends BeanDefinitionRegister<TaskExecutorProperty> {
 
     public TaskExecutorBeanDefinitionRegister() {

@@ -18,9 +18,9 @@ public class ConsumerEndpointModel {
     private String pollerMetadata;
 
     /**
-     * bean name of taskExecutor
+     * bean name of taskScheduler
      */
-    private String taskExecutor;
+    private String taskScheduler;
 
     public String getInputChannel() {
         return inputChannel;
@@ -46,11 +46,11 @@ public class ConsumerEndpointModel {
         this.pollerMetadata = pollerMetadata;
     }
 
-    public String getTaskExecutor() {
-        return taskExecutor;
+    public String getTaskScheduler() {
+        return taskScheduler;
     }
 
-    public void setTaskExecutor(String taskExecutor) {
-        this.taskExecutor = taskExecutor;
+    public void setTaskScheduler(String taskScheduler) {
+        this.taskScheduler = taskScheduler;
     }
 }

@@ -4,7 +4,7 @@ import com.alatka.framework.gateway.property.ChannelProperty;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.integration.channel.DirectChannel;
 
-public class DirectChannelBeanDefinitionRegister extends ChannelBeanDefinitionRegister<ChannelProperty> {
+public class DirectChannelBeanDefinitionRegister extends SubscribableChannelBeanDefinitionRegister<ChannelProperty> {
 
     private static final String ALIAS_NAME = "direct";
 

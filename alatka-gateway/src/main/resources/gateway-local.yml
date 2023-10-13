@@ -32,9 +32,16 @@ alatka.gateway:
     serializer:
       byteArraySingleTerminatorSerializer:
         terminator: 125
-    taskExecutor:
-      corePoolSize:
-      maxPoolSize:
-      queueCapacity:
-      keepAliveSeconds:
-      threadNamePrefix:
+    taskExecutors:
+      - id: defaultTaskExecutor
+        corePoolSize: 2
+        maxPoolSize: 5
+        queueCapacity: 5
+        keepAliveSeconds: 60
+        threadNamePrefix: alatka-gateway-
+      - id: testTaskExecutor
+        corePoolSize: 1
+        maxPoolSize: 2
+        queueCapacity: 1
+        keepAliveSeconds: 60
+        threadNamePrefix: alatka-test-

@@ -1,6 +1,8 @@
 package com.alatka.framework.gateway.property;
 
-public class TaskExecutorProperty {
+import com.alatka.framework.gateway.model.SupportModel;
+
+public class TaskExecutorProperty extends SupportModel {
 
     private Integer corePoolSize;
     private Integer maxPoolSize;

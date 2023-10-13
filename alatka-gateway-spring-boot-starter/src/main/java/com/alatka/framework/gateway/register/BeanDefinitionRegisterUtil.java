@@ -5,7 +5,7 @@ import com.alatka.framework.gateway.model.ConsumerEndpointModel;
 import com.alatka.framework.gateway.model.MessageHandlerModel;
 import com.alatka.framework.gateway.property.ChannelProperty;
 import com.alatka.framework.gateway.register.adapter.ChannelAdapterBeanDefinitionRegister;
-import com.alatka.framework.gateway.register.channel.ChannelBeanDefinitionRegister;
+import com.alatka.framework.gateway.register.channel.SubscribableChannelBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.consumer.ConsumerEndpointBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.handler.MessageHandlerBeanDefinitionRegister;
 import org.springframework.beans.factory.BeanFactory;
@@ -19,17 +19,11 @@ public class BeanDefinitionRegisterUtil {
     }
 
     public static String registerChannel(String aliasName, ChannelProperty model, String prefix) {
-        return registerByAlias(aliasName, ChannelBeanDefinitionRegister.class, model, prefix, true);
+        return registerByAlias(aliasName, SubscribableChannelBeanDefinitionRegister.class, model, prefix, true);
     }
 
-    public static <T> void registerConsumerEndpoint(String aliasName, T model, String prefix) {
-        String messageHandlerBeanName = registerMessageHandler(aliasName, model, prefix);
-        ConsumerEndpointModel consumerEndpointModel = new ConsumerEndpointModel();
-        consumerEndpointModel.setMessageHandler(messageHandlerBeanName);
-        consumerEndpointModel.setInputChannel(null);
-        consumerEndpointModel.setPollerMetadata(null);
-        consumerEndpointModel.setTaskExecutor(null);
-        registerByType(ConsumerEndpointBeanDefinitionRegister.class, consumerEndpointModel, null, false);
+    public static void registerConsumerEndpoint(ConsumerEndpointModel model, String prefix) {
+        registerByType(ConsumerEndpointBeanDefinitionRegister.class, model, prefix, false);
     }
 
     public static <C extends ChannelAdapterBeanDefinitionRegister>
@@ -37,8 +31,13 @@ public class BeanDefinitionRegisterUtil {
         return registerByType(registerClass, model, prefix, custom);
     }
 
+    public static <C extends MessageHandlerBeanDefinitionRegister>
+    String registerMessageHandler(Class<C> registerClass, MessageHandlerModel model, String prefix) {
+        return registerByType(registerClass, model, prefix, false);
+    }
+
     public static String registerMessageHandler(String aliasName, MessageHandlerModel model, String prefix) {
-        return registerByAlias(aliasName, MessageHandlerBeanDefinitionRegister.class, model, prefix, false);
+        return registerByAlias(aliasName, MessageHandlerBeanDefinitionRegister.class, model, prefix, true);
     }
 
     public static <C extends BeanDefinitionRegister, T>

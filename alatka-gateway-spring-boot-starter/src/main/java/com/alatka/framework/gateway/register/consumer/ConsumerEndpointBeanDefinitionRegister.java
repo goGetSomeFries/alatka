@@ -13,7 +13,7 @@ public abstract class ConsumerEndpointBeanDefinitionRegister<T extends ConsumerE
                 .genericBeanDefinition(beanClass(), ConsumerEndpointFactoryBean::new)
                 .addPropertyReference("handler", param.getMessageHandler())
                 .addPropertyReference("pollerMetadata", param.getPollerMetadata())
-                .addPropertyReference("taskExecutor", param.getTaskExecutor())
+                .addPropertyReference("taskScheduler", param.getTaskScheduler())
                 .addPropertyValue("inputChannelName", param.getInputChannel());
         return builder;
     }

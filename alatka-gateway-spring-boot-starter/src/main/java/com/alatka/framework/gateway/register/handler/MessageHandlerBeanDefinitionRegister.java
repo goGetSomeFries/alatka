@@ -8,10 +8,10 @@ public abstract class MessageHandlerBeanDefinitionRegister<T extends MessageHand
 
     protected static final String ALIAS_PREFIX = "handler.";
 
-    private static final String OUTPUT_CHANNEL_NAME = "outputChannelName";
+    private static final String OUTPUT_CHANNEL = "outputChannelName";
 
     @Override
     protected void postRegister(BeanDefinitionBuilder builder, MessageHandlerModel param) {
-        builder.addPropertyValue(OUTPUT_CHANNEL_NAME, param.getOutputChannel());
+        builder.addPropertyValue(OUTPUT_CHANNEL, param.getOutputChannel());
     }
 }
