@@ -7,13 +7,13 @@ public class HandlerProperty extends MessageHandlerModel {
 
     public static final HandlerProperty DEFAULT;
 
-    private String name;
-
     static {
-        // TODO
-        DEFAULT = new HandlerProperty();
-        DEFAULT.setName(PassThroughBeanDefinitionRegister.ALIAS_NAME);
+        HandlerProperty property = new HandlerProperty();
+        property.setName(PassThroughBeanDefinitionRegister.ALIAS_NAME);
+        DEFAULT = property;
     }
+
+    private String name;
 
     public String getName() {
         return name;

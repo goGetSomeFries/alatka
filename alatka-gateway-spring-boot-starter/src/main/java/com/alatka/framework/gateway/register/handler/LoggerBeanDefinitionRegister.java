@@ -17,8 +17,4 @@ public class LoggerBeanDefinitionRegister extends ServiceActivatorBeanDefinition
         return message;
     }
 
-    @Override
-    protected String aliasName() {
-        return ALIAS_NAME;
-    }
 }

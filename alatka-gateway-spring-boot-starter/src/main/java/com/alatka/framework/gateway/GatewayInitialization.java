@@ -5,9 +5,11 @@ import com.alatka.framework.gateway.model.TcpChannelAdapterModel;
 import com.alatka.framework.gateway.model.TcpMessageHandlerModel;
 import com.alatka.framework.gateway.property.*;
 import com.alatka.framework.gateway.register.BeanDefinitionRegisterUtil;
+import com.alatka.framework.gateway.register.adapter.HttpRequestHandlingMessagingGatewayBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.adapter.TcpInboundGatewayBeanDefinitionRegister;
-import com.alatka.framework.gateway.register.channel.PollableChannelBeanDefinitionRegister;
+import com.alatka.framework.gateway.register.handler.adapter.HttpRequestExecutingMessageHandlerBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.handler.adapter.TcpOutboundGatewayBeanDefinitionRegister;
+import com.alatka.framework.gateway.register.support.PollerMetadataBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.support.TaskExecutorBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.support.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
 import com.alatka.framework.tool.YamlUtil;
@@ -24,7 +26,7 @@ import org.springframework.core.io.ClassPathResource;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.FileSystemNotFoundException;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -35,7 +37,7 @@ import java.util.stream.Stream;
 /**
  *
  */
-public class GatewayInit implements BeanDefinitionRegistryPostProcessor, ApplicationContextAware {
+public class GatewayInitialization implements BeanDefinitionRegistryPostProcessor, ApplicationContextAware {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -43,16 +45,17 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
     private static final String[] CONFIG_FILE_NAME_SUFFIX = {".yml", ".yaml"};
 
     private ApplicationContext applicationContext;
-    private ConfigurableListableBeanFactory beanFactory;
 
     @Override
     public void postProcessBeanDefinitionRegistry(BeanDefinitionRegistry beanDefinitionRegistry) throws BeansException {
         if (beanDefinitionRegistry instanceof ConfigurableListableBeanFactory) {
-            this.beanFactory = (ConfigurableListableBeanFactory) beanDefinitionRegistry;
-            BeanDefinitionRegisterUtil.init(this.beanFactory);
+            ConfigurableListableBeanFactory beanFactory = (ConfigurableListableBeanFactory) beanDefinitionRegistry;
+            BeanDefinitionRegisterUtil.init(beanFactory);
         }
 
         GatewayProperty gateway = this.buildGatewayProperty();
+//        Validator.validateByException(gateway);
+
         this.buildDefinition(gateway.getDefinition());
         this.buildRoutes(gateway.getRoutes());
     }
@@ -66,8 +69,12 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
         Optional.ofNullable(definition.getTaskExecutors())
                 .ifPresent(list -> list.forEach(property -> BeanDefinitionRegisterUtil.registerSupport(
                         TaskExecutorBeanDefinitionRegister.class, property, property.getId(), true)));
-
+        // init pollerMetadata
+        Optional.ofNullable(definition.getPollerMetadatas())
+                .ifPresent(list -> list.forEach(property -> BeanDefinitionRegisterUtil.registerSupport(
+                        PollerMetadataBeanDefinitionRegister.class, property, property.getId(), true)));
         // TODO
+
     }
 
     private void buildRoutes(List<RouteProperty> routes) {
@@ -100,7 +107,7 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
      * 初始化processors，补齐配置中的默认值
      *
      * @param processors 初始化前的processors
-     * @param routeType
+     * @param routeType  TODO
      * @return 初始化后的processors
      */
     private List<ProcessorProperty> initProcessors(List<ProcessorProperty> processors, RouteProperty.Type routeType) {
@@ -112,36 +119,48 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
             processor.setTaskScheduler(null); // TODO
             processors = Collections.singletonList(processor);
         }
-        return processors.stream().peek(processor -> {
-            if (processor.getType() == null) {
-                processor.setType(ProcessorProperty.defaultType(routeType));
-            }
-            if (processor.getChannel() == null) {
-                processor.setChannel(ChannelProperty.DEFAULT);
-            }
+        return processors.stream()
+                .filter(ProcessorProperty::getEnabled)
+                .peek(processor -> {
+                    if (processor.getType() == null) {
+                        processor.setType(ProcessorProperty.defaultType(routeType));
+                    }
+                    if (processor.getChannel() == null) {
+                        processor.setChannel(ChannelProperty.DEFAULT);
+                    }
+/*
             if (processor.getPollerMetadata() == null) {
                 String name = processor.getChannel().getName();
                 if (PollableChannelBeanDefinitionRegister.ALIAS_PREFIX.equals(name.split(".")[0])) {
                     processor.setPollerMetadata(null); // TODO default pollerMetadata
                 }
             }
-        }).collect(Collectors.toList());
+*/
+                }).collect(Collectors.toList());
     }
 
+    /**
+     * 构建channel bean
+     *
+     * @param routeId    routeId
+     * @param processors process list
+     * @param type
+     * @return list of channel bean name
+     */
     private List<String> buildChannels(String routeId, List<ProcessorProperty> processors, ProcessorProperty.Type type) {
         List<ChannelProperty> list = processors.stream()
                 .filter(processor -> processor.getType() == type || processor.getType() == ProcessorProperty.Type.all)
                 .map(ProcessorProperty::getChannel)
                 .collect(Collectors.toList());
         if (list.isEmpty()) {
-            return Collections.EMPTY_LIST;
+            return new ArrayList<>();
         }
 
         list.add(ChannelProperty.DEFAULT);
         AtomicInteger index = new AtomicInteger(0);
         return list.stream()
                 .map(channel -> BeanDefinitionRegisterUtil.registerChannel(channel.getName(), channel,
-                        this.generatePrefix(false, routeId, type.name(), channel.getName(), String.valueOf(index.getAndIncrement()))))
+                        this.generatePrefix(routeId, type.name(), channel.getName(), String.valueOf(index.getAndIncrement()))))
                 .collect(Collectors.toList());
     }
 
@@ -153,21 +172,22 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
                     HandlerProperty handler = processor.getHandler();
                     handler.setOutputChannel(channelNames.get(index.incrementAndGet()));
                     String handlerName = BeanDefinitionRegisterUtil.registerMessageHandler(handler.getName(), handler,
-                            this.generatePrefix(true, routeId, handler.getName(), String.valueOf(index.get() - 1)));
+                            this.generatePrefix(routeId, type.name(), handler.getName(), String.valueOf(index.get() - 1)));
                     ConsumerEndpointModel model = new ConsumerEndpointModel();
                     model.setInputChannel(channelNames.get(index.get() - 1));
                     model.setMessageHandler(handlerName);
                     model.setPollerMetadata(processor.getPollerMetadata());
                     model.setTaskScheduler(processor.getTaskScheduler());
                     return model;
-                }).forEach(model -> BeanDefinitionRegisterUtil.registerConsumerEndpoint(model, this.generatePrefix(true, model.getMessageHandler())));
+                }).forEach(model -> BeanDefinitionRegisterUtil
+                        .registerConsumerEndpoint(model, this.generatePrefix(model.getMessageHandler())));
     }
 
     private void buildUpstream(String routeId, UpstreamProperty upstream, String outputChannel, String inputChannel) {
         SocketProperty socket = upstream.getSocket();
         if (socket != null && socket.getEnabled()) {
             socket.setServer(true);
-            String prefix = this.generatePrefix(true, routeId, "upstream", "socket");
+            String prefix = this.generatePrefix(routeId, "upstream", "socket");
             String sourceName = BeanDefinitionRegisterUtil.registerSupport(
                     TcpConnectionFactoryFactoryBeanBeanDefinitionRegister.class, socket, prefix, false);
 
@@ -179,6 +199,14 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
             BeanDefinitionRegisterUtil.registerChannelAdapter(
                     TcpInboundGatewayBeanDefinitionRegister.class, model, prefix, false);
         }
+        HttpServerProperty http = upstream.getHttp();
+        if (http != null && http.getEnabled()) {
+            String prefix = this.generatePrefix(routeId, "upstream", "http");
+            http.setOutputChannel(outputChannel);
+            http.setInputChannel(inputChannel);
+            BeanDefinitionRegisterUtil.registerChannelAdapter(
+                    HttpRequestHandlingMessagingGatewayBeanDefinitionRegister.class, http, prefix, false);
+        }
 
     }
 
@@ -186,7 +214,7 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
         SocketProperty socket = downstream.getSocket();
         if (socket != null && socket.getEnabled()) {
             socket.setServer(false);
-            String prefix = this.generatePrefix(true, routeId, "downstream", "socket");
+            String prefix = this.generatePrefix(routeId, "downstream", "socket");
             String sourceName = BeanDefinitionRegisterUtil.registerSupport(
                     TcpConnectionFactoryFactoryBeanBeanDefinitionRegister.class, socket, prefix, false);
 
@@ -205,10 +233,24 @@ public class GatewayInit implements BeanDefinitionRegistryPostProcessor, Applica
             BeanDefinitionRegisterUtil.registerConsumerEndpoint(model, prefix);
         }
 
+        HttpClientProperty http = downstream.getHttp();
+        if (http != null && http.getEnabled()) {
+            http.setOutputChannel(outputChannel);
+            String prefix = this.generatePrefix(routeId, "downstream", "http");
+            String handlerName = BeanDefinitionRegisterUtil.registerMessageHandler(
+                    HttpRequestExecutingMessageHandlerBeanDefinitionRegister.class, http, prefix);
+            ConsumerEndpointModel model = new ConsumerEndpointModel();
+            model.setInputChannel(inputChannel);
+            model.setMessageHandler(handlerName);
+            model.setPollerMetadata(null);// TODO
+            model.setTaskScheduler(null); // TODO
+            BeanDefinitionRegisterUtil.registerConsumerEndpoint(model, prefix);
+        }
+
     }
 
-    private String generatePrefix(boolean suffix, String... params) {
-        return Arrays.stream(params).collect(Collectors.joining(".", "", suffix ? "." : ""));
+    private String generatePrefix(String... params) {
+        return String.join(".", params);
     }
 
     /**

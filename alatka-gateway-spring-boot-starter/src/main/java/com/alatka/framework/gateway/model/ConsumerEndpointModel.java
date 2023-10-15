@@ -1,15 +1,19 @@
 package com.alatka.framework.gateway.model;
 
+import javax.validation.constraints.NotBlank;
+
 public class ConsumerEndpointModel {
 
     /**
      * bean name of inputChannel
      */
+    @NotBlank
     private String inputChannel;
 
     /**
      * bean name of messageHandler
      */
+    @NotBlank
     private String messageHandler;
 
     /**

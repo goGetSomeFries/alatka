@@ -6,13 +6,13 @@ import org.springframework.integration.channel.DirectChannel;
 
 public class DirectChannelBeanDefinitionRegister extends SubscribableChannelBeanDefinitionRegister<ChannelProperty> {
 
-    private static final String ALIAS_NAME = "direct";
+    public static final String ALIAS_NAME = ALIAS_PREFIX + "direct";
 
     @Override
     protected BeanDefinitionBuilder doRegister(ChannelProperty param) {
-        return BeanDefinitionBuilder.genericBeanDefinition(beanClass(), DirectChannel::new)
-                // TODO
-                .addPropertyValue("maxSubscribers", null);
+        return BeanDefinitionBuilder.genericBeanDefinition(beanClass(), DirectChannel::new);
+        // TODO
+//                .addPropertyValue("maxSubscribers", null);
     }
 
     @Override
@@ -20,8 +20,4 @@ public class DirectChannelBeanDefinitionRegister extends SubscribableChannelBean
         return DirectChannel.class;
     }
 
-    @Override
-    protected String aliasName() {
-        return ALIAS_PREFIX + ALIAS_NAME;
-    }
 }

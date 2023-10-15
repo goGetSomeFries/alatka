@@ -1,13 +1,18 @@
 package com.alatka.framework.gateway.property;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 
 public class ProcessorProperty {
 
+    private Boolean enabled = true;
+
     private Type type;
 
+    @Valid
     private ChannelProperty channel;
     @NotNull
+    @Valid
     private HandlerProperty handler;
 
     private String pollerMetadata;
@@ -16,6 +21,14 @@ public class ProcessorProperty {
 
     public enum Type {
         all, request, reply
+    }
+
+    public Boolean getEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(Boolean enabled) {
+        this.enabled = enabled;
     }
 
     public static Type defaultType(RouteProperty.Type type) {

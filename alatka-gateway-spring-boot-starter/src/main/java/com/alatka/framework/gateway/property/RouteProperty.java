@@ -1,15 +1,21 @@
 package com.alatka.framework.gateway.property;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.util.List;
 
 public class RouteProperty {
 
+    @NotBlank
     private String id;
     private Type type = Type.SYNC_D;
     @NotNull
+    @Valid
     private UpstreamProperty upstream;
+    @Valid
     private DownstreamProperty downstream;
+    @Valid
     private List<ProcessorProperty> processors;
 
     public enum Type {

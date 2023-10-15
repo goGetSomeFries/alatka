@@ -1,15 +1,18 @@
 package com.alatka.framework.gateway.property;
 
-public class ChannelProperty {
+import com.alatka.framework.gateway.register.channel.DirectChannelBeanDefinitionRegister;
 
-    private String name;
+public class ChannelProperty {
 
     public static final ChannelProperty DEFAULT;
 
     static {
-        // TODO
-        DEFAULT = new ChannelProperty();
+        ChannelProperty property = new ChannelProperty();
+        property.setName(DirectChannelBeanDefinitionRegister.ALIAS_NAME);
+        DEFAULT = property;
     }
+
+    private String name;
 
     public String getName() {
         return name;

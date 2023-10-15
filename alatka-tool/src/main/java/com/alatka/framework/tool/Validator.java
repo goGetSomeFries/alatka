@@ -4,16 +4,18 @@ import javax.validation.ConstraintViolation;
 import javax.validation.Validation;
 import javax.validation.ValidationException;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 public class Validator {
 
-    private static javax.validation.Validator VALIDATOR = Validation.buildDefaultValidatorFactory().getValidator();
+    public static javax.validation.Validator VALIDATOR = Validation.buildDefaultValidatorFactory().getValidator();
 
     public static String validate(Object object) {
         Set<ConstraintViolation<Object>> set = VALIDATOR.validate(object);
+        AtomicInteger index = new AtomicInteger(1);
         String message = set.stream()
-                .map(e -> "'" + e.getPropertyPath().toString() + "' " + e.getMessage() + ", 当前值: " + e.getInvalidValue())
+                .map(e -> index.getAndIncrement() + ": '" + e.getPropertyPath().toString() + "' " + e.getMessage() + ", 当前值: " + e.getInvalidValue())
                 .collect(Collectors.joining("; "));
         return set.isEmpty() ? null : message;
     }

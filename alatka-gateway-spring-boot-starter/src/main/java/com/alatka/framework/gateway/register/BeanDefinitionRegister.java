@@ -31,9 +31,6 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
         postRegister(builder, param);
         String beanName = resolveBeanName(beanNamePrefix, custom);
         this.registry.registerBeanDefinition(beanName, builder.getBeanDefinition());
-        if (this.aliasName() != null) {
-            this.registry.registerAlias(beanName, this.aliasName());
-        }
         return beanName;
     }
 
@@ -52,13 +49,9 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
     protected void postRegister(BeanDefinitionBuilder builder, T param) {
     }
 
-    protected String aliasName() {
-        return null;
-    }
-
     protected abstract BeanDefinitionBuilder doRegister(T param);
 
-    protected abstract <C> Class<C> beanClass();
+    protected abstract Class<?> beanClass();
 
     protected final BeanFactory getBeanFactory() {
         return this.beanFactory;
@@ -66,10 +59,10 @@ public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, Ini
 
     protected String resolveBeanName(String beanNamePrefix, boolean custom) {
         return custom ? beanNamePrefix :
-                beanNamePrefix == null ? beanClassName() : beanNamePrefix.concat(".").concat(beanClassName());
+                beanNamePrefix == null ? beanNameSuffix() : beanNamePrefix.concat(".").concat(beanNameSuffix());
     }
 
-    protected String beanClassName() {
+    protected String beanNameSuffix() {
         return this.beanClass().getSimpleName();
     }
 

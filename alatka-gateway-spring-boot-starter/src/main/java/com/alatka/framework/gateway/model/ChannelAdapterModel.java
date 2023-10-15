@@ -1,12 +1,15 @@
 package com.alatka.framework.gateway.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreType;
 
-@JsonIgnoreType
 public class ChannelAdapterModel {
 
+    @JsonIgnore
     private String inputChannel;
+    @JsonIgnore
     private String outputChannel;
+    @JsonIgnore
     private String source;
 
     public String getInputChannel() {

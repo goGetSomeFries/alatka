@@ -1,18 +1,23 @@
 package com.alatka.framework.gateway.property;
 
+import javax.validation.Valid;
+
 public class GenericStreamProperty {
 
     /**
      * 单工接收
      */
+    @Valid
     private SocketProperty socketR;
     /**
      * 单工发送
      */
+    @Valid
     private SocketProperty socketS;
     /**
      * 双工接收发送
      */
+    @Valid
     private SocketProperty socket;
 
 

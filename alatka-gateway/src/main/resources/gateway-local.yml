@@ -3,7 +3,7 @@ alatka.gateway:
     - id: test1
       upstream:
         socket:
-          enabled: true
+          enabled: false
           port: 10000
           connectTimeout: 1000
           readTimeout: 3000
@@ -12,26 +12,32 @@ alatka.gateway:
           tcpMessageMapper: passThroughTcpMessageMapper
           taskExecutor:
         http:
-          enabled: false
-          uri:
-          method:
-          bodyType:
+          enabled: true
+          paths:
+            - /test
+          methods:
+            - GET
+          bodyType: java.lang.String
       processors:
-        - type: request
-          channel:
-            name: channel.direct
-          handler:
+        - handler:
             name: handler.passThrough
       downstream:
         http:
-          enabled: true
-          uri:
-          method:
-          bodyType:
+          enabled: false
+          uri: http://localhost:9090/
+          method: GET
+          bodyType: java.lang.String
   definition:
     serializer:
       byteArraySingleTerminatorSerializer:
         terminator: 125
+    pollerMetadatas:
+      - id: defaultPollerMetadata
+        taskExecutor: defaultTaskExecutor
+        maxMessagesPerPoll: 1000
+        trigger: periodic
+        period: 300
+        fixedRate: true
     taskExecutors:
       - id: defaultTaskExecutor
         corePoolSize: 2

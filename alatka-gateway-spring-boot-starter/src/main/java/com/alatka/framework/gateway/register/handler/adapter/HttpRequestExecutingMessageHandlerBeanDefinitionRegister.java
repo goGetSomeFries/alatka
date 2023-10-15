@@ -13,7 +13,7 @@ public class HttpRequestExecutingMessageHandlerBeanDefinitionRegister extends Me
                 .genericBeanDefinition(beanClass(), () -> new HttpRequestExecutingMessageHandler(param.getUri()))
                 .addConstructorArgValue(param.getUri())
                 .addPropertyValue("expectedResponseType", param.getBodyType())
-                .addPropertyValue("httpMethod", param.getHttpMethod());
+                .addPropertyValue("httpMethod", param.getMethod());
         return builder;
     }
 

@@ -20,8 +20,4 @@ public class PassThroughBeanDefinitionRegister extends MessageHandlerBeanDefinit
         return BridgeHandler.class;
     }
 
-    @Override
-    protected String aliasName() {
-        return ALIAS_NAME;
-    }
 }

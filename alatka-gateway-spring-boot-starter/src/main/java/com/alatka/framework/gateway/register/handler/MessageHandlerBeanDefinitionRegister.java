@@ -14,4 +14,9 @@ public abstract class MessageHandlerBeanDefinitionRegister<T extends MessageHand
     protected void postRegister(BeanDefinitionBuilder builder, MessageHandlerModel param) {
         builder.addPropertyValue(OUTPUT_CHANNEL, param.getOutputChannel());
     }
+
+    @Override
+    protected String beanNameSuffix() {
+        return "handler";
+    }
 }

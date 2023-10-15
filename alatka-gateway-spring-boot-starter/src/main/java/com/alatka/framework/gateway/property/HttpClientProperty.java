@@ -13,7 +13,7 @@ public class HttpClientProperty extends MessageHandlerModel {
     @NotBlank
     private String uri;
     @NotNull
-    private HttpMethod httpMethod;
+    private HttpMethod method;
     @NotNull
     private Class<?> bodyType;
 
@@ -25,12 +25,12 @@ public class HttpClientProperty extends MessageHandlerModel {
         this.uri = uri;
     }
 
-    public HttpMethod getHttpMethod() {
-        return httpMethod;
+    public HttpMethod getMethod() {
+        return method;
     }
 
-    public void setHttpMethod(HttpMethod httpMethod) {
-        this.httpMethod = httpMethod;
+    public void setMethod(HttpMethod method) {
+        this.method = method;
     }
 
     public Class<?> getBodyType() {
