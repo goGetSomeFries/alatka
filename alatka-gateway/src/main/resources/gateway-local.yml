@@ -17,11 +17,21 @@ alatka.gateway:
             - /test
           methods:
             - GET
+            - POST
           bodyType: java.lang.String
       processors:
         - handler:
             name: handler.passThrough
       downstream:
+        socket:
+          enabled: true
+          host: localhost
+          port: 9999
+          connectTimeout: 1000
+          readTimeout: 3000
+          serializer: byteArrayCrLfSerializer
+          deserializer: byteArrayCrLfSerializer
+          tcpMessageMapper: passThroughTcpMessageMapper
         http:
           enabled: false
           uri: http://localhost:9090/

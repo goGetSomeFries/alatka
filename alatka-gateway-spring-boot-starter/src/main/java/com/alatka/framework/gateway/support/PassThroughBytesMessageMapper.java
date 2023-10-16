@@ -12,6 +12,7 @@ import java.util.Map;
  * @author ybliu
  */
 public class PassThroughBytesMessageMapper implements BytesMessageMapper {
+
     @Override
     public Message<?> toMessage(byte[] bytes, Map<String, Object> headers) {
         return MessageBuilder.withPayload(bytes).copyHeaders(headers).build();

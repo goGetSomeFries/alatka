@@ -11,10 +11,8 @@ public class PollerMetadataProperty extends SupportModel {
     private String taskExecutor;
     @NotNull
     private Long maxMessagesPerPoll;
-
     @NotBlank
     private String trigger;
-
     @NotNull
     private Long period;
     private Boolean fixedRate = false;

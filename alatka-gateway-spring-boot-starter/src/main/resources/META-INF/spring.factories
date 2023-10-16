@@ -1,3 +1,3 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
 com.alatka.framework.gateway.GatewayInitialization,\
-com.alatka.framework.gateway.AutoConfiguration
+com.alatka.framework.gateway.config.GatewayAutoConfiguration

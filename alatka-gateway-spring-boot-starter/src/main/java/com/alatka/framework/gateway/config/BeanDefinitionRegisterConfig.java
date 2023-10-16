@@ -4,6 +4,7 @@ import com.alatka.framework.gateway.register.adapter.HttpRequestHandlingMessagin
 import com.alatka.framework.gateway.register.channel.DirectChannelBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.consumer.ConsumerEndpointBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.handler.PassThroughBeanDefinitionRegister;
+import com.alatka.framework.gateway.register.handler.adapter.TcpOutboundGatewayBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.support.PollerMetadataBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.support.TaskExecutorBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.support.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
@@ -42,6 +43,11 @@ public class BeanDefinitionRegisterConfig {
     @Bean
     public HttpRequestHandlingMessagingGatewayBeanDefinitionRegister httpRequestHandlingMessagingGatewayBeanDefinitionRegister() {
         return new HttpRequestHandlingMessagingGatewayBeanDefinitionRegister();
+    }
+
+    @Bean
+    public TcpOutboundGatewayBeanDefinitionRegister tcpOutboundGatewayBeanDefinitionRegister() {
+        return new TcpOutboundGatewayBeanDefinitionRegister();
     }
 
     // handler

@@ -1,15 +1,12 @@
 package com.alatka.framework.gateway.config;
 
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.integration.ip.config.TcpConnectionFactoryFactoryBean;
 import org.springframework.integration.ip.tcp.serializer.*;
 
 @Configuration
-@ConditionalOnBean(TcpConnectionFactoryFactoryBean.class)
 public class SerializerConfig {
 
     /**

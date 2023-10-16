@@ -1,11 +1,14 @@
 package com.alatka.framework.gateway.property;
 
+import javax.validation.Valid;
 import java.util.List;
 
 public class DefinitionProperty {
 
+    @Valid
     List<TaskExecutorProperty> taskExecutors;
 
+    @Valid
     List<PollerMetadataProperty> pollerMetadatas;
 
     public List<TaskExecutorProperty> getTaskExecutors() {

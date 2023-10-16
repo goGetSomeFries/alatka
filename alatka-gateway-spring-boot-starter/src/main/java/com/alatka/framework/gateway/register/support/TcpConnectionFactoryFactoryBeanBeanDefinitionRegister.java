@@ -43,7 +43,7 @@ public class TcpConnectionFactoryFactoryBeanBeanDefinitionRegister extends BeanD
         }
         builder.addPropertyReference("serializer", param.getSerializer());
         builder.addPropertyReference("deserializer", param.getDeserializer());
-        builder.addPropertyReference("tcpMessageMapper", param.getTcpMessageMapper());
+        builder.addPropertyReference("mapper", param.getTcpMessageMapper());
         if (param.getTaskExecutor() != null) {
             builder.addPropertyReference("taskExecutor", param.getTaskExecutor());
         }

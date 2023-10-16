@@ -2,12 +2,20 @@ package com.alatka.framework.gateway.property;
 
 import com.alatka.framework.gateway.model.SupportModel;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+
 public class TaskExecutorProperty extends SupportModel {
 
+    @NotNull
     private Integer corePoolSize;
+    @NotNull
     private Integer maxPoolSize;
+    @NotNull
     private Integer queueCapacity;
+    @NotNull
     private Integer keepAliveSeconds;
+    @NotBlank
     private String threadNamePrefix;
 
     public Integer getCorePoolSize() {

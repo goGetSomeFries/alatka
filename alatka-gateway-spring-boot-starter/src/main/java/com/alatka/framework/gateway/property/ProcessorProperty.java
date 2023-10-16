@@ -11,6 +11,7 @@ public class ProcessorProperty {
 
     @Valid
     private ChannelProperty channel;
+
     @NotNull
     @Valid
     private HandlerProperty handler;
