@@ -142,7 +142,9 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
         if (list.isEmpty()) {
             return new ArrayList<>();
         }
-
+        if (type == ProcessorProperty.Type.reply) {
+            Collections.reverse(list);
+        }
         list.add(ChannelProperty.DEFAULT);
         AtomicInteger index = new AtomicInteger(0);
         return list.stream()
@@ -159,7 +161,11 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
      */
     private void buildProcessors(String routeId, List<ProcessorProperty> processors, ProcessorProperty.Type type, List<String> channelNames) {
         AtomicInteger index = new AtomicInteger(0);
-        processors.stream()
+        List<ProcessorProperty> list = new ArrayList<>(processors);
+        if (type == ProcessorProperty.Type.reply) {
+            Collections.reverse(list);
+        }
+        list.stream()
                 .filter(processor -> processor.getType() == type || processor.getType() == ProcessorProperty.Type.all)
                 .map(processor -> {
                     HandlerProperty handler = processor.getHandler();

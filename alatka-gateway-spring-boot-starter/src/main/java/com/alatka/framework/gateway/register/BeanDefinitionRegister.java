@@ -1,6 +1,8 @@
 package com.alatka.framework.gateway.register;
 
 import com.alatka.framework.tool.Validator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
@@ -10,6 +12,8 @@ import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.util.Assert;
 
 public abstract class BeanDefinitionRegister<T> implements BeanFactoryAware, InitializingBean {
+
+    protected final Logger logger = LoggerFactory.getLogger(getClass());
 
     private BeanDefinitionRegistry registry;
     private BeanFactory beanFactory;

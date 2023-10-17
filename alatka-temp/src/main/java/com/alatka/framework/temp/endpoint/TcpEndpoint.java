@@ -3,6 +3,7 @@ package com.alatka.framework.temp.endpoint;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.annotation.Transformer;
+import org.springframework.integration.channel.DirectChannel;
 import org.springframework.integration.ip.config.TcpConnectionFactoryFactoryBean;
 import org.springframework.integration.ip.tcp.TcpInboundGateway;
 import org.springframework.integration.ip.tcp.connection.TcpMessageMapper;
@@ -10,6 +11,7 @@ import org.springframework.integration.ip.tcp.serializer.ByteArrayCrLfSerializer
 import org.springframework.integration.mapping.BytesMessageMapper;
 import org.springframework.integration.support.MessageBuilder;
 import org.springframework.messaging.Message;
+import org.springframework.messaging.MessageChannel;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
@@ -33,7 +35,7 @@ public class TcpEndpoint {
         factoryBean.setType("server");
         factoryBean.setPort(9999);
         factoryBean.setConnectTimeout(2);
-        factoryBean.setSoTimeout(2000);
+        factoryBean.setSoTimeout(20000);
         factoryBean.setSingleUse(true);
 //        factoryBean.setTaskExecutor(null);
         factoryBean.setDeserializer(new ByteArrayCrLfSerializer());
@@ -53,6 +55,16 @@ public class TcpEndpoint {
         });
         factoryBean.setMapper(mapper);
         return factoryBean;
+    }
+
+    @Bean
+    public MessageChannel requestChannel() {
+        return new DirectChannel();
+    }
+
+    @Bean
+    public MessageChannel replyChannel() {
+        return new DirectChannel();
     }
 
     @Transformer(inputChannel = "requestChannel", outputChannel = "replyChannel")

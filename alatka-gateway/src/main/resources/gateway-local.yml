@@ -1,6 +1,6 @@
 alatka.gateway:
   routes:
-    - id: test1
+    - id: test
       upstream:
         socket:
           enabled: false
@@ -21,7 +21,21 @@ alatka.gateway:
           bodyType: java.lang.String
       processors:
         - handler:
-            name: handler.passThrough
+            name: handler.logger
+            params:
+              expression: "'payload: ' + payload"
+        - type: request
+          handler:
+            name: handler.transformer
+            params:
+              type: stringToBytes
+              charset: UTF-8
+        - type: reply
+          handler:
+            name: handler.transformer
+            params:
+              type: bytesToString
+              charset: UTF-8
       downstream:
         socket:
           enabled: true
@@ -37,6 +51,7 @@ alatka.gateway:
           uri: http://localhost:9090/
           method: GET
           bodyType: java.lang.String
+      bypass:
   definition:
     serializer:
       byteArraySingleTerminatorSerializer:
