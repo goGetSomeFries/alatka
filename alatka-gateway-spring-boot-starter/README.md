@@ -1,3 +1,6 @@
 - validate为验证gateway.yml配置是否完整还是构建组件时是否完整
 - JavaUtils
 - 默认配置taskExecutor pollerMetadata ...
+- bypass
+- upstream 多个接收组件
+- banner.txt
