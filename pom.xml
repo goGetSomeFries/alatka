@@ -20,6 +20,8 @@
         <module>alatka-temp</module>
         <module>alatka-gateway-spring-boot-starter</module>
         <module>alatka-tool</module>
+        <module>alatka-gateway-socket</module>
+        <module>alatka-gateway-http</module>
     </modules>
 
     <dependencyManagement>
@@ -27,7 +29,17 @@
             <dependency>
                 <groupId>com.alatka.framework</groupId>
                 <artifactId>alatka-tool</artifactId>
-                <version>1.0-SNAPSHOT</version>
+                <version>${version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.framework</groupId>
+                <artifactId>alatka-gateway-socket</artifactId>
+                <version>${version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.framework</groupId>
+                <artifactId>alatka-gateway-http</artifactId>
+                <version>${version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

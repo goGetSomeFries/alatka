@@ -10,8 +10,12 @@ import com.alatka.framework.gateway.register.handler.adapter.TcpOutboundGatewayB
 import com.alatka.framework.gateway.register.support.PollerMetadataBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.support.TaskExecutorBeanDefinitionRegister;
 import com.alatka.framework.gateway.register.support.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.integration.http.inbound.HttpRequestHandlingMessagingGateway;
+import org.springframework.integration.ip.config.TcpConnectionFactoryFactoryBean;
+import org.springframework.integration.ip.tcp.TcpOutboundGateway;
 
 /**
  * @author ybliu
@@ -21,60 +25,63 @@ public class BeanDefinitionRegisterConfig {
 
     // support
     @Bean
-    public TaskExecutorBeanDefinitionRegister taskExecutorBeanDefinitionRegister() {
+    public static TaskExecutorBeanDefinitionRegister taskExecutorBeanDefinitionRegister() {
         return new TaskExecutorBeanDefinitionRegister();
     }
 
     @Bean
-    public PollerMetadataBeanDefinitionRegister pollerMetadataBeanDefinitionRegister() {
+    public static PollerMetadataBeanDefinitionRegister pollerMetadataBeanDefinitionRegister() {
         return new PollerMetadataBeanDefinitionRegister();
     }
 
     @Bean
-    public TcpConnectionFactoryFactoryBeanBeanDefinitionRegister tcpConnectionFactoryFactoryBeanBeanDefinitionRegister() {
+    @ConditionalOnClass(TcpConnectionFactoryFactoryBean.class)
+    public static TcpConnectionFactoryFactoryBeanBeanDefinitionRegister tcpConnectionFactoryFactoryBeanBeanDefinitionRegister() {
         return new TcpConnectionFactoryFactoryBeanBeanDefinitionRegister();
     }
     // =====================================
 
     // channel
     @Bean({"directChannelBeanDefinitionRegister", DirectChannelBeanDefinitionRegister.ALIAS_NAME})
-    public DirectChannelBeanDefinitionRegister directChannelBeanDefinitionRegister() {
+    public static DirectChannelBeanDefinitionRegister directChannelBeanDefinitionRegister() {
         return new DirectChannelBeanDefinitionRegister();
     }
     // =====================================
 
     // channel adapter
     @Bean
-    public HttpRequestHandlingMessagingGatewayBeanDefinitionRegister httpRequestHandlingMessagingGatewayBeanDefinitionRegister() {
+    @ConditionalOnClass(HttpRequestHandlingMessagingGateway.class)
+    public static HttpRequestHandlingMessagingGatewayBeanDefinitionRegister httpRequestHandlingMessagingGatewayBeanDefinitionRegister() {
         return new HttpRequestHandlingMessagingGatewayBeanDefinitionRegister();
     }
 
     @Bean
-    public TcpOutboundGatewayBeanDefinitionRegister tcpOutboundGatewayBeanDefinitionRegister() {
+    @ConditionalOnClass(TcpOutboundGateway.class)
+    public static TcpOutboundGatewayBeanDefinitionRegister tcpOutboundGatewayBeanDefinitionRegister() {
         return new TcpOutboundGatewayBeanDefinitionRegister();
     }
     // =====================================
 
     // handler
     @Bean({"passThroughBeanDefinitionRegister", PassThroughBeanDefinitionRegister.ALIAS_NAME})
-    public PassThroughBeanDefinitionRegister passThroughBeanDefinitionRegister() {
+    public static PassThroughBeanDefinitionRegister passThroughBeanDefinitionRegister() {
         return new PassThroughBeanDefinitionRegister();
     }
 
     @Bean({"loggerBeanDefinitionRegister", LoggerBeanDefinitionRegister.ALIAS_NAME})
-    public LoggerBeanDefinitionRegister loggerBeanDefinitionRegister() {
+    public static LoggerBeanDefinitionRegister loggerBeanDefinitionRegister() {
         return new LoggerBeanDefinitionRegister();
     }
 
     @Bean({"transformerBeanDefinitionRegister", TransformerBeanDefinitionRegister.ALIAS_NAME})
-    public TransformerBeanDefinitionRegister transformerBeanDefinitionRegister() {
+    public static TransformerBeanDefinitionRegister transformerBeanDefinitionRegister() {
         return new TransformerBeanDefinitionRegister();
     }
     // =====================================
 
     // consumer endpoint
     @Bean
-    public ConsumerEndpointBeanDefinitionRegister consumerEndpointBeanDefinitionRegister() {
+    public static ConsumerEndpointBeanDefinitionRegister consumerEndpointBeanDefinitionRegister() {
         return new ConsumerEndpointBeanDefinitionRegister();
 
     }

@@ -1,0 +1,3 @@
+alatka.gateway:
+  version: @project.version@
+  formatted-version: (v@project.version@)

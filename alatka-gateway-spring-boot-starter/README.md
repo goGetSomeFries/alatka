@@ -3,4 +3,6 @@
 - 默认配置taskExecutor pollerMetadata ...
 - bypass
 - upstream 多个接收组件
-- banner.txt
+- 封装alatka-gateway-ip.pom alatka-gateway-http.pom ...
+- 解析gateway.yml逻辑重构
+- 项目结构重构
