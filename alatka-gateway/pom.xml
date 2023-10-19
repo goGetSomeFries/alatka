@@ -2,29 +2,50 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
     <parent>
         <artifactId>alatka</artifactId>
-        <groupId>com.alatka.framework</groupId>
-        <version>1.0-SNAPSHOT</version>
+        <groupId>com.alatka</groupId>
+        <version>1.0.0</version>
     </parent>
-    <modelVersion>4.0.0</modelVersion>
 
+    <groupId>com.alatka.gateway</groupId>
     <artifactId>alatka-gateway</artifactId>
+    <version>${revision}</version>
+    <packaging>pom</packaging>
 
+    <modules>
+        <module>alatka-gateway-http</module>
+        <module>alatka-gateway-socket</module>
+        <module>alatka-gateway-spring-boot-starter</module>
+    </modules>
+    <properties>
+        <revision>0.1.0</revision>
+    </properties>
 
-    <dependencies>
-        <dependency>
-            <groupId>com.alatka.framework</groupId>
-            <artifactId>alatka-gateway-spring-boot-starter</artifactId>
-            <version>1.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-configuration-processor</artifactId>
-        </dependency>
-    </dependencies>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-spring-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-http</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-socket</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.support</groupId>
+                <artifactId>alatka-tool</artifactId>
+                <version>${alatka-support-version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
 </project>
