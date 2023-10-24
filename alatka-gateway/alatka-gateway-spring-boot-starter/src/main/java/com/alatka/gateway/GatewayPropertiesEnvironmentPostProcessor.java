@@ -12,6 +12,7 @@ import org.springframework.core.io.Resource;
 import java.io.IOException;
 
 /**
+ * TODO
  * 构造banner前生成变量
  *
  * @author ybliu

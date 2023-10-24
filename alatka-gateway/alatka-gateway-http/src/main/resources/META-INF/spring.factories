@@ -1,6 +1,2 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-com.alatka.gateway.GatewayAutoConfiguration,\
-com.alatka.gateway.GatewayInitialization
-
-org.springframework.boot.env.EnvironmentPostProcessor=\
-com.alatka.gateway.GatewayPropertiesEnvironmentPostProcessor
+com.alatka.gateway.config.http.BeanDefinitionRegisterConfig

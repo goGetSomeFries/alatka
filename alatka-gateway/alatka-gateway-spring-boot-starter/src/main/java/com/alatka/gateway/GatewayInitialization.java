@@ -7,6 +7,7 @@ import com.alatka.gateway.property.*;
 import com.alatka.gateway.register.BeanDefinitionRegisterUtil;
 import com.alatka.gateway.register.adapter.HttpRequestHandlingMessagingGatewayBeanDefinitionRegister;
 import com.alatka.gateway.register.adapter.TcpInboundGatewayBeanDefinitionRegister;
+import com.alatka.gateway.register.handler.RouterBeanDefinitionRegister;
 import com.alatka.gateway.register.handler.adapter.HttpRequestExecutingMessageHandlerBeanDefinitionRegister;
 import com.alatka.gateway.register.handler.adapter.TcpOutboundGatewayBeanDefinitionRegister;
 import com.alatka.gateway.register.support.PollerMetadataBeanDefinitionRegister;
@@ -76,7 +77,7 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
     private void buildRoutes(List<RouteProperty> routes) {
         for (RouteProperty route : routes) {
             // 初始化processors配置
-            List<ProcessorProperty> processors = this.initProcessors(route.getProcessors(), route.getType());
+            List<ProcessorProperty> processors = this.initProcessors(route.getProcessors(), route.getBypass(), route.getType());
             // 构建请求channel
             List<String> requestChannelNames =
                     this.buildChannels(route.getId(), processors, ProcessorProperty.Type.request);
@@ -103,10 +104,11 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
      * 初始化processors，补齐配置中的默认值
      *
      * @param processors 初始化前的processors
+     * @param bypass
      * @param routeType  参考 {@link RouteProperty.Type}
      * @return 初始化后的processors
      */
-    private List<ProcessorProperty> initProcessors(List<ProcessorProperty> processors, RouteProperty.Type routeType) {
+    private List<ProcessorProperty> initProcessors(List<ProcessorProperty> processors, BypassProperty bypass, RouteProperty.Type routeType) {
         if (processors == null || processors.isEmpty()) {
             ProcessorProperty processor = new ProcessorProperty();
             processor.setType(ProcessorProperty.defaultType(routeType));
@@ -114,6 +116,16 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
             processor.setHandler(HandlerProperty.DEFAULT);
             processors = Collections.singletonList(processor);
         }
+        if (bypass != null && bypass.getEnabled()) {
+            ProcessorProperty processor = new ProcessorProperty();
+            HandlerProperty handler = new HandlerProperty();
+            handler.setName(RouterBeanDefinitionRegister.ALIAS_NAME);
+            handler.setParams(null);
+            processor.setHandler(handler);
+            processor.setType(bypass.getType());
+            processor.setChannel(ChannelProperty.DEFAULT);
+        }
+
         return processors.stream()
                 .filter(ProcessorProperty::getEnabled)
                 .peek(processor -> {
@@ -124,6 +136,10 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
                         processor.setChannel(ChannelProperty.DEFAULT);
                     }
                 }).collect(Collectors.toList());
+    }
+
+    private void buildBypass(String routeId) {
+
     }
 
     /**

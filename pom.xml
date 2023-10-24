@@ -17,7 +17,6 @@
 
     <modules>
         <module>alatka-gateway</module>
-        <!--        <module>alatka-temp</module>-->
         <module>alatka-support</module>
     </modules>
 
@@ -48,6 +47,26 @@
             <dependency>
                 <groupId>com.alatka.gateway</groupId>
                 <artifactId>alatka-gateway-socket</artifactId>
+                <version>${alatka-gateway-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-rabbitmq</artifactId>
+                <version>${alatka-gateway-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-kafka</artifactId>
+                <version>${alatka-gateway-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-webservice</artifactId>
+                <version>${alatka-gateway-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-websocket</artifactId>
                 <version>${alatka-gateway-version}</version>
             </dependency>
             <!-- support -->

@@ -1,21 +1,15 @@
 package com.alatka.gateway.config;
 
-import com.alatka.gateway.register.adapter.HttpRequestHandlingMessagingGatewayBeanDefinitionRegister;
 import com.alatka.gateway.register.channel.DirectChannelBeanDefinitionRegister;
 import com.alatka.gateway.register.consumer.ConsumerEndpointBeanDefinitionRegister;
 import com.alatka.gateway.register.handler.LoggerBeanDefinitionRegister;
 import com.alatka.gateway.register.handler.PassThroughBeanDefinitionRegister;
+import com.alatka.gateway.register.handler.RouterBeanDefinitionRegister;
 import com.alatka.gateway.register.handler.TransformerBeanDefinitionRegister;
-import com.alatka.gateway.register.handler.adapter.TcpOutboundGatewayBeanDefinitionRegister;
 import com.alatka.gateway.register.support.PollerMetadataBeanDefinitionRegister;
 import com.alatka.gateway.register.support.TaskExecutorBeanDefinitionRegister;
-import com.alatka.gateway.register.support.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.integration.http.inbound.HttpRequestHandlingMessagingGateway;
-import org.springframework.integration.ip.config.TcpConnectionFactoryFactoryBean;
-import org.springframework.integration.ip.tcp.TcpOutboundGateway;
 
 /**
  * @author ybliu
@@ -34,34 +28,14 @@ public class BeanDefinitionRegisterConfig {
         return new PollerMetadataBeanDefinitionRegister();
     }
 
-    @Bean
-    @ConditionalOnClass(TcpConnectionFactoryFactoryBean.class)
-    public static TcpConnectionFactoryFactoryBeanBeanDefinitionRegister tcpConnectionFactoryFactoryBeanBeanDefinitionRegister() {
-        return new TcpConnectionFactoryFactoryBeanBeanDefinitionRegister();
-    }
     // =====================================
-
     // channel
     @Bean({"directChannelBeanDefinitionRegister", DirectChannelBeanDefinitionRegister.ALIAS_NAME})
     public static DirectChannelBeanDefinitionRegister directChannelBeanDefinitionRegister() {
         return new DirectChannelBeanDefinitionRegister();
     }
+
     // =====================================
-
-    // channel adapter
-    @Bean
-    @ConditionalOnClass(HttpRequestHandlingMessagingGateway.class)
-    public static HttpRequestHandlingMessagingGatewayBeanDefinitionRegister httpRequestHandlingMessagingGatewayBeanDefinitionRegister() {
-        return new HttpRequestHandlingMessagingGatewayBeanDefinitionRegister();
-    }
-
-    @Bean
-    @ConditionalOnClass(TcpOutboundGateway.class)
-    public static TcpOutboundGatewayBeanDefinitionRegister tcpOutboundGatewayBeanDefinitionRegister() {
-        return new TcpOutboundGatewayBeanDefinitionRegister();
-    }
-    // =====================================
-
     // handler
     @Bean({"passThroughBeanDefinitionRegister", PassThroughBeanDefinitionRegister.ALIAS_NAME})
     public static PassThroughBeanDefinitionRegister passThroughBeanDefinitionRegister() {
@@ -77,8 +51,13 @@ public class BeanDefinitionRegisterConfig {
     public static TransformerBeanDefinitionRegister transformerBeanDefinitionRegister() {
         return new TransformerBeanDefinitionRegister();
     }
-    // =====================================
 
+    @Bean({"routerBeanDefinitionRegister", RouterBeanDefinitionRegister.ALIAS_NAME})
+    public static RouterBeanDefinitionRegister routerBeanDefinitionRegister() {
+        return new RouterBeanDefinitionRegister();
+    }
+
+    // =====================================
     // consumer endpoint
     @Bean
     public static ConsumerEndpointBeanDefinitionRegister consumerEndpointBeanDefinitionRegister() {

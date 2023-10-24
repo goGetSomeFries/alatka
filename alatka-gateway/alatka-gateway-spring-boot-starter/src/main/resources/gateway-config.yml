@@ -1,3 +1,15 @@
 alatka.gateway:
   version: @project.version@
   formatted-version: (v@project.version@)
+  taskExecutor:
+    corePoolSize: 2
+    maxPoolSize: 5
+    queueCapacity: 5
+    keepAliveSeconds: 60
+    threadNamePrefix: alatka-gateway-
+  taskScheduler:
+    corePoolSize: 2
+    threadNamePrefix: alatka-gateway-scheduler-
+  pollerMetadata:
+    period: 200
+    maxPerPoll: 1000

@@ -1,4 +1,4 @@
-package com.alatka.gateway.config;
+package com.alatka.gateway.config.socket;
 
 
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;

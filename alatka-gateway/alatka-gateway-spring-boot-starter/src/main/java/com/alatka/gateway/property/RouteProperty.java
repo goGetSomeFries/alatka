@@ -17,6 +17,8 @@ public class RouteProperty {
     private DownstreamProperty downstream;
     @Valid
     private List<ProcessorProperty> processors;
+    @Valid
+    private BypassProperty bypass;
 
     public enum Type {
         SYNC_D, SYNC_S, ASYNC_S
@@ -60,5 +62,13 @@ public class RouteProperty {
 
     public void setProcessors(List<ProcessorProperty> processors) {
         this.processors = processors;
+    }
+
+    public BypassProperty getBypass() {
+        return bypass;
+    }
+
+    public void setBypass(BypassProperty bypass) {
+        this.bypass = bypass;
     }
 }

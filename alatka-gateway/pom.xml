@@ -15,9 +15,13 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>alatka-gateway-spring-boot-starter</module>
         <module>alatka-gateway-http</module>
         <module>alatka-gateway-socket</module>
-        <module>alatka-gateway-spring-boot-starter</module>
+        <module>alatka-gateway-rabbitmq</module>
+        <module>alatka-gateway-kafka</module>
+        <module>alatka-gateway-webservice</module>
+        <module>alatka-gateway-websocket</module>
     </modules>
     <properties>
         <revision>0.1.0</revision>
@@ -38,6 +42,26 @@
             <dependency>
                 <groupId>com.alatka.gateway</groupId>
                 <artifactId>alatka-gateway-socket</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-rabbitmq</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-kafka</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-webservice</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.gateway</groupId>
+                <artifactId>alatka-gateway-websocket</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
