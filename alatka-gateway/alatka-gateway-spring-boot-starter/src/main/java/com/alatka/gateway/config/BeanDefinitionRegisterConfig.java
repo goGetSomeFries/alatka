@@ -1,6 +1,7 @@
 package com.alatka.gateway.config;
 
 import com.alatka.gateway.register.channel.DirectChannelBeanDefinitionRegister;
+import com.alatka.gateway.register.channel.QueueChannelBeanDefinitionRegister;
 import com.alatka.gateway.register.consumer.ConsumerEndpointBeanDefinitionRegister;
 import com.alatka.gateway.register.handler.LoggerBeanDefinitionRegister;
 import com.alatka.gateway.register.handler.PassThroughBeanDefinitionRegister;
@@ -33,6 +34,11 @@ public class BeanDefinitionRegisterConfig {
     @Bean({"directChannelBeanDefinitionRegister", DirectChannelBeanDefinitionRegister.ALIAS_NAME})
     public static DirectChannelBeanDefinitionRegister directChannelBeanDefinitionRegister() {
         return new DirectChannelBeanDefinitionRegister();
+    }
+
+    @Bean({"queueChannelBeanDefinitionRegister", QueueChannelBeanDefinitionRegister.ALIAS_NAME})
+    public static QueueChannelBeanDefinitionRegister queueChannelBeanDefinitionRegister() {
+        return new QueueChannelBeanDefinitionRegister();
     }
 
     // =====================================

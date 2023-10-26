@@ -1,5 +1,6 @@
 package com.alatka.gateway.config;
 
+import com.alatka.gateway.GatewayConstant;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
@@ -17,10 +18,10 @@ import java.util.concurrent.ThreadPoolExecutor;
 @Configuration
 public class SupportConfig {
 
-    @Value("${alatka.gateway.period}")
+    @Value("${alatka.gateway.pollerMetadata.period}")
     private long period;
 
-    @Value("${alatka.gateway.maxPerPoll}")
+    @Value("${alatka.gateway.pollerMetadata.maxPerPoll}")
     private long maxPerPoll;
 
     @Value("${alatka.gateway.taskExecutor.corePoolSize}")
@@ -45,7 +46,7 @@ public class SupportConfig {
     private String schedulerThreadNamePrefix;
 
     @Bean
-    @ConditionalOnMissingBean(name = "defaultPollerMetadata")
+    @ConditionalOnMissingBean(name = GatewayConstant.DEFAULT_POLLER_METADATA)
     public PollerMetadata pollerMetadata() {
         PollerMetadata pollerMetadata = new PollerMetadata();
         PeriodicTrigger trigger = new PeriodicTrigger(period);
@@ -57,7 +58,7 @@ public class SupportConfig {
     }
 
     @Bean
-    @ConditionalOnMissingBean(name = "defaultTaskExecutor")
+    @ConditionalOnMissingBean(name = GatewayConstant.DEFAULT_TASK_EXECUTOR)
     public ThreadPoolTaskExecutor defaultTaskExecutor() {
         ThreadPoolTaskExecutor taskExecutor = new ThreadPoolTaskExecutor();
         taskExecutor.setCorePoolSize(corePoolSize);
@@ -70,7 +71,7 @@ public class SupportConfig {
     }
 
     @Bean
-    @ConditionalOnMissingBean(name = "defaultTaskScheduler")
+    @ConditionalOnMissingBean(name = GatewayConstant.DEFAULT_TASK_SCHEDULER)
     public ThreadPoolTaskScheduler taskScheduler() {
         ThreadPoolTaskScheduler taskScheduler = new ThreadPoolTaskScheduler();
         taskScheduler.setPoolSize(schedulerCorePoolSize);

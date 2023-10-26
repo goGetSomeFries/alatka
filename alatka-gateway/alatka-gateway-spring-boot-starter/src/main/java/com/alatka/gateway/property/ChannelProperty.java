@@ -1,9 +1,13 @@
 package com.alatka.gateway.property;
 
 import com.alatka.gateway.register.channel.DirectChannelBeanDefinitionRegister;
+import com.alatka.gateway.register.channel.PollableChannelBeanDefinitionRegister;
+import com.alatka.gateway.register.channel.SubscribableChannelBeanDefinitionRegister;
 import org.springframework.util.ClassUtils;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class ChannelProperty {
@@ -17,7 +21,27 @@ public class ChannelProperty {
     }
 
     private String name;
-    private List<Class<?>> types;
+    private Map<String, String> params;
+    private List<Class<?>> classes;
+
+    public enum ChannelType {
+        POLLABLE(PollableChannelBeanDefinitionRegister.ALIAS_PREFIX),
+        SUBSCRIBABLE(SubscribableChannelBeanDefinitionRegister.ALIAS_PREFIX);
+
+        private String aliasPrefix;
+
+        ChannelType(String aliasPrefix) {
+            this.aliasPrefix = aliasPrefix;
+        }
+
+    }
+
+    public ChannelType type() {
+        return Arrays.stream(ChannelType.values())
+                .filter(type -> this.name.startsWith(type.aliasPrefix))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("name : " + name + " 无对应ChannelType实例"));
+    }
 
     public String getName() {
         return name;
@@ -27,12 +51,20 @@ public class ChannelProperty {
         this.name = name;
     }
 
-    public List<Class<?>> getTypes() {
-        return types;
+    public Map<String, String> getParams() {
+        return params;
     }
 
-    public void setTypes(List<String> types) {
-        this.types = types.stream().map(type -> {
+    public void setParams(Map<String, String> params) {
+        this.params = params;
+    }
+
+    public List<Class<?>> getClasses() {
+        return classes;
+    }
+
+    public void setClasses(List<String> classes) {
+        this.classes = classes.stream().map(type -> {
             try {
                 return ClassUtils.forName(type, this.getClass().getClassLoader());
             } catch (ClassNotFoundException e) {
