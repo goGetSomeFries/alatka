@@ -1,10 +1,10 @@
 package com.alatka.gateway.config.socket;
 
-import com.alatka.gateway.register.adapter.TcpInboundGatewayBeanDefinitionRegister;
-import com.alatka.gateway.register.adapter.TcpReceivingChannelAdapterBeanDefinitionRegister;
-import com.alatka.gateway.register.handler.adapter.TcpOutboundGatewayBeanDefinitionRegister;
-import com.alatka.gateway.register.handler.adapter.TcpSendingMessageHandlerBeanDefinitionRegister;
-import com.alatka.gateway.register.support.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
+import com.alatka.gateway.component.adapter.TcpInboundGatewayBeanDefinitionRegister;
+import com.alatka.gateway.component.adapter.TcpReceivingChannelAdapterBeanDefinitionRegister;
+import com.alatka.gateway.component.handler.adapter.TcpOutboundGatewayBeanDefinitionRegister;
+import com.alatka.gateway.component.handler.adapter.TcpSendingMessageHandlerBeanDefinitionRegister;
+import com.alatka.gateway.component.support.TcpConnectionFactoryFactoryBeanBeanDefinitionRegister;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

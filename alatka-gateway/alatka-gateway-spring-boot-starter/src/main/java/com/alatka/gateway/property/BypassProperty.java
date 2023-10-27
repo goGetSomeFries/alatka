@@ -8,6 +8,8 @@ public class BypassProperty extends DownstreamProperty {
 
     private Boolean sync = false;
 
+    private Boolean logReply = true;
+
     private ProcessorProperty.Type type;
 
     public Boolean getEnabled() {
@@ -32,6 +34,14 @@ public class BypassProperty extends DownstreamProperty {
 
     public void setSync(Boolean sync) {
         this.sync = sync;
+    }
+
+    public Boolean getLogReply() {
+        return logReply;
+    }
+
+    public void setLogReply(Boolean logReply) {
+        this.logReply = logReply;
     }
 
     public ProcessorProperty.Type getType() {

@@ -1,0 +1,17 @@
+package com.alatka.gateway.component.adapter;
+
+import com.alatka.gateway.model.ChannelAdapterModel;
+import org.springframework.beans.factory.support.BeanDefinitionBuilder;
+
+public abstract class GatewayBeanDefinitionRegister<T extends ChannelAdapterModel> extends ChannelAdapterBeanDefinitionRegister<T> {
+
+    private static final String REQUEST_CHANNEL = "requestChannelName";
+    private static final String REPLY_CHANNEL = "replyChannelName";
+
+    @Override
+    protected void postRegister(BeanDefinitionBuilder builder, ChannelAdapterModel param) {
+        builder.addPropertyValue(REQUEST_CHANNEL, param.getOutputChannel());
+        builder.addPropertyValue(REPLY_CHANNEL, param.getInputChannel());
+    }
+
+}

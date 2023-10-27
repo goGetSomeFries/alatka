@@ -5,6 +5,9 @@ import com.alatka.gateway.model.SupportModel;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+/**
+ * @author ybliu
+ */
 public class PollerMetadataProperty extends SupportModel {
 
     @NotNull

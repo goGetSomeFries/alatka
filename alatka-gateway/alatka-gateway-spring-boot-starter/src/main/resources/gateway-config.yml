@@ -1,6 +1,9 @@
 alatka.gateway:
   version: @project.version@
   formatted-version: (v@project.version@)
+  logger:
+    info: "'payload: ' + payload + '; headers: ' + headers"
+    error:
   taskExecutor:
     corePoolSize: 2
     maxPoolSize: 5

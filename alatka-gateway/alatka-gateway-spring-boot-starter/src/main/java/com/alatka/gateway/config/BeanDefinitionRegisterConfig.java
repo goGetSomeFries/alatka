@@ -1,14 +1,14 @@
 package com.alatka.gateway.config;
 
-import com.alatka.gateway.register.channel.DirectChannelBeanDefinitionRegister;
-import com.alatka.gateway.register.channel.QueueChannelBeanDefinitionRegister;
-import com.alatka.gateway.register.consumer.ConsumerEndpointBeanDefinitionRegister;
-import com.alatka.gateway.register.handler.LoggerBeanDefinitionRegister;
-import com.alatka.gateway.register.handler.PassThroughBeanDefinitionRegister;
-import com.alatka.gateway.register.handler.RouterBeanDefinitionRegister;
-import com.alatka.gateway.register.handler.TransformerBeanDefinitionRegister;
-import com.alatka.gateway.register.support.PollerMetadataBeanDefinitionRegister;
-import com.alatka.gateway.register.support.TaskExecutorBeanDefinitionRegister;
+import com.alatka.gateway.component.channel.DirectChannelBeanDefinitionRegister;
+import com.alatka.gateway.component.channel.QueueChannelBeanDefinitionRegister;
+import com.alatka.gateway.component.consumer.ConsumerEndpointBeanDefinitionRegister;
+import com.alatka.gateway.component.handler.LoggerBeanDefinitionRegister;
+import com.alatka.gateway.component.handler.PassThroughBeanDefinitionRegister;
+import com.alatka.gateway.component.handler.RouterBeanDefinitionRegister;
+import com.alatka.gateway.component.handler.TransformerBeanDefinitionRegister;
+import com.alatka.gateway.component.support.PollerMetadataBeanDefinitionRegister;
+import com.alatka.gateway.component.support.TaskExecutorBeanDefinitionRegister;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

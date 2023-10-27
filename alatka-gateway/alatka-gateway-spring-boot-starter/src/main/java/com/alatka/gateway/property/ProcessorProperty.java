@@ -20,7 +20,7 @@ public class ProcessorProperty {
 
     private String taskScheduler;
 
-    public static enum Type {
+    public enum Type {
         all, request, reply
     }
 

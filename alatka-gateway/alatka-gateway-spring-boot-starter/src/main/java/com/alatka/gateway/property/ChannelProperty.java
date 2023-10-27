@@ -1,8 +1,8 @@
 package com.alatka.gateway.property;
 
-import com.alatka.gateway.register.channel.DirectChannelBeanDefinitionRegister;
-import com.alatka.gateway.register.channel.PollableChannelBeanDefinitionRegister;
-import com.alatka.gateway.register.channel.SubscribableChannelBeanDefinitionRegister;
+import com.alatka.gateway.component.channel.DirectChannelBeanDefinitionRegister;
+import com.alatka.gateway.component.channel.PollableChannelBeanDefinitionRegister;
+import com.alatka.gateway.component.channel.SubscribableChannelBeanDefinitionRegister;
 import org.springframework.util.ClassUtils;
 
 import java.util.Arrays;

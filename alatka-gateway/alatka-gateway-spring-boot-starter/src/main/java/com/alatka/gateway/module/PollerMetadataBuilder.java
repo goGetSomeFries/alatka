@@ -1,8 +1,8 @@
 package com.alatka.gateway.module;
 
 import com.alatka.gateway.property.PollerMetadataProperty;
-import com.alatka.gateway.register.BeanDefinitionRegisterUtil;
-import com.alatka.gateway.register.support.PollerMetadataBeanDefinitionRegister;
+import com.alatka.gateway.component.BeanDefinitionRegisterUtil;
+import com.alatka.gateway.component.support.PollerMetadataBeanDefinitionRegister;
 
 public class PollerMetadataBuilder implements DefinitionBuilder<PollerMetadataProperty> {
 

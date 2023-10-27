@@ -2,6 +2,9 @@ package com.alatka.gateway.model;
 
 import javax.validation.constraints.NotBlank;
 
+/**
+ * @author ybliu
+ */
 public class SupportModel {
 
     @NotBlank

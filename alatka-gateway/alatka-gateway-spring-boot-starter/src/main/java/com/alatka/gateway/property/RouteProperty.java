@@ -9,6 +9,7 @@ public class RouteProperty {
 
     @NotBlank
     private String id;
+
     private Type type = Type.SYNC_D;
     @NotNull
     @Valid
@@ -21,7 +22,18 @@ public class RouteProperty {
     private BypassProperty bypass;
 
     public enum Type {
-        SYNC_D, SYNC_S, ASYNC_S
+        /**
+         * 同步双工
+         */
+        SYNC_D,
+        /**
+         * 同步单工
+         */
+        SYNC_S,
+        /**
+         * 异步单工
+         */
+        ASYNC_S
     }
 
     public Type getType() {
