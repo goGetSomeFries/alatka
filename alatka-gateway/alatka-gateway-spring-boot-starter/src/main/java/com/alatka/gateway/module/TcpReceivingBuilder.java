@@ -8,7 +8,7 @@ import com.alatka.gateway.property.SocketProperty;
 
 public class TcpReceivingBuilder extends UpstreamBuilder<SocketProperty> {
 
-    public static ChannelAdapterBuilder INSTANCE = new TcpReceivingBuilder();
+    public static TcpReceivingBuilder INSTANCE = new TcpReceivingBuilder();
 
     @Override
     public void build(String routeId, SocketProperty socket, String outputChannel, String inputChannel) {

@@ -1,14 +1,22 @@
 package com.alatka.gateway.module;
 
+import com.alatka.gateway.component.BeanDefinitionRegister;
+import com.alatka.gateway.component.BeanDefinitionRegisterUtil;
+import com.alatka.gateway.model.SupportModel;
+
 import java.util.List;
 
-public interface DefinitionBuilder<T> {
+public abstract class DefinitionBuilder<T extends SupportModel> implements ModuleBuilder {
 
-    default void build(List<T> list) {
+    public void build(List<T> list) {
         if (list != null) {
             list.forEach(this::build);
         }
     }
 
-    void build(T param);
+    public void build(T property) {
+        BeanDefinitionRegisterUtil.registerSupport(this.registerClass(), property, property.getId(), true);
+    }
+
+    protected abstract <C extends BeanDefinitionRegister<T>> Class<C> registerClass();
 }

@@ -15,7 +15,7 @@ public class QueueChannelBeanDefinitionRegister extends PollableChannelBeanDefin
     @Override
     protected BeanDefinitionBuilder doRegister(ChannelProperty param) {
         Map<String, String> params = param.getParams();
-        int capacity = params.get(KEY_CAPACITY) == null ? Integer.MAX_VALUE : Integer.valueOf(params.get(KEY_CAPACITY));
+        int capacity = params.get(KEY_CAPACITY) == null ? Integer.MAX_VALUE : Integer.parseInt(params.get(KEY_CAPACITY));
         return BeanDefinitionBuilder.genericBeanDefinition(beanClass(), () -> new QueueChannel(capacity))
                 .addConstructorArgValue(capacity);
     }

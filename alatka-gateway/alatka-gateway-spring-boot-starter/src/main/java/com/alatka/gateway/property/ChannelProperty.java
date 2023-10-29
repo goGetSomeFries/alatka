@@ -6,6 +6,7 @@ import com.alatka.gateway.component.channel.SubscribableChannelBeanDefinitionReg
 import org.springframework.util.ClassUtils;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -21,14 +22,14 @@ public class ChannelProperty {
     }
 
     private String name;
-    private Map<String, String> params;
+    private Map<String, String> params = new HashMap<>(0);
     private List<Class<?>> classes;
 
     public enum ChannelType {
         POLLABLE(PollableChannelBeanDefinitionRegister.ALIAS_PREFIX),
         SUBSCRIBABLE(SubscribableChannelBeanDefinitionRegister.ALIAS_PREFIX);
 
-        private String aliasPrefix;
+        private final String aliasPrefix;
 
         ChannelType(String aliasPrefix) {
             this.aliasPrefix = aliasPrefix;

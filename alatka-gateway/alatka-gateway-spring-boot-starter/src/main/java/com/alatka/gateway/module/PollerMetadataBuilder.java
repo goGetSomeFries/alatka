@@ -1,16 +1,15 @@
 package com.alatka.gateway.module;
 
-import com.alatka.gateway.property.PollerMetadataProperty;
-import com.alatka.gateway.component.BeanDefinitionRegisterUtil;
 import com.alatka.gateway.component.support.PollerMetadataBeanDefinitionRegister;
+import com.alatka.gateway.property.PollerMetadataProperty;
 
-public class PollerMetadataBuilder implements DefinitionBuilder<PollerMetadataProperty> {
+public class PollerMetadataBuilder extends DefinitionBuilder<PollerMetadataProperty> {
 
-    public static DefinitionBuilder INSTANCE = new PollerMetadataBuilder();
+    public static PollerMetadataBuilder INSTANCE = new PollerMetadataBuilder();
 
     @Override
-    public void build(PollerMetadataProperty property) {
-        BeanDefinitionRegisterUtil
-                .registerSupport(PollerMetadataBeanDefinitionRegister.class, property, property.getId(), true);
+    protected Class<PollerMetadataBeanDefinitionRegister> registerClass() {
+        return PollerMetadataBeanDefinitionRegister.class;
     }
+
 }

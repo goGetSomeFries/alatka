@@ -137,12 +137,20 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
                 }).collect(Collectors.toList());
     }
 
+    /**
+     * 初始化旁路配置
+     *
+     * @param processors processor集合
+     * @param bypass     旁路配置对象
+     * @param routeType  参考 {@link RouteProperty.Type}
+     */
     private void initBypass(List<ProcessorProperty> processors, BypassProperty bypass, RouteProperty.Type routeType) {
         if (bypass != null && bypass.getEnabled()) {
-            ProcessorProperty processor = new ProcessorProperty();
             HandlerProperty handler = new HandlerProperty();
             handler.setName(RouterBeanDefinitionRegister.ALIAS_NAME);
             handler.setType(HandlerProperty.Type.BYPASS);
+
+            ProcessorProperty processor = new ProcessorProperty();
             processor.setHandler(handler);
             processor.setType(bypass.getType() == null ? ProcessorProperty.defaultType(routeType) : bypass.getType());
             processor.setChannel(ChannelProperty.DEFAULT);
@@ -158,7 +166,8 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
     private String buildBypassChannel(String routeId, BypassProperty bypass) {
         if (bypass != null && bypass.getEnabled()) {
             ChannelProperty channel = new ChannelProperty();
-            channel.setName(bypass.getSync() ? DirectChannelBeanDefinitionRegister.ALIAS_NAME : QueueChannelBeanDefinitionRegister.ALIAS_NAME);
+            channel.setName(bypass.getSync() ?
+                    DirectChannelBeanDefinitionRegister.ALIAS_NAME : QueueChannelBeanDefinitionRegister.ALIAS_NAME);
             return BeanDefinitionRegisterUtil.registerChannel(channel.getName(), channel,
                     this.generatePrefix(routeId, "bypass", channel.getName()));
         }
@@ -171,7 +180,7 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
     }
 
     /**
-     * 构建channel bean
+     * 构建channel bean list
      *
      * @param routeId    routeId
      * @param processors processor list

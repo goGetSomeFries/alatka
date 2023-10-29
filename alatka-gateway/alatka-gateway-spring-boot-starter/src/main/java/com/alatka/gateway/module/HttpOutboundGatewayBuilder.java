@@ -7,7 +7,7 @@ import com.alatka.gateway.property.HttpClientProperty;
 
 public class HttpOutboundGatewayBuilder extends DownstreamBuilder<HttpClientProperty> {
 
-    public static ChannelAdapterBuilder INSTANCE = new HttpOutboundGatewayBuilder();
+    public static HttpOutboundGatewayBuilder INSTANCE = new HttpOutboundGatewayBuilder();
 
     @Override
     public void build(String routeId, HttpClientProperty http, String outputChannel, String inputChannel) {

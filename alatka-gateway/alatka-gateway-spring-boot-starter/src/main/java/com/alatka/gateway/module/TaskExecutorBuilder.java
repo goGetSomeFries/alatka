@@ -1,17 +1,14 @@
 package com.alatka.gateway.module;
 
-import com.alatka.gateway.property.TaskExecutorProperty;
-import com.alatka.gateway.component.BeanDefinitionRegisterUtil;
 import com.alatka.gateway.component.support.TaskExecutorBeanDefinitionRegister;
+import com.alatka.gateway.property.TaskExecutorProperty;
 
-public class TaskExecutorBuilder implements DefinitionBuilder<TaskExecutorProperty> {
+public class TaskExecutorBuilder extends DefinitionBuilder<TaskExecutorProperty> {
 
-    public static DefinitionBuilder INSTANCE = new TaskExecutorBuilder();
+    public static TaskExecutorBuilder INSTANCE = new TaskExecutorBuilder();
 
     @Override
-    public void build(TaskExecutorProperty property) {
-        BeanDefinitionRegisterUtil.registerSupport(
-                TaskExecutorBeanDefinitionRegister.class, property, property.getId(), true);
+    protected Class<TaskExecutorBeanDefinitionRegister> registerClass() {
+        return TaskExecutorBeanDefinitionRegister.class;
     }
-
 }
