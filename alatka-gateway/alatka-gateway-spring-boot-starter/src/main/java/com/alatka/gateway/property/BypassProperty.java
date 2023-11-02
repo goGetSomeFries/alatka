@@ -6,7 +6,6 @@ public class BypassProperty extends DownstreamProperty {
 
     private Integer index;
 
-    private Boolean sync = false;
 
     private Boolean logReply = true;
 
@@ -26,14 +25,6 @@ public class BypassProperty extends DownstreamProperty {
 
     public void setIndex(Integer index) {
         this.index = index;
-    }
-
-    public Boolean getSync() {
-        return sync;
-    }
-
-    public void setSync(Boolean sync) {
-        this.sync = sync;
     }
 
     public Boolean getLogReply() {

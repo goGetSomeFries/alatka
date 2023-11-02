@@ -43,9 +43,11 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
     @Override
     public void postProcessBeanDefinitionRegistry(BeanDefinitionRegistry beanDefinitionRegistry) throws BeansException {
         if (beanDefinitionRegistry instanceof ConfigurableListableBeanFactory) {
+            // init BeanDefinitionRegisterUtil
             BeanDefinitionRegisterUtil.init((ConfigurableListableBeanFactory) beanDefinitionRegistry);
         }
 
+        // TODO validate
         GatewayProperty gateway = this.buildGatewayProperty();
         this.buildDefinition(gateway.getDefinition());
         this.buildRoutes(gateway.getRoutes());
@@ -60,6 +62,8 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
         TaskExecutorBuilder.INSTANCE.build(definition.getTaskExecutors());
         // init pollerMetadata
         PollerMetadataBuilder.INSTANCE.build(definition.getPollerMetadatas());
+        // init taskScheduler
+        TaskSchedulerBuilder.INSTANCE.build(definition.getTaskSchedulers());
         // TODO init other definition
     }
 
@@ -74,10 +78,10 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
 
             // 构建请求channel
             List<String> requestChannels =
-                    this.buildChannels(route.getId(), processors, ProcessorProperty.Type.request);
+                    this.buildChannels(route.getId(), processors, ProcessorProperty.Type.request, route.getDownstream().getSync());
             // 构建应答channel
             List<String> replyChannels =
-                    this.buildChannels(route.getId(), processors, ProcessorProperty.Type.reply);
+                    this.buildChannels(route.getId(), processors, ProcessorProperty.Type.reply, true);
 
             // 构建 bypass channel
             String bypassChannel = this.buildBypassChannel(route.getId(), route.getBypass());
@@ -94,7 +98,7 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
                     requestChannels.get(0),
                     replyChannels.isEmpty() ? null : replyChannels.get(replyChannels.size() - 1));
             // 构建下游
-            this.buildDownstream(route.getId(), route.getDownstream(),
+            this.buildDownstream(route.getId(), "downstream", route.getDownstream(),
                     requestChannels.get(requestChannels.size() - 1),
                     replyChannels.isEmpty() ? null : replyChannels.get(0));
         }
@@ -175,7 +179,7 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
     }
 
     private void buildBypass(String routeId, BypassProperty bypass, String inputChannel) {
-        this.buildDownstream(routeId, bypass, inputChannel,
+        this.buildDownstream(routeId, "bypass", bypass, inputChannel,
                 bypass.getLogReply() ? GatewayConstant.DEFAULT_LOGGER_INFO_CHANNEL : GatewayConstant.DEFAULT_NULL_CHANNEL);
     }
 
@@ -187,7 +191,7 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
      * @param type       {@link ProcessorProperty.Type}
      * @return list of channel bean name
      */
-    private List<String> buildChannels(String routeId, List<ProcessorProperty> processors, ProcessorProperty.Type type) {
+    private List<String> buildChannels(String routeId, List<ProcessorProperty> processors, ProcessorProperty.Type type, boolean sync) {
         List<ChannelProperty> list = processors.stream()
                 .filter(processor -> processor.getType() == type || processor.getType() == ProcessorProperty.Type.all)
                 .map(ProcessorProperty::getChannel)
@@ -198,7 +202,14 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
         if (type == ProcessorProperty.Type.reply) {
             Collections.reverse(list);
         }
-        list.add(ChannelProperty.DEFAULT);
+
+        if (!sync && type == ProcessorProperty.Type.request) {
+            ChannelProperty channel = new ChannelProperty();
+            channel.setName(QueueChannelBeanDefinitionRegister.ALIAS_NAME);
+            list.add(channel);
+        } else {
+            list.add(ChannelProperty.DEFAULT);
+        }
         AtomicInteger index = new AtomicInteger(0);
         return list.stream()
                 .map(channel -> BeanDefinitionRegisterUtil.registerChannel(channel.getName(), channel,
@@ -250,12 +261,26 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
         HttpInboundGatewayBuilder.INSTANCE.build(routeId, upstream.getHttp(), outputChannel, inputChannel);
     }
 
-    private void buildDownstream(String routeId, DownstreamProperty downstream, String inputChannel, String outputChannel) {
-        TcpOutboundGatewayBuilder.INSTANCE.build(routeId, downstream.getSocket(), outputChannel, inputChannel);
-        TcpSendingBuilder.INSTANCE.build(routeId, downstream.getSocketS(), null, inputChannel);
-        HttpOutboundGatewayBuilder.INSTANCE.build(routeId, downstream.getHttp(),
-                outputChannel == null ? GatewayConstant.DEFAULT_LOGGER_INFO_CHANNEL : outputChannel,
-                inputChannel);
+    private void buildDownstream(String routeId, String identity, DownstreamProperty downstream, String inputChannel, String outputChannel) {
+        if (!downstream.getSync()) {
+            if (downstream.getPollerMetadata() == null) {
+                downstream.setPollerMetadata(GatewayConstant.DEFAULT_POLLER_METADATA);
+            }
+            if (downstream.getTaskScheduler() == null) {
+                downstream.setTaskScheduler(GatewayConstant.DEFAULT_TASK_SCHEDULER);
+            }
+        }
+        TcpOutboundGatewayBuilder.INSTANCE.build(routeId, identity, downstream.getSocket(),
+                outputChannel, inputChannel,
+                downstream.getPollerMetadata(), downstream.getTaskScheduler());
+
+        TcpSendingBuilder.INSTANCE.build(routeId, identity, downstream.getSocketS(),
+                null, inputChannel,
+                downstream.getPollerMetadata(), downstream.getTaskScheduler());
+
+        HttpOutboundGatewayBuilder.INSTANCE.build(routeId, identity, downstream.getHttp(),
+                outputChannel == null ? GatewayConstant.DEFAULT_LOGGER_INFO_CHANNEL : outputChannel, inputChannel,
+                downstream.getPollerMetadata(), downstream.getTaskScheduler());
     }
 
     private String generatePrefix(String... params) {

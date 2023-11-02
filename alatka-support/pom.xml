@@ -22,7 +22,6 @@
 
     <properties>
         <revision>0.1.0</revision>
-        <alatka.version>1.0.0</alatka.version>
     </properties>
 
     <dependencyManagement>

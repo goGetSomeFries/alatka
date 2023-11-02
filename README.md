@@ -2,13 +2,13 @@
 
 - validate为验证gateway.yml配置是否完整还是构建组件时是否完整
 - JavaUtils
-- 默认配置taskExecutor pollerMetadata ...
 - bypass
 - upstream 多个接收组件
 - 封装alatka-gateway-ip.pom alatka-gateway-http.pom ...
 - 解析gateway.yml逻辑重构
 - 项目结构重构
 - 系统监控
+- 单元测试
 
 ## maven引入方式
 

@@ -1,6 +1,6 @@
 package com.alatka.support.parsed.definition;
 
-public class SubIsoFieldDefinition extends IsoFieldDefinition {
+public class IsoSubFieldDefinition extends IsoFieldDefinition {
 
     private Integer subDomainNo;
 

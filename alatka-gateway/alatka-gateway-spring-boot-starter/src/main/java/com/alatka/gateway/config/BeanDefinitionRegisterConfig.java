@@ -9,6 +9,7 @@ import com.alatka.gateway.component.handler.RouterBeanDefinitionRegister;
 import com.alatka.gateway.component.handler.TransformerBeanDefinitionRegister;
 import com.alatka.gateway.component.support.PollerMetadataBeanDefinitionRegister;
 import com.alatka.gateway.component.support.TaskExecutorBeanDefinitionRegister;
+import com.alatka.gateway.component.support.TaskSchedulerBeanDefinitionRegister;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -27,6 +28,11 @@ public class BeanDefinitionRegisterConfig {
     @Bean
     public static PollerMetadataBeanDefinitionRegister pollerMetadataBeanDefinitionRegister() {
         return new PollerMetadataBeanDefinitionRegister();
+    }
+
+    @Bean
+    public static TaskSchedulerBeanDefinitionRegister taskSchedulerBeanDefinitionRegister() {
+        return new TaskSchedulerBeanDefinitionRegister();
     }
 
     // =====================================

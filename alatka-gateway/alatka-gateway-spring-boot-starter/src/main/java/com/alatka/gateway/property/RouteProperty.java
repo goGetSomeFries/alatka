@@ -14,6 +14,7 @@ public class RouteProperty {
     @NotNull
     @Valid
     private UpstreamProperty upstream;
+    @NotNull
     @Valid
     private DownstreamProperty downstream;
     @Valid
