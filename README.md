@@ -2,7 +2,6 @@
 
 - validate为验证gateway.yml配置是否完整还是构建组件时是否完整
 - JavaUtils
-- bypass
 - upstream 多个接收组件
 - 封装alatka-gateway-ip.pom alatka-gateway-http.pom ...
 - 解析gateway.yml逻辑重构

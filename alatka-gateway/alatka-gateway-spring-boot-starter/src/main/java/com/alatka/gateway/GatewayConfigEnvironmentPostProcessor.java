@@ -13,11 +13,12 @@ import java.io.IOException;
 
 /**
  * 构造gateway默认变量<br>
- * 文件路径：{@link GatewayPropertiesEnvironmentPostProcessor#GATEWAY_CONFIG_YML}
+ * 文件路径：{@link GatewayConfigEnvironmentPostProcessor#GATEWAY_CONFIG_YML}<br>
+ * 参数优先级：application.yml > gateway.yml > gateway-config.yml
  *
  * @author ybliu
  */
-public class GatewayPropertiesEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
+public class GatewayConfigEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
 
     private static final String GATEWAY_CONFIG_YML = "META-INF/gateway-config.yml";
 
@@ -30,13 +31,12 @@ public class GatewayPropertiesEnvironmentPostProcessor implements EnvironmentPos
                 PropertySource<?> propertySource = loader.load(GATEWAY_CONFIG_YML, resource).get(0);
                 environment.getPropertySources().addLast(propertySource);
             } catch (IOException e) {
-                throw new IllegalStateException("Failed to load gateway properties from " + resource, e);
+                throw new IllegalStateException("Failed to load gateway config properties from " + resource, e);
             }
         }
 
     }
 
-    // TODO application.yml先后顺序
     @Override
     public int getOrder() {
         return Ordered.LOWEST_PRECEDENCE;

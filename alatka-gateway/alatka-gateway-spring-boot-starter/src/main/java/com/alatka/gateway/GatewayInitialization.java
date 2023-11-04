@@ -7,38 +7,25 @@ import com.alatka.gateway.component.handler.RouterBeanDefinitionRegister;
 import com.alatka.gateway.model.ConsumerEndpointModel;
 import com.alatka.gateway.module.*;
 import com.alatka.gateway.property.*;
-import com.alatka.support.tool.YamlUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProcessor;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.ApplicationContextAware;
-import org.springframework.core.io.ClassPathResource;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.FileSystemNotFoundException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * @author ybliu
  */
-public class GatewayInitialization implements BeanDefinitionRegistryPostProcessor, ApplicationContextAware {
+public class GatewayInitialization implements BeanDefinitionRegistryPostProcessor {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-    private static final String CONFIG_FILE_NAME_PREFIX = "gateway";
-    private static final String[] CONFIG_FILE_NAME_SUFFIX = {".yml", ".yaml"};
-
-    private ApplicationContext applicationContext;
 
     @Override
     public void postProcessBeanDefinitionRegistry(BeanDefinitionRegistry beanDefinitionRegistry) throws BeansException {
@@ -48,7 +35,7 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
         }
 
         // TODO validate
-        GatewayProperty gateway = this.buildGatewayProperty();
+        GatewayProperty gateway = GatewayPropertyHolder.getProperty();
         this.buildDefinition(gateway.getDefinition());
         this.buildRoutes(gateway.getRoutes());
     }
@@ -287,48 +274,8 @@ public class GatewayInitialization implements BeanDefinitionRegistryPostProcesso
         return String.join(".", params);
     }
 
-    /**
-     * 解析网关yml配置文件为对应实体对象
-     *
-     * @return 网关yml配置文件对应实体对象
-     */
-    private GatewayProperty buildGatewayProperty() {
-        try {
-            File file = this.getConfigFile().getFile();
-            return YamlUtil.getObject(file, GatewayProperty.PREFIX, GatewayProperty.class);
-        } catch (IOException e) {
-            throw new RuntimeException("解析gateway配置文件出错", e);
-        }
-    }
-
-    /**
-     * classpath路径下寻找网关流程配置文件<br>
-     * 文件优先级：gateway-${profile}.yml > gateway-${profile}.yaml > gateway.yml > gateway.yaml
-     *
-     * @return 网关流程配置文件名称
-     */
-    private ClassPathResource getConfigFile() {
-        return Stream
-                .concat(Stream.of(this.getProfiles()), Stream.of(""))
-                .flatMap(profile -> Stream.of(CONFIG_FILE_NAME_SUFFIX).map(
-                        suffix -> CONFIG_FILE_NAME_PREFIX.concat("".equals(profile) ? "" : "-" + profile).concat(suffix)))
-                .map(ClassPathResource::new)
-                .filter(ClassPathResource::exists)
-                .findFirst()
-                .orElseThrow(() -> new FileSystemNotFoundException(CONFIG_FILE_NAME_PREFIX + "配置文件未找到"));
-    }
-
-    private String[] getProfiles() {
-        return this.applicationContext.getEnvironment().getActiveProfiles();
-    }
-
     @Override
     public void postProcessBeanFactory(ConfigurableListableBeanFactory configurableListableBeanFactory) throws BeansException {
-    }
-
-    @Override
-    public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-        this.applicationContext = applicationContext;
     }
 
 }
