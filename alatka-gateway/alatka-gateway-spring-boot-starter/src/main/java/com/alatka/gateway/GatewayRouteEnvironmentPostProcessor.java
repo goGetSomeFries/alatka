@@ -45,7 +45,7 @@ public class GatewayRouteEnvironmentPostProcessor implements EnvironmentPostProc
      * classpath路径下寻找网关流程配置文件<br>
      * 文件优先级：gateway-${profile}.yml > gateway-${profile}.yaml > gateway.yml > gateway.yaml
      *
-     * @param environment
+     * @param environment {@link ConfigurableEnvironment}
      * @return 网关流程配置文件名称
      */
     private ClassPathResource getConfigResource(ConfigurableEnvironment environment) {
@@ -62,7 +62,7 @@ public class GatewayRouteEnvironmentPostProcessor implements EnvironmentPostProc
     /**
      * 解析网关yml配置文件为对应实体对象
      *
-     * @param resource
+     * @param resource 配置文件{@link Resource}
      * @return 网关yml配置文件对应实体对象
      */
     private GatewayProperty buildGatewayProperty(Resource resource) {
@@ -73,7 +73,6 @@ public class GatewayRouteEnvironmentPostProcessor implements EnvironmentPostProc
         }
     }
 
-    // TODO 顺序
     @Override
     public int getOrder() {
         return Ordered.LOWEST_PRECEDENCE - 1;

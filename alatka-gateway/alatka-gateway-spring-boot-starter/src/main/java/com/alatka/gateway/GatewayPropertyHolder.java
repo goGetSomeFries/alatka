@@ -2,6 +2,9 @@ package com.alatka.gateway;
 
 import com.alatka.gateway.property.GatewayProperty;
 
+/**
+ * {@link GatewayProperty}容器
+ */
 public class GatewayPropertyHolder {
 
     private static GatewayProperty property;

@@ -4,11 +4,12 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class JsonUtil {
 
-    private static ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     public static <T> List<T> buildList(byte[] bytes) {
         try {
@@ -18,5 +19,9 @@ public class JsonUtil {
             throw new RuntimeException(e);
         }
 
+    }
+
+    public static void main(String[] args) {
+        System.out.println(LocalDateTime.class);
     }
 }

@@ -4,11 +4,12 @@ import com.alatka.support.parsed.definition.FieldDefinition;
 
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class FieldDefinitionContext {
 
-    private Map<String, List<FieldDefinition>> group = new ConcurrentHashMap<>();
+    private Map<String, List<FieldDefinition>> templates;
+
+    private Map<String, List<FieldDefinition>> tes;
 
     private FieldDefinitionContext() {
     }
@@ -17,7 +18,11 @@ public class FieldDefinitionContext {
         return Inner.INSTANCE;
     }
 
+    public void setTemplates(Map<String, List<FieldDefinition>> templates) {
+        this.templates = templates;
+    }
+
     private static class Inner {
-        private static FieldDefinitionContext INSTANCE = new FieldDefinitionContext();
+        private static final FieldDefinitionContext INSTANCE = new FieldDefinitionContext();
     }
 }
