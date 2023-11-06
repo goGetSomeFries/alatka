@@ -1,28 +1,33 @@
 package com.alatka.support.parsed.iso8583;
 
 import com.alatka.support.parsed.definition.FieldDefinition;
+import com.alatka.support.parsed.util.FileUtil;
 
+import java.nio.file.Path;
 import java.util.List;
 
-public class JsonFieldDefinitionBuilder extends AbstractFieldDefinitionBuilder {
+public class JsonFieldDefinitionBuilder extends AbstractFieldDefinitionBuilder<Path> {
+
+    private static final String FILE_SUFFIX = ".8583";
+    private static final String TEMPLATE_FILE_SUFFIX = ".template.8583";
 
     @Override
-    protected <S extends FieldDefinition, T> List<S> build(T source) {
+    protected <S extends FieldDefinition> List<S> build(Path source) {
         return null;
     }
 
     @Override
-    protected <T> String generateIdentity(T source) {
+    protected String generateIdentity(Path source) {
         return null;
     }
 
     @Override
-    protected <T> List<T> getSources() {
-        return null;
+    protected List<Path> getSources() {
+        return FileUtil.getClasspathFile("/", "*" + FILE_SUFFIX);
     }
 
     @Override
-    protected <T> boolean test(T source) {
-        return false;
+    protected boolean isTemplate(Path source) {
+        return source.endsWith(TEMPLATE_FILE_SUFFIX);
     }
 }
