@@ -2,32 +2,38 @@ package com.alatka.support.parsed.iso8583;
 
 import com.alatka.support.parsed.definition.FieldDefinition;
 import com.alatka.support.parsed.util.FileUtil;
+import com.alatka.support.parsed.util.JsonUtil;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-public class JsonFieldDefinitionBuilder extends AbstractFieldDefinitionBuilder<Path> {
-
-    private static final String FILE_SUFFIX = ".8583";
-    private static final String TEMPLATE_FILE_SUFFIX = ".template.8583";
+public abstract class JsonFieldDefinitionBuilder extends AbstractFieldDefinitionBuilder<Path> {
 
     @Override
-    protected <S extends FieldDefinition> List<S> build(Path source) {
-        return null;
+    protected <S extends FieldDefinition> List<S> doBuild(Path source) {
+        try {
+            byte[] bytes = Files.readAllBytes(source);
+            return JsonUtil.buildList(bytes, type());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
-    protected String generateIdentity(Path source) {
-        return null;
+    protected Factors buildFactors(Path source) {
+        String[] arr = source.getFileName().toString().split("\\.");
+        return new Factors(arr[2], arr[0], arr[1]);
     }
 
     @Override
     protected List<Path> getSources() {
-        return FileUtil.getClasspathFile("/", "*" + FILE_SUFFIX);
+        return FileUtil.getClasspathFiles("/", "*" + this.suffix());
     }
 
-    @Override
-    protected boolean isTemplate(Path source) {
-        return source.endsWith(TEMPLATE_FILE_SUFFIX);
-    }
+    protected abstract <S extends FieldDefinition> Class<S> type();
+
+    protected abstract String suffix();
+
 }

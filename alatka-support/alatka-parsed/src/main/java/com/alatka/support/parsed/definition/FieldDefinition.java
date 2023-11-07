@@ -40,7 +40,15 @@ public class FieldDefinition {
         return clazz;
     }
 
-    public void setClazz(Class<?> clazz) {
+    public void setClazz(String clazz) {
+        try {
+            this.clazz = Class.forName(clazz);
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void setOriginClass(Class<?> clazz) {
         this.clazz = clazz;
     }
 

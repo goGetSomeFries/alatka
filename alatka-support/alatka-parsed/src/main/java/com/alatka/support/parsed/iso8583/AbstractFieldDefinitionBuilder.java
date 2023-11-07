@@ -11,15 +11,18 @@ public abstract class AbstractFieldDefinitionBuilder<T> implements FieldDefiniti
 
     @Override
     public void build() {
-        Map<String, List<FieldDefinition>> templates = this.getSources().stream()
-                .filter(this::isTemplate)
-                .collect(Collectors.toMap(this::generateIdentity, this::build));
-        Map<String, List<FieldDefinition>> map = this.getSources().stream()
-                .filter(source -> !this.isTemplate(source))
-                .collect(Collectors.toMap(this::generateIdentity, source -> this.build(source, templates)));
+        List<T> sources = this.getSources();
+        Map<String, List<FieldDefinition>> groups = sources.stream()
+                .filter(this::isGroup)
+                .collect(Collectors.toMap(this::buildGroupKey, this::doBuild));
+
+        Map<String, List<FieldDefinition>> messages = sources.stream()
+                .filter(source -> !this.isGroup(source))
+                .collect(Collectors.toMap(this::buildKey, source -> this.doBuild(source, groups)));
 
         FieldDefinitionContext context = FieldDefinitionContext.getInstance();
-        context.setTemplates(templates);
+        context.setGroups(groups);
+        context.setMessages(messages);
     }
 
     @Override
@@ -27,20 +30,44 @@ public abstract class AbstractFieldDefinitionBuilder<T> implements FieldDefiniti
         this.build();
     }
 
-    private <S extends FieldDefinition> List<S> build(T source, Map<String, List<S>> templates) {
-        Map<S, S> map = templates.get(this.generateIdentity(source))
+    private <S extends FieldDefinition> List<S> doBuild(T source, Map<String, List<S>> groups) {
+        Map<S, S> map = groups.get(this.buildGroupKey(source))
                 .stream().collect(Collectors.toMap(Function.identity(), Function.identity()));
-        return this.build(source).stream()
+        return this.doBuild(source).stream()
                 .map(fieldDefinition -> map.getOrDefault(fieldDefinition, (S) fieldDefinition))
                 .collect(Collectors.toList());
     }
 
-    protected abstract <S extends FieldDefinition> List<S> build(T source);
+    private String buildKey(T source) {
+        Factors factors = this.buildFactors(source);
+        return factors.type.concat(":").concat(factors.group).concat(":").concat(factors.code);
+    }
 
-    protected abstract String generateIdentity(T source);
+    private String buildGroupKey(T source) {
+        Factors factors = this.buildFactors(source);
+        return factors.type.concat(":").concat(factors.group);
+    }
+
+    private boolean isGroup(T source) {
+        Factors factors = this.buildFactors(source);
+        return "group".equals(factors.code);
+    }
+
+    protected abstract Factors buildFactors(T source);
+
+    protected abstract <S extends FieldDefinition> List<S> doBuild(T source);
 
     protected abstract List<T> getSources();
 
-    protected abstract boolean isTemplate(T source);
+    protected class Factors {
+        private String type;
+        private String group;
+        private String code;
 
+        public Factors(String type, String group, String code) {
+            this.group = group;
+            this.code = code;
+            this.type = type;
+        }
+    }
 }

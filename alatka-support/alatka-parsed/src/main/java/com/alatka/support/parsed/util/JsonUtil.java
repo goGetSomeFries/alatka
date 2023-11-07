@@ -1,6 +1,6 @@
 package com.alatka.support.parsed.util;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
@@ -11,10 +11,10 @@ public class JsonUtil {
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
-    public static <T> List<T> buildList(byte[] bytes) {
+    public static <T> List<T> buildList(byte[] bytes, Class<T> clazz) {
         try {
-            return OBJECT_MAPPER.readValue(bytes, new TypeReference<List<T>>() {
-            });
+            JavaType javaType = OBJECT_MAPPER.getTypeFactory().constructParametricType(List.class, clazz);
+            return OBJECT_MAPPER.readValue(bytes, javaType);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

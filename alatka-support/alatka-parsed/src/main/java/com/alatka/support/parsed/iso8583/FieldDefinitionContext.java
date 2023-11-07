@@ -7,9 +7,9 @@ import java.util.Map;
 
 public class FieldDefinitionContext {
 
-    private Map<String, List<FieldDefinition>> templates;
+    private Map<String, List<FieldDefinition>> groups;
 
-    private Map<String, List<FieldDefinition>> tes;
+    private Map<String, List<FieldDefinition>> messages;
 
     private FieldDefinitionContext() {
     }
@@ -18,8 +18,12 @@ public class FieldDefinitionContext {
         return Inner.INSTANCE;
     }
 
-    public void setTemplates(Map<String, List<FieldDefinition>> templates) {
-        this.templates = templates;
+    public void setGroups(Map<String, List<FieldDefinition>> groups) {
+        this.groups = groups;
+    }
+
+    public void setMessages(Map<String, List<FieldDefinition>> messages) {
+        this.messages = messages;
     }
 
     private static class Inner {
