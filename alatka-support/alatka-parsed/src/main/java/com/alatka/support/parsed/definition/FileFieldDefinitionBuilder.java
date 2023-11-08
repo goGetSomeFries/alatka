@@ -1,6 +1,6 @@
-package com.alatka.support.parsed.iso8583;
+package com.alatka.support.parsed.definition;
 
-import com.alatka.support.parsed.definition.FieldDefinition;
+import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.util.FileUtil;
 import com.alatka.support.parsed.util.JsonUtil;
 
@@ -9,7 +9,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-public abstract class JsonFieldDefinitionBuilder extends AbstractFieldDefinitionBuilder<Path> {
+public abstract class FileFieldDefinitionBuilder extends AbstractFieldDefinitionBuilder<Path> {
+
+    private String classpath;
+
+    public FileFieldDefinitionBuilder(String classpath) {
+        this.classpath = classpath;
+    }
 
     @Override
     protected <S extends FieldDefinition> List<S> doBuild(Path source) {
@@ -29,7 +35,7 @@ public abstract class JsonFieldDefinitionBuilder extends AbstractFieldDefinition
 
     @Override
     protected List<Path> getSources() {
-        return FileUtil.getClasspathFiles("/", "*" + this.suffix());
+        return FileUtil.getClasspathFiles(this.classpath, "*" + this.suffix());
     }
 
     protected abstract <S extends FieldDefinition> Class<S> type();

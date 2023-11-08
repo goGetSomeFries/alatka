@@ -1,27 +1,30 @@
-package com.alatka.support.parsed.iso8583;
+package com.alatka.support.parsed.definition;
 
-import com.alatka.support.parsed.definition.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.context.FieldDefinition;
 
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/**
+ * @author ybliu
+ */
 public abstract class AbstractFieldDefinitionBuilder<T> implements FieldDefinitionBuilder {
 
     @Override
     public void build() {
         List<T> sources = this.getSources();
         Map<String, List<FieldDefinition>> groups = sources.stream()
-                .filter(this::isGroup)
+                .filter(this::isTemplate)
                 .collect(Collectors.toMap(this::buildGroupKey, this::doBuild));
 
         Map<String, List<FieldDefinition>> messages = sources.stream()
-                .filter(source -> !this.isGroup(source))
+                .filter(source -> !this.isTemplate(source))
                 .collect(Collectors.toMap(this::buildKey, source -> this.doBuild(source, groups)));
 
-        FieldDefinitionContext context = FieldDefinitionContext.getInstance();
-        context.setGroups(groups);
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
         context.setMessages(messages);
     }
 
@@ -48,9 +51,9 @@ public abstract class AbstractFieldDefinitionBuilder<T> implements FieldDefiniti
         return factors.type.concat(":").concat(factors.group);
     }
 
-    private boolean isGroup(T source) {
+    private boolean isTemplate(T source) {
         Factors factors = this.buildFactors(source);
-        return "group".equals(factors.code);
+        return "template".equals(factors.code);
     }
 
     protected abstract Factors buildFactors(T source);

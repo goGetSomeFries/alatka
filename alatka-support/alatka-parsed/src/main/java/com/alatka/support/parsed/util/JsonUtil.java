@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.List;
 
 public class JsonUtil {
@@ -21,7 +20,4 @@ public class JsonUtil {
 
     }
 
-    public static void main(String[] args) {
-        System.out.println(LocalDateTime.class);
-    }
 }

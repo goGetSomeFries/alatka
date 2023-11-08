@@ -1,14 +1,14 @@
-package com.alatka.support.parsed.iso8583;
+package com.alatka.support.parsed.definition;
 
 import com.alatka.support.parsed.annotation.IsoFieldMeta;
-import com.alatka.support.parsed.definition.IsoFieldDefinition;
+import com.alatka.support.parsed.context.IsoFieldDefinition;
 
 import java.lang.reflect.Field;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class AnnotationIsoFieldDefinitionBuilder extends AnnotationFieldDefinitionBuilder {
+public class IsoAnnotationFieldDefinitionBuilder extends AnnotationFieldDefinitionBuilder {
 
-    public AnnotationIsoFieldDefinitionBuilder(String packageName) {
+    public IsoAnnotationFieldDefinitionBuilder(String packageName) {
         super(packageName);
     }
 

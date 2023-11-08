@@ -1,12 +1,14 @@
-package com.alatka.support.parsed.iso8583;
+package com.alatka.support.parsed.definition;
 
 import com.alatka.support.parsed.annotation.MessageMeta;
-import com.alatka.support.parsed.definition.FieldDefinition;
+import com.alatka.support.parsed.context.FieldDefinition;
+import org.reflections.Reflections;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
@@ -47,7 +49,13 @@ public abstract class AnnotationFieldDefinitionBuilder extends AbstractFieldDefi
 
     @Override
     protected List<Class<?>> getSources() {
-        return null;
+        Reflections reflections = new Reflections(this.packageName);
+        Set<Class<?>> set = reflections.getTypesAnnotatedWith(MessageMeta.class, true);
+        return new ArrayList<>(set);
     }
 
+    @Override
+    public void refresh() {
+        throw new UnsupportedOperationException("注解不支持动态加载");
+    }
 }

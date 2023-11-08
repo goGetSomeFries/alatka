@@ -1,4 +1,4 @@
-package com.alatka.support.parsed.iso8583;
+package com.alatka.support.parsed.definition;
 
 public interface FieldDefinitionBuilder {
 

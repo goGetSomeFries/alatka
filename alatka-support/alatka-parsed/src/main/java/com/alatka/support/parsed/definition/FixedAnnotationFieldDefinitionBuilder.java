@@ -1,14 +1,14 @@
-package com.alatka.support.parsed.iso8583;
+package com.alatka.support.parsed.definition;
 
 import com.alatka.support.parsed.annotation.FixedFieldMeta;
-import com.alatka.support.parsed.definition.FixedFieldDefinition;
+import com.alatka.support.parsed.context.FixedFieldDefinition;
 
 import java.lang.reflect.Field;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class AnnotationFixedFieldDefinitionBuilder extends AnnotationFieldDefinitionBuilder {
+public class FixedAnnotationFieldDefinitionBuilder extends AnnotationFieldDefinitionBuilder {
 
-    public AnnotationFixedFieldDefinitionBuilder(String packageName) {
+    public FixedAnnotationFieldDefinitionBuilder(String packageName) {
         super(packageName);
     }
 

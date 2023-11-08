@@ -1,4 +1,4 @@
-package com.alatka.support.parsed.definition;
+package com.alatka.support.parsed.context;
 
 public class FixedFieldDefinition extends FieldDefinition {
 

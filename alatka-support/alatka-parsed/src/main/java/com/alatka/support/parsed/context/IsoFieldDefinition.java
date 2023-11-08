@@ -1,4 +1,4 @@
-package com.alatka.support.parsed.definition;
+package com.alatka.support.parsed.context;
 
 import java.util.Objects;
 
@@ -8,6 +8,7 @@ public class IsoFieldDefinition extends FieldDefinition {
     private Integer maxLength;
     private Boolean parsed;
     private Integer subDomainNo;
+    private String tag;
 
     /**
      * {@link IsoFieldDefinition#getFixed()} = true：字段字节长度<br>
@@ -64,6 +65,17 @@ public class IsoFieldDefinition extends FieldDefinition {
         this.subDomainNo = subDomainNo;
     }
 
+    /**
+     * 标签
+     */
+    public String getTag() {
+        return tag;
+    }
+
+    public void setTag(String tag) {
+        this.tag = tag;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -76,6 +88,7 @@ public class IsoFieldDefinition extends FieldDefinition {
         return Objects.equals(domainNo, that.domainNo)
                 && Objects.equals(maxLength, that.maxLength)
                 && Objects.equals(subDomainNo, that.subDomainNo)
+                && Objects.equals(tag, that.tag)
                 && Objects.equals(getLength(), that.getLength())
                 && Objects.equals(getClazz(), that.getClazz())
                 && Objects.equals(getPattern(), that.getPattern())
@@ -87,7 +100,7 @@ public class IsoFieldDefinition extends FieldDefinition {
 
     @Override
     public int hashCode() {
-        return Objects.hash(domainNo, maxLength, subDomainNo, getLength(),
+        return Objects.hash(domainNo, maxLength, subDomainNo, tag, getLength(),
                 getClazz(), getPattern(), getFixed(), getStatus(), getName());
     }
 }
