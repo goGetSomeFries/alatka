@@ -3,12 +3,14 @@ package com.alatka.support.parsed.field;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.FixedFieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
-import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public abstract class AbstractFieldBuilder implements FieldBuilder {
+
+    private MessageDefinition messageDefinition;
 
     @Override
     public String serialize(Object instance, FieldDefinition fieldDefinition) {
@@ -19,43 +21,32 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
 
     @Override
     public void deserialize(byte[] bytes, FieldDefinition fieldDefinition, Object instance, AtomicInteger counter) {
-        String str = this.trim(bytes, fieldDefinition, counter);
-        Object value = this.toObject(str, fieldDefinition);
+//        String str = this.trim(bytes, fieldDefinition, counter);
+//        Object value = this.toObject(str, fieldDefinition);
         this.setValue();
     }
 
-    private String trim(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
-        String result = null;
+    private byte[] trim(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
         Integer length = fieldDefinition.getLength();
         byte[] fieldBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
-        String field = new String(fieldBytes, Charset.defaultCharset());
-
         if (fieldDefinition.getFixed()) {
-            result = field;
-        } else {
-            byte[] resultBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(Integer.valueOf(field)));
-            if (resultBytes.length > fieldDefinition.getMaxLength()) {
-                throw new RuntimeException("");
-            }
-            result = new String(resultBytes, Charset.defaultCharset());
+            return fieldBytes;
         }
-        return result.isEmpty() ? null : result.trim();
+        byte[] resultBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(Integer.valueOf(new String(fieldBytes))));
+        if (resultBytes.length > fieldDefinition.getMaxLength()) {
+            throw new RuntimeException("");
+        }
+        return resultBytes;
     }
 
-    private String trim(byte[] bytes, FixedFieldDefinition fieldDefinition, AtomicInteger counter) {
+    private byte[] trim(byte[] bytes, FixedFieldDefinition fieldDefinition, AtomicInteger counter) {
+        int length = 0;
         if (fieldDefinition.getFixed()) {
-            Integer length = fieldDefinition.getLength();
-            byte[] fieldBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
-            String field = new String(fieldBytes, Charset.defaultCharset());
-            return field.isEmpty() ? null : field.trim();
+            length = fieldDefinition.getLength();
         } else {
-            Integer length = fieldDefinition.getLength();
-            Integer count = 0;
-            byte[] fieldBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length * count));
-            String field = new String(fieldBytes, Charset.defaultCharset());
-            return field.isEmpty() ? null : field.trim();
+            length = fieldDefinition.getLength() * fieldDefinition.getListSize();
         }
-
+        return Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
     }
 
     private String padding() {

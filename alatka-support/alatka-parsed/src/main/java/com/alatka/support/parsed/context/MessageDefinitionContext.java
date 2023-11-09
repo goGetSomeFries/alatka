@@ -5,7 +5,9 @@ import java.util.Map;
 
 public class MessageDefinitionContext {
 
-    private Map<String, List<FieldDefinition>> messages;
+    private Map<String, MessageDefinition> messageDefinitionMap;
+
+    private Map<String, List<FieldDefinition>> fieldDefinitionsMap;
 
     private MessageDefinitionContext() {
     }
@@ -14,12 +16,16 @@ public class MessageDefinitionContext {
         return Inner.INSTANCE;
     }
 
-    public void setMessages(Map<String, List<FieldDefinition>> messages) {
-        this.messages = messages;
+    public void setMessageDefinitionMap(Map<String, MessageDefinition> messageDefinitionMap) {
+        this.messageDefinitionMap = messageDefinitionMap;
+    }
+
+    public void setFieldDefinitionsMap(Map<String, List<FieldDefinition>> fieldDefinitionsMap) {
+        this.fieldDefinitionsMap = fieldDefinitionsMap;
     }
 
     public List<FieldDefinition> fieldDefinitions(String key) {
-        return messages.get(key);
+        return fieldDefinitionsMap.get(key);
     }
 
     private static class Inner {

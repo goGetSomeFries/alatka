@@ -6,14 +6,14 @@ import com.alatka.support.parsed.context.IsoFieldDefinition;
 import java.lang.reflect.Field;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class IsoAnnotationFieldDefinitionBuilder extends AnnotationFieldDefinitionBuilder {
+public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefinitionBuilder {
 
-    public IsoAnnotationFieldDefinitionBuilder(String packageName) {
+    public IsoAnnotationMessageDefinitionBuilder(String packageName) {
         super(packageName);
     }
 
     @Override
-    protected IsoFieldDefinition doBuild(Field field, AtomicInteger counter) {
+    protected IsoFieldDefinition doBuildFieldDefinitions(Field field, AtomicInteger counter) {
         IsoFieldDefinition fieldDefinition = new IsoFieldDefinition();
         IsoFieldMeta annotation = field.getAnnotation(IsoFieldMeta.class);
         fieldDefinition.setIndex(annotation.index());

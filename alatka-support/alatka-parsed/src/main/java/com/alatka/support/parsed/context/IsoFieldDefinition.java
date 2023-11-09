@@ -4,7 +4,6 @@ import java.util.Objects;
 
 public class IsoFieldDefinition extends FieldDefinition {
 
-    private Integer domainNo;
     private Integer maxLength;
     private Boolean parsed;
     private Integer subDomainNo;
@@ -17,17 +16,6 @@ public class IsoFieldDefinition extends FieldDefinition {
     @Override
     public Integer getLength() {
         return super.getLength();
-    }
-
-    /**
-     * 域序号
-     */
-    public Integer getDomainNo() {
-        return domainNo;
-    }
-
-    public void setDomainNo(Integer domainNo) {
-        this.domainNo = domainNo;
     }
 
     /**
@@ -85,10 +73,10 @@ public class IsoFieldDefinition extends FieldDefinition {
             return false;
         }
         IsoFieldDefinition that = (IsoFieldDefinition) o;
-        return Objects.equals(domainNo, that.domainNo)
-                && Objects.equals(maxLength, that.maxLength)
+        return Objects.equals(maxLength, that.maxLength)
                 && Objects.equals(subDomainNo, that.subDomainNo)
                 && Objects.equals(tag, that.tag)
+                && Objects.equals(getDomainNo(), that.getDomainNo())
                 && Objects.equals(getLength(), that.getLength())
                 && Objects.equals(getClazz(), that.getClazz())
                 && Objects.equals(getPattern(), that.getPattern())
@@ -100,7 +88,7 @@ public class IsoFieldDefinition extends FieldDefinition {
 
     @Override
     public int hashCode() {
-        return Objects.hash(domainNo, maxLength, subDomainNo, tag, getLength(),
+        return Objects.hash(getDomainNo(), maxLength, subDomainNo, tag, getLength(),
                 getClazz(), getPattern(), getFixed(), getStatus(), getName());
     }
 }

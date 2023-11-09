@@ -2,6 +2,7 @@ package com.alatka.support.parsed.definition;
 
 import com.alatka.support.parsed.annotation.MessageMeta;
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 import org.reflections.Reflections;
 
 import java.lang.reflect.Field;
@@ -12,22 +13,22 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
-public abstract class AnnotationFieldDefinitionBuilder extends AbstractFieldDefinitionBuilder<Class<?>> {
+public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessageDefinitionBuilder<Class<?>> {
 
     private String packageName;
 
-    public AnnotationFieldDefinitionBuilder(String packageName) {
+    public AnnotationMessageDefinitionBuilder(String packageName) {
         this.packageName = packageName;
     }
 
     @Override
-    protected <S extends FieldDefinition> List<S> doBuild(Class<?> source) {
+    protected <S extends FieldDefinition> List<S> buildFieldDefinitions(Class<?> source) {
         List<Field> list = new ArrayList<>();
         this.buildDeclaredFields(source, list);
 
         AtomicInteger counter = new AtomicInteger(0);
         return list.stream()
-                .map(field -> (S) this.doBuild(field, counter))
+                .map(field -> (S) this.doBuildFieldDefinitions(field, counter))
                 .collect(Collectors.toList());
     }
 
@@ -39,12 +40,18 @@ public abstract class AnnotationFieldDefinitionBuilder extends AbstractFieldDefi
         }
     }
 
-    protected abstract <S extends FieldDefinition> S doBuild(Field field, AtomicInteger counter);
+    protected abstract <S extends FieldDefinition> S doBuildFieldDefinitions(Field field, AtomicInteger counter);
 
     @Override
-    protected Factors buildFactors(Class<?> source) {
+    protected MessageDefinition buildMessageDefinition(Class<?> source) {
         MessageMeta annotation = source.getAnnotation(MessageMeta.class);
-        return new Factors(annotation.type(), annotation.group(), annotation.code());
+        MessageDefinition definition = new MessageDefinition();
+        definition.setType(annotation.type());
+        definition.setGroup(annotation.group());
+        definition.setCode(annotation.code());
+        definition.setCharset(annotation.charset());
+        definition.setRemark(annotation.remark());
+        return definition;
     }
 
     @Override

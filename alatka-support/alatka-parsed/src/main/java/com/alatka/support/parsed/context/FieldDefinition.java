@@ -3,6 +3,7 @@ package com.alatka.support.parsed.context;
 public class FieldDefinition {
 
     private Integer index;
+    private Integer domainNo;
     private String name;
     private Class<?> clazz;
     private String pattern;
@@ -20,6 +21,17 @@ public class FieldDefinition {
 
     public void setIndex(Integer index) {
         this.index = index;
+    }
+
+    /**
+     * 域序号
+     */
+    public Integer getDomainNo() {
+        return domainNo;
+    }
+
+    public void setDomainNo(Integer domainNo) {
+        this.domainNo = domainNo;
     }
 
     /**

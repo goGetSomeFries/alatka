@@ -15,4 +15,8 @@ public @interface MessageMeta {
     String group();
 
     String code();
+
+    String charset() default "GBK";
+
+    String remark() default "";
 }

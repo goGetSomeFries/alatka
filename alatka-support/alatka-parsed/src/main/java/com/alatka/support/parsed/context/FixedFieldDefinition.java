@@ -3,6 +3,7 @@ package com.alatka.support.parsed.context;
 public class FixedFieldDefinition extends FieldDefinition {
 
     private Integer offset;
+    private Integer listSize;
 
     /**
      * 偏移量
@@ -13,5 +14,16 @@ public class FixedFieldDefinition extends FieldDefinition {
 
     public void setOffset(Integer offset) {
         this.offset = offset;
+    }
+
+    /**
+     * 集合个数
+     */
+    public Integer getListSize() {
+        return listSize;
+    }
+
+    public void setListSize(Integer listSize) {
+        this.listSize = listSize;
     }
 }
