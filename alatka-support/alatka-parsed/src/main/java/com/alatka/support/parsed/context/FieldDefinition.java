@@ -1,5 +1,7 @@
 package com.alatka.support.parsed.context;
 
+import com.alatka.support.parsed.util.ClassUtil;
+
 public class FieldDefinition {
 
     private Integer index;
@@ -53,11 +55,7 @@ public class FieldDefinition {
     }
 
     public void setClazz(String clazz) {
-        try {
-            this.clazz = Class.forName(clazz);
-        } catch (ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+        ClassUtil.forName(clazz);
     }
 
     public void setOriginClass(Class<?> clazz) {

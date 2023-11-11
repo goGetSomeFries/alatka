@@ -14,8 +14,6 @@ public @interface IsoFieldMeta {
 
     int domainNo();
 
-    String name();
-
     String pattern() default "";
 
     boolean fixed();

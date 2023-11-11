@@ -23,18 +23,24 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                 .collect(Collectors.toMap(Function.identity(), this::buildMessageDefinition));
 
         // 模板对象，减少FieldDefinition对象创建，节省内存开销
-        Map<String, List<FieldDefinition>> templates = sources.stream()
+        Map<String, List<FieldDefinition>> fieldDefinitionsTemplate = sources.stream()
                 .filter(source -> isTemplate(mapping.get(source)))
                 .collect(Collectors.toMap(source -> buildTemplateKey(mapping.get(source)), this::buildFieldDefinitions));
 
         Map<String, List<FieldDefinition>> fieldDefinitionsMap = sources.stream()
                 .filter(source -> !isTemplate(mapping.get(source)))
                 .collect(Collectors.toMap(source -> buildKey(mapping.get(source)),
-                        source -> buildFieldDefinitions(mapping.get(source), source, templates)));
+                        source -> buildFieldDefinitions(mapping.get(source), source, fieldDefinitionsTemplate)));
+
+        // 模板对象，默认值
+        Map<String, MessageDefinition> messageDefinitionTemplate = sources.stream()
+                .filter(source -> isTemplate(mapping.get(source)))
+                .collect(Collectors.toMap(source -> buildTemplateKey(mapping.get(source)), mapping::get));
 
         Map<String, MessageDefinition> messageDefinitionMap = sources.stream()
                 .filter(source -> !isTemplate(mapping.get(source)))
-                .collect(Collectors.toMap(source -> buildKey(mapping.get(source)), mapping::get));
+                .collect(Collectors.toMap(source -> buildKey(mapping.get(source)),
+                        source -> buildMessageDefinition(mapping.get(source), messageDefinitionTemplate)));
 
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
         context.setFieldDefinitionsMap(fieldDefinitionsMap);
@@ -56,7 +62,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      */
     private <S extends FieldDefinition> List<S>
     buildFieldDefinitions(MessageDefinition definition, T source, Map<String, List<S>> templates) {
-        Map<S, S> map = templates.get(this.buildTemplateKey(definition))
+        Map<S, S> map = templates.get(buildTemplateKey(definition))
                 .stream().collect(Collectors.toMap(Function.identity(), Function.identity()));
 
         // 如果模板对象存在，使用该对象，减少FieldDefinition对象创建
@@ -65,8 +71,16 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                 .collect(Collectors.toList());
     }
 
+    private MessageDefinition buildMessageDefinition(MessageDefinition definition, Map<String, MessageDefinition> templates) {
+        MessageDefinition template = templates.get(buildTemplateKey(definition));
+        if (definition.getCharset() == null && template != null) {
+            definition.setCharset(template.getCharset());
+        }
+        return definition;
+    }
+
     /**
-     * @param definition
+     * @param definition {@link MessageDefinition}
      * @return
      */
     private String buildKey(MessageDefinition definition) {
@@ -75,14 +89,20 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                 .concat(definition.getCode());
     }
 
+    /**
+     * 构建模板key
+     *
+     * @param definition {@link MessageDefinition}
+     * @return
+     */
     private String buildTemplateKey(MessageDefinition definition) {
         return definition.getType().concat(":").concat(definition.getGroup());
     }
 
     /**
-     * 是否为模板
+     * 是否为模板配置
      *
-     * @param definition
+     * @param definition {@link MessageDefinition}
      * @return
      */
     private boolean isTemplate(MessageDefinition definition) {
@@ -90,24 +110,24 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
     }
 
     /**
-     * 构建{@link MessageDefinition}
+     * 根据数据源构建{@link MessageDefinition}
      *
-     * @param source
-     * @return
+     * @param source 数据源
+     * @return {@link MessageDefinition}
      */
     protected abstract MessageDefinition buildMessageDefinition(T source);
 
     /**
-     * 构造{@link FieldDefinition}集合
+     * 根据数据源构造{@link FieldDefinition}集合
      *
-     * @param source
-     * @param <S>
-     * @return
+     * @param source 数据源
+     * @param <S>    {@link FieldDefinition}
+     * @return {@link FieldDefinition}集合
      */
     protected abstract <S extends FieldDefinition> List<S> buildFieldDefinitions(T source);
 
     /**
-     * 获取报文配置信息数据源
+     * 获取报文配置信息数据源：文件、数据库表、配置文件...
      *
      * @return 配置源集合
      */

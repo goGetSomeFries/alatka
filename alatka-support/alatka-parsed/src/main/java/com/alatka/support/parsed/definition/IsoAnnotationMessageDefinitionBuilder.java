@@ -17,7 +17,7 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
         IsoFieldDefinition fieldDefinition = new IsoFieldDefinition();
         IsoFieldMeta annotation = field.getAnnotation(IsoFieldMeta.class);
         fieldDefinition.setIndex(annotation.index());
-        fieldDefinition.setName(annotation.name());
+        fieldDefinition.setName(field.getName());
         fieldDefinition.setOriginClass(field.getDeclaringClass());
         fieldDefinition.setPattern(annotation.pattern());
         fieldDefinition.setFixed(annotation.fixed());

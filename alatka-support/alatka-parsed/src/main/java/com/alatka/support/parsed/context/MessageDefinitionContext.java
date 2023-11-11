@@ -24,6 +24,10 @@ public class MessageDefinitionContext {
         this.fieldDefinitionsMap = fieldDefinitionsMap;
     }
 
+    public MessageDefinition messageDefinition(String key) {
+        return messageDefinitionMap.get(key);
+    }
+
     public List<FieldDefinition> fieldDefinitions(String key) {
         return fieldDefinitionsMap.get(key);
     }

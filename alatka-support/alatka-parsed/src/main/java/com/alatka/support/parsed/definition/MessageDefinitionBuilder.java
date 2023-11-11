@@ -8,12 +8,12 @@ package com.alatka.support.parsed.definition;
 public interface MessageDefinitionBuilder {
 
     /**
-     * 构建报文配置信息到{@link com.alatka.support.parsed.context.MessageDefinitionContext}
+     * 构建报文配置信息到{@link com.alatka.support.parsed.context.MessageDefinitionContext}中
      */
     void build();
 
     /**
-     * 动态刷新配置
+     * 动态刷新报文配置
      */
     void refresh();
 }

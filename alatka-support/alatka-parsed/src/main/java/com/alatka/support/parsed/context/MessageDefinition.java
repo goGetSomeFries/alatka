@@ -5,6 +5,7 @@ public class MessageDefinition {
     private String type;
     private String group;
     private String code;
+    private Class<?> holder;
     private String charset;
     private String remark;
 
@@ -30,6 +31,14 @@ public class MessageDefinition {
 
     public void setCode(String code) {
         this.code = code;
+    }
+
+    public Class<?> getHolder() {
+        return holder;
+    }
+
+    public void setHolder(Class<?> holder) {
+        this.holder = holder;
     }
 
     public String getCharset() {

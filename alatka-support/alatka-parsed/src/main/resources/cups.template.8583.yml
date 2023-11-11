@@ -1,4 +1,5 @@
 alatka.parsed:
+  holder: com.alatka.support.parsed.MessageHolder
   charset: GBK
   remark:
   header:

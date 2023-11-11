@@ -1,16 +1,29 @@
 package com.alatka.support.parsed;
 
+import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.field.FieldBuilder;
+import com.alatka.support.parsed.field.FieldBuilderFactory;
+import com.alatka.support.parsed.util.ClassUtil;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * 报文打包/解包器
+ */
 public class MessageBuilder {
 
-    public static Map<String, Object> unpack(byte[] bytes, String key) {
-        Map<String, Object> result = new LinkedHashMap<>();
-        MessageDefinitionContext.getInstance().fieldDefinitions(key).stream();
-        return null;
+    public static Object unpack(byte[] bytes, String key) {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        MessageDefinition messageDefinition = context.messageDefinition(key);
+        AtomicInteger counter = new AtomicInteger(0);
+        Object messageHolder = ClassUtil.newInstance(messageDefinition.getHolder());
+
+        context.fieldDefinitions(key).forEach(fieldDefinition -> {
+            FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(messageDefinition, fieldDefinition);
+            fieldBuilder.deserialize(bytes, fieldDefinition, messageHolder, counter);
+        });
+        return messageHolder;
     }
 
     public static <T> T unpack(byte[] bytes, Class<T> clazz) {

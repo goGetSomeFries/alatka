@@ -1,9 +1,11 @@
 package com.alatka.support.parsed.field;
 
+import com.alatka.support.parsed.MessageHolder;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.FixedFieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.util.ClassUtil;
 
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -12,10 +14,14 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
 
     private MessageDefinition messageDefinition;
 
+    protected abstract Object toObject(byte[] bytes, FieldDefinition fieldDefinition);
+
+    protected abstract String fromObject(Object value, FieldDefinition fieldDefinition);
+
     @Override
     public String serialize(Object instance, FieldDefinition fieldDefinition) {
-        Object value = this.getValue();
-        String str = this.fromObject();
+        Object value = this.getValue(instance, fieldDefinition);
+        String str = this.fromObject(value, fieldDefinition);
         return this.padding();
     }
 
@@ -23,7 +29,12 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
     public void deserialize(byte[] bytes, FieldDefinition fieldDefinition, Object instance, AtomicInteger counter) {
 //        String str = this.trim(bytes, fieldDefinition, counter);
 //        Object value = this.toObject(str, fieldDefinition);
-        this.setValue();
+//        this.setValue(instance, fieldDefinition, value);
+    }
+
+    @Override
+    public void setMessageDefinition(MessageDefinition messageDefinition) {
+        this.messageDefinition = messageDefinition;
     }
 
     private byte[] trim(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
@@ -53,15 +64,18 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         return null;
     }
 
-    protected abstract Object toObject(String value, FieldDefinition fieldDefinition);
-
-    protected abstract String fromObject();
-
-    private Object getValue() {
-        return null;
+    private Object getValue(Object instance, FieldDefinition definition) {
+        if (instance instanceof MessageHolder) {
+            return ((MessageHolder) instance).getByName(definition.getName());
+        }
+        return ClassUtil.getFieldValue(instance, definition.getName());
     }
 
-    private void setValue() {
-
+    private void setValue(Object instance, FieldDefinition definition, Object value) {
+        if (instance instanceof MessageHolder) {
+            ((MessageHolder) instance).put(definition, value);
+        } else {
+            ClassUtil.setFieldValue(instance, definition.getName(), value);
+        }
     }
 }
