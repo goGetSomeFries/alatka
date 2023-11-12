@@ -1,5 +1,8 @@
 package com.alatka.support.parsed.context;
 
+/**
+ * 报文定义类
+ */
 public class MessageDefinition {
 
     private String type;

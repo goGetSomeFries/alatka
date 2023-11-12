@@ -2,6 +2,9 @@ package com.alatka.support.parsed.context;
 
 import java.util.Objects;
 
+/**
+ * 8583报文域定义类
+ */
 public class IsoFieldDefinition extends FieldDefinition {
 
     private Integer maxLength;

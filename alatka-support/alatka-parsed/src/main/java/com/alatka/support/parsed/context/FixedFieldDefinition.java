@@ -1,5 +1,8 @@
 package com.alatka.support.parsed.context;
 
+/**
+ * 固定格式报文域定义类
+ */
 public class FixedFieldDefinition extends FieldDefinition {
 
     private Integer offset;

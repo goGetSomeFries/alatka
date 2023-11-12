@@ -43,7 +43,7 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         if (fieldDefinition.getFixed()) {
             return fieldBytes;
         }
-        byte[] resultBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(Integer.valueOf(new String(fieldBytes))));
+        byte[] resultBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(Integer.parseInt(new String(fieldBytes))));
         if (resultBytes.length > fieldDefinition.getMaxLength()) {
             throw new RuntimeException("");
         }
@@ -64,6 +64,13 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         return null;
     }
 
+    /**
+     * 获取值
+     *
+     * @param instance   取值对象
+     * @param definition {@link FieldDefinition}
+     * @return 值
+     */
     private Object getValue(Object instance, FieldDefinition definition) {
         if (instance instanceof MessageHolder) {
             return ((MessageHolder) instance).getByName(definition.getName());
@@ -71,6 +78,13 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         return ClassUtil.getFieldValue(instance, definition.getName());
     }
 
+    /**
+     * 赋值
+     *
+     * @param instance   被赋值对象
+     * @param definition {@link FieldDefinition}
+     * @param value      值
+     */
     private void setValue(Object instance, FieldDefinition definition, Object value) {
         if (instance instanceof MessageHolder) {
             ((MessageHolder) instance).put(definition, value);

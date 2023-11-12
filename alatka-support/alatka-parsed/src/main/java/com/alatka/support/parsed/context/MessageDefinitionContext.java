@@ -3,6 +3,9 @@ package com.alatka.support.parsed.context;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 报文/报文域定义Context
+ */
 public class MessageDefinitionContext {
 
     private Map<String, MessageDefinition> messageDefinitionMap;

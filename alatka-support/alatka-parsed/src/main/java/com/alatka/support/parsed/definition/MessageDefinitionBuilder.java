@@ -1,7 +1,8 @@
 package com.alatka.support.parsed.definition;
 
 /**
- * 报文配置builder
+ * 报文定义解析器<br>
+ * 解析报文/报文域配置
  *
  * @author ybliu
  */

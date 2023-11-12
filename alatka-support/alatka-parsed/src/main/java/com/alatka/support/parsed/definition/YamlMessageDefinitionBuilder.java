@@ -13,6 +13,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * yaml文件报文定义解析器
+ */
 public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefinitionBuilder<Path> {
 
     private static final String YAML_ROOT_NAME = "alatka.parsed";

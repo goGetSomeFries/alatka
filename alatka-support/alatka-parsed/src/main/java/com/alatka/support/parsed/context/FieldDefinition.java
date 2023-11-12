@@ -2,6 +2,9 @@ package com.alatka.support.parsed.context;
 
 import com.alatka.support.parsed.util.ClassUtil;
 
+/**
+ * 报文域定义类
+ */
 public class FieldDefinition {
 
     private Integer index;

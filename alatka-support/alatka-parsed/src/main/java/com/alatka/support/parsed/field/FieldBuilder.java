@@ -5,6 +5,9 @@ import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * 报文域解析器
+ */
 public interface FieldBuilder {
 
     /**
