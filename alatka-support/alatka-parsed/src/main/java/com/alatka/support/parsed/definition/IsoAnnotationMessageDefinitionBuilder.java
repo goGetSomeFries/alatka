@@ -13,7 +13,7 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
     }
 
     @Override
-    protected IsoFieldDefinition doBuildFieldDefinitions(Field field, AtomicInteger counter) {
+    protected IsoFieldDefinition doBuildFieldDefinition(Field field, AtomicInteger counter) {
         IsoFieldDefinition fieldDefinition = new IsoFieldDefinition();
         IsoFieldMeta annotation = field.getAnnotation(IsoFieldMeta.class);
         fieldDefinition.setIndex(annotation.index());

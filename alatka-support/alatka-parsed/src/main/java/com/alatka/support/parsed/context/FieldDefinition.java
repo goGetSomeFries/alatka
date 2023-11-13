@@ -16,6 +16,38 @@ public class FieldDefinition {
     private Integer length;
     private String remark;
     private Integer status;
+    private FieldType fieldType;
+
+    public enum FieldType {
+        STRING("R", " ", null),
+        NUMBER("L", "0", null),
+        NONE(null, null, null);
+
+        public static final String DIRECTION_R = "R";
+        public static final String DIRECTION_L = "L";
+
+        private String fillChar;
+        private String direction;
+        private String specialChar;
+
+        FieldType(String fillChar, String direction, String specialChar) {
+            this.fillChar = fillChar;
+            this.direction = direction;
+            this.specialChar = specialChar;
+        }
+
+        public String getFillChar() {
+            return fillChar;
+        }
+
+        public String getDirection() {
+            return direction;
+        }
+
+        public String getSpecialChar() {
+            return specialChar;
+        }
+    }
 
     /**
      * 字段索引
@@ -118,5 +150,13 @@ public class FieldDefinition {
 
     public void setStatus(Integer status) {
         this.status = status;
+    }
+
+    public FieldType getFieldType() {
+        return fieldType;
+    }
+
+    public void setFieldType(FieldType fieldType) {
+        this.fieldType = fieldType;
     }
 }

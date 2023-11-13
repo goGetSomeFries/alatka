@@ -13,7 +13,7 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
     }
 
     @Override
-    protected FixedFieldDefinition doBuildFieldDefinitions(Field field, AtomicInteger counter) {
+    protected FixedFieldDefinition doBuildFieldDefinition(Field field, AtomicInteger counter) {
         FixedFieldDefinition fieldDefinition = new FixedFieldDefinition();
         FixedFieldMeta annotation = field.getAnnotation(FixedFieldMeta.class);
         fieldDefinition.setIndex(annotation.index());

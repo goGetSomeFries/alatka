@@ -5,14 +5,46 @@ import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * 报文域类型解析器
+ *
+ * @param <T> {@link FieldDefinition}
+ * @author ybliu
+ */
 public interface DomainParsed<T extends FieldDefinition> {
 
+    /**
+     * 报文域类型解析器优先级；数值越大，优先级越高
+     *
+     * @return 优先级数值
+     */
     int getOrder();
 
+    /**
+     * 是否匹配报文域类型解析器
+     *
+     * @param fieldDefinition {@link FieldDefinition}
+     * @return 是否匹配
+     */
     boolean matched(FieldDefinition fieldDefinition);
 
+    /**
+     * 打包
+     *
+     * @param bytes           报文域字节数组
+     * @param fieldDefinition {@link FieldDefinition}
+     * @return 结果字节数组
+     */
     byte[] pack(byte[] bytes, T fieldDefinition);
 
+    /**
+     * 解包
+     *
+     * @param bytes           报文字节数组
+     * @param fieldDefinition {@link FieldDefinition}
+     * @param counter         计数器，计算字节位置
+     * @return 结果字节数组
+     */
     byte[] unpack(byte[] bytes, T fieldDefinition, AtomicInteger counter);
 
     /**

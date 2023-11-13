@@ -2,11 +2,17 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.domain.PageDomainParsed;
 
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * {@link FieldBuilder} 工厂，维护{@link FieldBuilder}所有实例
+ *
+ * @author ybliu
+ */
 public class FieldBuilderFactory {
 
     private List<FieldBuilder> list;
@@ -15,7 +21,13 @@ public class FieldBuilderFactory {
 
     private FieldBuilderFactory() {
         list = Arrays.asList(
-
+                // datetime
+                // string
+                new StringFieldBuilder(),
+                // number
+                new IntegerFieldBuilder(),
+                new BigDecimalFieldBuilder(),
+                new LongFieldBuilder()
         );
     }
 

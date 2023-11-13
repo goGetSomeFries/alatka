@@ -4,6 +4,7 @@ import java.lang.annotation.*;
 
 /**
  * @author ybliu
+ * @see MessageMeta
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

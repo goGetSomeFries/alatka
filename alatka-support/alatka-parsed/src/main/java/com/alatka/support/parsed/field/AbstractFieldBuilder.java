@@ -2,34 +2,60 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.MessageHolder;
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.context.FixedFieldDefinition;
-import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.domain.DomainParsedFactory;
 import com.alatka.support.parsed.util.ClassUtil;
 
-import java.util.Arrays;
+import java.nio.charset.Charset;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * {@link FieldBuilder} 抽象类，实现序列化/反序列化方法，定义各个类型转换抽象方法
+ *
+ * @author ybliu
+ */
 public abstract class AbstractFieldBuilder implements FieldBuilder {
 
-    private MessageDefinition messageDefinition;
+    protected MessageDefinition messageDefinition;
 
-    protected abstract Object toObject(byte[] bytes, FieldDefinition fieldDefinition);
-
+    /**
+     * java类型数据转换字节数组（字符串）
+     *
+     * @param value           java类型数据
+     * @param fieldDefinition {@link FieldDefinition}
+     * @return 转换后字符串
+     */
     protected abstract String fromObject(Object value, FieldDefinition fieldDefinition);
 
+    /**
+     * 报文域字节数组转换java类型对象
+     *
+     * @param bytes           报文域字节数组
+     * @param fieldDefinition {@link FieldDefinition}
+     * @return 转化后java类型对象
+     */
+    protected abstract Object toObject(byte[] bytes, FieldDefinition fieldDefinition);
+
     @Override
-    public String serialize(Object instance, FieldDefinition fieldDefinition) {
+    public byte[] serialize(Object instance, FieldDefinition fieldDefinition) {
+        // 1.获取instance属性值
         Object value = this.getValue(instance, fieldDefinition);
-        String str = this.fromObject(value, fieldDefinition);
-        return this.padding();
+        // 2.属性值转换为字节数组
+        byte[] bytes = this.fromObject(value, fieldDefinition)
+                .getBytes(Charset.forName(messageDefinition.getCharset()));
+        // 3.字节数组包装成定义格式报文域
+        return DomainParsedFactory.getInstance(this.messageDefinition, fieldDefinition).pack(bytes, fieldDefinition);
     }
 
     @Override
     public void deserialize(byte[] bytes, FieldDefinition fieldDefinition, Object instance, AtomicInteger counter) {
-//        String str = this.trim(bytes, fieldDefinition, counter);
-//        Object value = this.toObject(str, fieldDefinition);
-//        this.setValue(instance, fieldDefinition, value);
+        // 1.解析报文域字节数组
+        byte[] valueBytes = DomainParsedFactory.getInstance(this.messageDefinition, fieldDefinition)
+                .unpack(bytes, fieldDefinition, counter);
+        // 2.报文域类型转换
+        Object value = this.toObject(valueBytes, fieldDefinition);
+        // 3.属性赋值
+        this.setValue(instance, fieldDefinition, value);
     }
 
     @Override
@@ -37,35 +63,8 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         this.messageDefinition = messageDefinition;
     }
 
-    private byte[] trim(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
-        Integer length = fieldDefinition.getLength();
-        byte[] fieldBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
-        if (fieldDefinition.getFixed()) {
-            return fieldBytes;
-        }
-        byte[] resultBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(Integer.parseInt(new String(fieldBytes))));
-        if (resultBytes.length > fieldDefinition.getMaxLength()) {
-            throw new RuntimeException("");
-        }
-        return resultBytes;
-    }
-
-    private byte[] trim(byte[] bytes, FixedFieldDefinition fieldDefinition, AtomicInteger counter) {
-        int length = 0;
-        if (fieldDefinition.getFixed()) {
-            length = fieldDefinition.getLength();
-        } else {
-            length = fieldDefinition.getLength() * fieldDefinition.getListSize();
-        }
-        return Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
-    }
-
-    private String padding() {
-        return null;
-    }
-
     /**
-     * 获取值
+     * 根据{@link FieldDefinition}，获取数据对象属性值
      *
      * @param instance   取值对象
      * @param definition {@link FieldDefinition}
@@ -79,7 +78,7 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
     }
 
     /**
-     * 赋值
+     * 根据{@link FieldDefinition}，赋值数据对象对应属性
      *
      * @param instance   被赋值对象
      * @param definition {@link FieldDefinition}

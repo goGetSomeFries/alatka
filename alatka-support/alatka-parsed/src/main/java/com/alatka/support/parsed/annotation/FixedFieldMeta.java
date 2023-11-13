@@ -4,6 +4,7 @@ import java.lang.annotation.*;
 
 /**
  * @author ybliu
+ * @see MessageMeta
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -18,7 +19,7 @@ public @interface FixedFieldMeta {
 
     boolean fixed() default true;
 
-    String listSizeField() default "";
+    String pageSizeField() default "";
 
     int length();
 

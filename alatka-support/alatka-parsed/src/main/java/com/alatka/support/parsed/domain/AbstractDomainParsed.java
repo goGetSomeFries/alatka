@@ -7,40 +7,46 @@ import com.alatka.support.parsed.util.BytesUtil;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+/**
+ * 报文域类型解析器抽象类
+ *
+ * @param <T> {@link FieldDefinition}
+ * @author ybliu
+ * @see com.alatka.support.parsed.domain.DomainParsed
+ */
 public abstract class AbstractDomainParsed<T extends FieldDefinition> implements DomainParsed<T> {
 
     protected MessageDefinition messageDefinition;
-
-    private static final String PADDING_SPACE = " ";
-
-    private static final String PADDING_ZERO = "0";
 
     @Override
     public void setMessageDefinition(MessageDefinition messageDefinition) {
         this.messageDefinition = messageDefinition;
     }
 
-    protected byte[] padding(byte[] bytes, int length, Class<?> clazz) {
+    /**
+     * 报文域补字符
+     *
+     * @param bytes     报文域字节数组
+     * @param length    报文域长度
+     * @param fieldType {@link FieldDefinition.FieldType}
+     * @return 结果字节数组
+     */
+    protected byte[] padding(byte[] bytes, int length, FieldDefinition.FieldType fieldType) {
         int paddingLength = length - bytes.length;
         if (paddingLength < 0) {
-            throw new RuntimeException("");
+            throw new RuntimeException("bytes length: " + bytes.length + ", param length value: " + length);
         }
         if (paddingLength == 0) {
             return bytes;
         }
-        boolean isNumber = this.isNumber(clazz);
         String padding = IntStream.range(0, paddingLength)
-                .mapToObj(i -> isNumber ? PADDING_ZERO : PADDING_SPACE)
+                .mapToObj(i -> fieldType.getFillChar())
                 .collect(Collectors.joining(""));
-        if (isNumber) {
+        if (FieldDefinition.FieldType.DIRECTION_L.equals(fieldType.getDirection())) {
             return BytesUtil.concat(bytes.length + padding.getBytes().length, padding.getBytes(), bytes);
         } else {
             return BytesUtil.concat(bytes.length + padding.getBytes().length, bytes, padding.getBytes());
         }
     }
 
-    private boolean isNumber(Class<?> clazz) {
-        return clazz == byte.class || clazz == short.class || clazz == int.class || clazz == long.class
-                || clazz == float.class || clazz == double.class || clazz.isAssignableFrom(Number.class);
-    }
 }

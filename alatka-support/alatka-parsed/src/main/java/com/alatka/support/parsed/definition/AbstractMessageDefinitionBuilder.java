@@ -52,6 +52,16 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         this.build();
     }
 
+    protected void postBuildFieldDefinition(FieldDefinition definition) {
+        definition.setFieldType(this.isNumberType(definition.getClazz()) ?
+                FieldDefinition.FieldType.NUMBER : FieldDefinition.FieldType.STRING);
+    }
+
+    private boolean isNumberType(Class<?> clazz) {
+        return clazz == byte.class || clazz == short.class || clazz == int.class || clazz == long.class
+                || clazz == float.class || clazz == double.class || clazz.isAssignableFrom(Number.class);
+    }
+
     /**
      * 构造{@link FieldDefinition}集合
      *
@@ -68,6 +78,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         // 如果模板对象存在，使用该对象，减少FieldDefinition对象创建
         return this.buildFieldDefinitions(source).stream()
                 .map(fieldDefinition -> map.getOrDefault(fieldDefinition, (S) fieldDefinition))
+                .peek(this::postBuildFieldDefinition)
                 .collect(Collectors.toList());
     }
 

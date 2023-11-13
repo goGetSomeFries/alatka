@@ -32,7 +32,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
 
         AtomicInteger counter = new AtomicInteger(0);
         return list.stream()
-                .map(field -> this.doBuildFieldDefinitions(field, counter))
+                .map(field -> this.doBuildFieldDefinition(field, counter))
                 .map(obj -> (S) obj)
                 .collect(Collectors.toList());
     }
@@ -51,7 +51,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         }
     }
 
-    protected abstract <S extends FieldDefinition> S doBuildFieldDefinitions(Field field, AtomicInteger counter);
+    protected abstract <S extends FieldDefinition> S doBuildFieldDefinition(Field field, AtomicInteger counter);
 
     @Override
     protected MessageDefinition buildMessageDefinition(Class<?> source) {

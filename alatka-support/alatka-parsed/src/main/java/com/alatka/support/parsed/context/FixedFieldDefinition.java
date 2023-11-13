@@ -2,11 +2,13 @@ package com.alatka.support.parsed.context;
 
 /**
  * 固定格式报文域定义类
+ *
+ * @author ybliu
  */
 public class FixedFieldDefinition extends FieldDefinition {
 
     private Integer offset;
-    private Integer listSize;
+    private String pageSizeName;
 
     /**
      * 偏移量
@@ -20,13 +22,13 @@ public class FixedFieldDefinition extends FieldDefinition {
     }
 
     /**
-     * 集合个数
+     * 分页记录数字段名称
      */
-    public Integer getListSize() {
-        return listSize;
+    public String getPageSizeName() {
+        return pageSizeName;
     }
 
-    public void setListSize(Integer listSize) {
-        this.listSize = listSize;
+    public void setPageSizeName(String pageSizeName) {
+        this.pageSizeName = pageSizeName;
     }
 }
