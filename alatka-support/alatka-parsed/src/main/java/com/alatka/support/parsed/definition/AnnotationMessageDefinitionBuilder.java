@@ -1,6 +1,6 @@
 package com.alatka.support.parsed.definition;
 
-import com.alatka.support.parsed.MessageHolder;
+import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.annotation.MessageMeta;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
@@ -32,7 +32,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
 
         AtomicInteger counter = new AtomicInteger(0);
         return list.stream()
-                .map(field -> this.doBuildFieldDefinition(field, counter))
+                .map(field -> this.buildFieldDefinition(field, counter))
                 .map(obj -> (S) obj)
                 .collect(Collectors.toList());
     }
@@ -51,7 +51,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         }
     }
 
-    protected abstract <S extends FieldDefinition> S doBuildFieldDefinition(Field field, AtomicInteger counter);
+    protected abstract <S extends FieldDefinition> S buildFieldDefinition(Field field, AtomicInteger counter);
 
     @Override
     protected MessageDefinition buildMessageDefinition(Class<?> source) {

@@ -19,7 +19,7 @@ public @interface FixedFieldMeta {
 
     boolean fixed() default true;
 
-    String pageSizeField() default "";
+    String pageSizeName() default "";
 
     int length();
 

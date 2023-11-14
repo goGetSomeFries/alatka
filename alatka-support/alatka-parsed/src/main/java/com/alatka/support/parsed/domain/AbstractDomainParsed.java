@@ -4,6 +4,7 @@ import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.util.BytesUtil;
 
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -41,11 +42,14 @@ public abstract class AbstractDomainParsed<T extends FieldDefinition> implements
         }
         String padding = IntStream.range(0, paddingLength)
                 .mapToObj(i -> fieldType.getFillChar())
+                .map(fillChar -> Optional.ofNullable(fillChar).orElse(""))
                 .collect(Collectors.joining(""));
         if (FieldDefinition.FieldType.DIRECTION_L.equals(fieldType.getDirection())) {
             return BytesUtil.concat(bytes.length + padding.getBytes().length, padding.getBytes(), bytes);
-        } else {
+        } else if (FieldDefinition.FieldType.DIRECTION_R.equals(fieldType.getDirection())) {
             return BytesUtil.concat(bytes.length + padding.getBytes().length, bytes, padding.getBytes());
+        } else {
+            return bytes;
         }
     }
 

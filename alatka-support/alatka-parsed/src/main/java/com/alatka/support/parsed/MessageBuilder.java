@@ -4,6 +4,7 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.field.FieldBuilder;
 import com.alatka.support.parsed.field.FieldBuilderFactory;
+import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.util.BytesUtil;
 import com.alatka.support.parsed.util.ClassUtil;
 
@@ -11,6 +12,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * 报文打包/解包器
+ *
+ * @author ybliu
  */
 public class MessageBuilder {
 

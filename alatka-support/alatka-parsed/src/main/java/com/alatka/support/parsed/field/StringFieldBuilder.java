@@ -2,8 +2,6 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 
-import java.nio.charset.Charset;
-
 /**
  * 字符串类型报文域解析器
  *
@@ -17,7 +15,7 @@ public class StringFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
-        return new String(bytes, Charset.forName(messageDefinition.getCharset()));
+        return new String(bytes, messageDefinition.getCharset());
     }
 
     @Override

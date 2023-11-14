@@ -25,7 +25,12 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         // 模板对象，减少FieldDefinition对象创建，节省内存开销
         Map<String, List<FieldDefinition>> fieldDefinitionsTemplate = sources.stream()
                 .filter(source -> isTemplate(mapping.get(source)))
-                .collect(Collectors.toMap(source -> buildTemplateKey(mapping.get(source)), this::buildFieldDefinitions));
+                .collect(Collectors.toMap(source -> buildTemplateKey(mapping.get(source)),
+                        source -> {
+                            List<FieldDefinition> list = this.buildFieldDefinitions(source);
+                            list.forEach(this::postBuildFieldDefinition);
+                            return list;
+                        }));
 
         Map<String, List<FieldDefinition>> fieldDefinitionsMap = sources.stream()
                 .filter(source -> !isTemplate(mapping.get(source)))
@@ -52,15 +57,6 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         this.build();
     }
 
-    protected void postBuildFieldDefinition(FieldDefinition definition) {
-        definition.setFieldType(this.isNumberType(definition.getClazz()) ?
-                FieldDefinition.FieldType.NUMBER : FieldDefinition.FieldType.STRING);
-    }
-
-    private boolean isNumberType(Class<?> clazz) {
-        return clazz == byte.class || clazz == short.class || clazz == int.class || clazz == long.class
-                || clazz == float.class || clazz == double.class || clazz.isAssignableFrom(Number.class);
-    }
 
     /**
      * 构造{@link FieldDefinition}集合
@@ -77,15 +73,15 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
 
         // 如果模板对象存在，使用该对象，减少FieldDefinition对象创建
         return this.buildFieldDefinitions(source).stream()
-                .map(fieldDefinition -> map.getOrDefault(fieldDefinition, (S) fieldDefinition))
                 .peek(this::postBuildFieldDefinition)
+                .map(fieldDefinition -> map.getOrDefault(fieldDefinition, (S) fieldDefinition))
                 .collect(Collectors.toList());
     }
 
     private MessageDefinition buildMessageDefinition(MessageDefinition definition, Map<String, MessageDefinition> templates) {
         MessageDefinition template = templates.get(buildTemplateKey(definition));
         if (definition.getCharset() == null && template != null) {
-            definition.setCharset(template.getCharset());
+            definition.setCharset(template.getCharset().name());
         }
         return definition;
     }
@@ -108,6 +104,23 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      */
     private String buildTemplateKey(MessageDefinition definition) {
         return definition.getType().concat(":").concat(definition.getGroup());
+    }
+
+    protected void postBuildFieldDefinition(FieldDefinition definition) {
+        if (definition.getFieldType() == null) {
+            FieldDefinition.FieldType fieldType = null;
+            if (this.isNumberType(definition.getClazz())) {
+                fieldType = FieldDefinition.FieldType.NUMBER;
+            } else {
+                fieldType = FieldDefinition.FieldType.STRING;
+            }
+            definition.setFieldType(fieldType);
+        }
+    }
+
+    private boolean isNumberType(Class<?> clazz) {
+        return clazz == byte.class || clazz == short.class || clazz == int.class || clazz == long.class
+                || clazz == float.class || clazz == double.class || clazz.isAssignableFrom(Number.class);
     }
 
     /**

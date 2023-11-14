@@ -1,6 +1,6 @@
 package com.alatka.support.parsed.definition;
 
-import com.alatka.support.parsed.MessageHolder;
+import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.util.ClassUtil;

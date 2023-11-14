@@ -2,11 +2,15 @@ package com.alatka.support.parsed.domain;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.holder.MessageHolderAware;
 
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * @author ybliu
+ */
 public class DomainParsedFactory {
 
     private List<DomainParsed> list;
@@ -23,13 +27,15 @@ public class DomainParsedFactory {
     }
 
     public static <T extends FieldDefinition> DomainParsed<T>
-    getInstance(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
-        DomainParsed<T> domainParsed = FACTORY.list.stream()
+    getInstance(Object instance, MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
+        DomainParsed domainParsed = FACTORY.list.stream()
                 .filter(parsed -> parsed.matched(fieldDefinition))
-                .sorted(Comparator.comparing(i -> 1).reversed())
-                .findFirst()
+                .max(Comparator.comparingInt(DomainParsed::getOrder))
                 .orElseThrow(() -> new RuntimeException("do not found matched 'DomainParsed' instance"));
         domainParsed.setMessageDefinition(messageDefinition);
+        if (domainParsed instanceof MessageHolderAware) {
+            ((MessageHolderAware) domainParsed).setMessageHolder(instance);
+        }
         return domainParsed;
     }
 }

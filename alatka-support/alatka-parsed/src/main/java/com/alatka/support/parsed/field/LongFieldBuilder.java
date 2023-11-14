@@ -2,8 +2,6 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 
-import java.nio.charset.Charset;
-
 /**
  * Long类型报文域解析器
  *
@@ -19,7 +17,7 @@ public class LongFieldBuilder extends NumberFieldBuilder {
         if (bytes == null || bytes.length == 0) {
             return fieldDefinition.getClazz() == long.class ? 0L : null;
         }
-        return Long.parseLong(new String(bytes, Charset.forName(messageDefinition.getCharset())));
+        return Long.parseLong(new String(bytes, messageDefinition.getCharset()));
     }
 
     @Override

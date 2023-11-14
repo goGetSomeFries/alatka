@@ -1,4 +1,4 @@
-package com.alatka.support.parsed;
+package com.alatka.support.parsed.holder;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;

@@ -1,5 +1,7 @@
 package com.alatka.support.parsed.context;
 
+import java.nio.charset.Charset;
+
 /**
  * 报文定义类
  */
@@ -44,8 +46,8 @@ public class MessageDefinition {
         this.holder = holder;
     }
 
-    public String getCharset() {
-        return charset;
+    public Charset getCharset() {
+        return Charset.forName(charset);
     }
 
     public void setCharset(String charset) {

@@ -2,7 +2,6 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
-import com.alatka.support.parsed.domain.PageDomainParsed;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -22,6 +21,8 @@ public class FieldBuilderFactory {
     private FieldBuilderFactory() {
         list = Arrays.asList(
                 // datetime
+                // collection
+                new ListFieldBuilder(),
                 // string
                 new StringFieldBuilder(),
                 // number

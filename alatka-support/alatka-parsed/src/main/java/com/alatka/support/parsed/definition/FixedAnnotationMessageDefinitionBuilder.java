@@ -13,7 +13,7 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
     }
 
     @Override
-    protected FixedFieldDefinition doBuildFieldDefinition(Field field, AtomicInteger counter) {
+    protected FixedFieldDefinition buildFieldDefinition(Field field, AtomicInteger counter) {
         FixedFieldDefinition fieldDefinition = new FixedFieldDefinition();
         FixedFieldMeta annotation = field.getAnnotation(FixedFieldMeta.class);
         fieldDefinition.setIndex(annotation.index());
@@ -31,6 +31,7 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
         } else {
             counter.set(fieldDefinition.getOffset() + fieldDefinition.getLength());
         }
+        fieldDefinition.setPageSizeName(annotation.pageSizeName());
         return fieldDefinition;
     }
 }

@@ -1,5 +1,7 @@
 package com.alatka.support.parsed.annotation;
 
+import com.alatka.support.parsed.holder.MessageHolder;
+
 import java.lang.annotation.*;
 
 /**
@@ -31,7 +33,7 @@ public @interface MessageMeta {
     String code();
 
     /**
-     * true: 使用 {@link com.alatka.support.parsed.MessageHolder} 对象，作为报文解析后的容器<br>
+     * true: 使用 {@link MessageHolder} 对象，作为报文解析后的容器<br>
      * false: 使用注解定义类的对象，作为报文解析后的容器
      */
     boolean customize() default false;
@@ -40,6 +42,11 @@ public @interface MessageMeta {
      * 字符集
      */
     String charset() default "GBK";
+
+    /**
+     * 报文头解析模板
+     */
+    Class<?> header() default Class.class;
 
     /**
      * 备注

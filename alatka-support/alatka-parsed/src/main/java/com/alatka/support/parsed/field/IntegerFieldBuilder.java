@@ -2,8 +2,6 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 
-import java.nio.charset.Charset;
-
 /**
  * int类型报文域解析器
  *
@@ -19,7 +17,7 @@ public class IntegerFieldBuilder extends NumberFieldBuilder {
         if (bytes == null || bytes.length == 0) {
             return fieldDefinition.getClazz() == int.class ? 0 : null;
         }
-        return Integer.parseInt(new String(bytes, Charset.forName(messageDefinition.getCharset())));
+        return Integer.parseInt(new String(bytes, messageDefinition.getCharset()));
     }
 
     @Override

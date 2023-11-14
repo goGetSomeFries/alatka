@@ -1,12 +1,11 @@
 package com.alatka.support.parsed.field;
 
-import com.alatka.support.parsed.MessageHolder;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.domain.DomainParsedFactory;
+import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.util.ClassUtil;
 
-import java.nio.charset.Charset;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -41,16 +40,16 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         // 1.获取instance属性值
         Object value = this.getValue(instance, fieldDefinition);
         // 2.属性值转换为字节数组
-        byte[] bytes = this.fromObject(value, fieldDefinition)
-                .getBytes(Charset.forName(messageDefinition.getCharset()));
+        byte[] bytes = this.fromObject(value, fieldDefinition).getBytes(messageDefinition.getCharset());
         // 3.字节数组包装成定义格式报文域
-        return DomainParsedFactory.getInstance(this.messageDefinition, fieldDefinition).pack(bytes, fieldDefinition);
+        return DomainParsedFactory.getInstance(instance, this.messageDefinition, fieldDefinition)
+                .pack(bytes, fieldDefinition);
     }
 
     @Override
     public void deserialize(byte[] bytes, FieldDefinition fieldDefinition, Object instance, AtomicInteger counter) {
         // 1.解析报文域字节数组
-        byte[] valueBytes = DomainParsedFactory.getInstance(this.messageDefinition, fieldDefinition)
+        byte[] valueBytes = DomainParsedFactory.getInstance(instance, this.messageDefinition, fieldDefinition)
                 .unpack(bytes, fieldDefinition, counter);
         // 2.报文域类型转换
         Object value = this.toObject(valueBytes, fieldDefinition);
