@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.context;
 
 import java.nio.charset.Charset;
+import java.util.Objects;
 
 /**
  * 报文定义类
@@ -60,5 +61,18 @@ public class MessageDefinition {
 
     public void setRemark(String remark) {
         this.remark = remark;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        MessageDefinition that = (MessageDefinition) o;
+        return Objects.equals(type, that.type) && Objects.equals(group, that.group) && Objects.equals(code, that.code);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(type, group, code);
     }
 }

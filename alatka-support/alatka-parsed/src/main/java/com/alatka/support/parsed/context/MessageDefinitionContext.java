@@ -31,6 +31,17 @@ public class MessageDefinitionContext {
         return messageDefinitionMap.get(key);
     }
 
+    public List<FieldDefinition> fieldDefinitions(MessageDefinition definition) {
+        String key = this.buildKey(definition);
+        return this.fieldDefinitions(key);
+    }
+
+    public String buildKey(MessageDefinition definition) {
+        return definition.getType().concat(":")
+                .concat(definition.getGroup()).concat(":")
+                .concat(definition.getCode());
+    }
+
     public List<FieldDefinition> fieldDefinitions(String key) {
         return fieldDefinitionsMap.get(key);
     }
