@@ -5,12 +5,14 @@ import java.util.Map;
 
 /**
  * 报文/报文域定义Context
+ *
+ * @author ybliu
  */
 public class MessageDefinitionContext {
 
     private Map<String, MessageDefinition> messageDefinitionMap;
 
-    private Map<String, List<FieldDefinition>> fieldDefinitionsMap;
+    private Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap;
 
     private MessageDefinitionContext() {
     }
@@ -23,7 +25,7 @@ public class MessageDefinitionContext {
         this.messageDefinitionMap = messageDefinitionMap;
     }
 
-    public void setFieldDefinitionsMap(Map<String, List<FieldDefinition>> fieldDefinitionsMap) {
+    public void setFieldDefinitionsMap(Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap) {
         this.fieldDefinitionsMap = fieldDefinitionsMap;
     }
 
@@ -32,18 +34,12 @@ public class MessageDefinitionContext {
     }
 
     public List<FieldDefinition> fieldDefinitions(MessageDefinition definition) {
-        String key = this.buildKey(definition);
-        return this.fieldDefinitions(key);
-    }
-
-    public String buildKey(MessageDefinition definition) {
-        return definition.getType().concat(":")
-                .concat(definition.getGroup()).concat(":")
-                .concat(definition.getCode());
+        return this.fieldDefinitions(definition);
     }
 
     public List<FieldDefinition> fieldDefinitions(String key) {
-        return fieldDefinitionsMap.get(key);
+        MessageDefinition definition = MessageDefinitionUtil.parsingIdentity(key);
+        return fieldDefinitionsMap.get(definition);
     }
 
     private static class Inner {

@@ -58,6 +58,11 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
     }
 
     @Override
+    public int getOrder() {
+        return 0;
+    }
+
+    @Override
     public void setMessageDefinition(MessageDefinition messageDefinition) {
         this.messageDefinition = messageDefinition;
     }

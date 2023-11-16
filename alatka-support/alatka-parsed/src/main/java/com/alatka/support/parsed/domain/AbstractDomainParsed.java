@@ -44,6 +44,7 @@ public abstract class AbstractDomainParsed<T extends FieldDefinition> implements
                 .mapToObj(i -> fieldType.getFillChar())
                 .map(fillChar -> Optional.ofNullable(fillChar).orElse(""))
                 .collect(Collectors.joining(""));
+
         if (FieldDefinition.FieldType.DIRECTION_L.equals(fieldType.getDirection())) {
             return BytesUtil.concat(bytes.length + padding.getBytes().length, padding.getBytes(), bytes);
         } else if (FieldDefinition.FieldType.DIRECTION_R.equals(fieldType.getDirection())) {

@@ -3,6 +3,7 @@ package com.alatka.support.parsed.definition;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.context.MessageDefinitionUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -32,9 +33,9 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                             return list;
                         }));
 
-        Map<String, List<FieldDefinition>> fieldDefinitionsMap = sources.stream()
+        Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = sources.stream()
                 .filter(source -> !isTemplate(mapping.get(source)))
-                .collect(Collectors.toMap(source -> buildKey(mapping.get(source)),
+                .collect(Collectors.toMap(source -> mapping.get(source),
                         source -> buildFieldDefinitions(mapping.get(source), source, fieldDefinitionsTemplate)));
 
         // 模板对象，默认值
@@ -44,7 +45,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
 
         Map<String, MessageDefinition> messageDefinitionMap = sources.stream()
                 .filter(source -> !isTemplate(mapping.get(source)))
-                .collect(Collectors.toMap(source -> buildKey(mapping.get(source)),
+                .collect(Collectors.toMap(source -> MessageDefinitionUtil.generateIdentity(mapping.get(source)),
                         source -> buildMessageDefinition(mapping.get(source), messageDefinitionTemplate)));
 
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
@@ -84,16 +85,6 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
             definition.setCharset(template.getCharset().name());
         }
         return definition;
-    }
-
-    /**
-     * @param definition {@link MessageDefinition}
-     * @return
-     */
-    private String buildKey(MessageDefinition definition) {
-        return definition.getType().concat(":")
-                .concat(definition.getGroup()).concat(":")
-                .concat(definition.getCode());
     }
 
     /**

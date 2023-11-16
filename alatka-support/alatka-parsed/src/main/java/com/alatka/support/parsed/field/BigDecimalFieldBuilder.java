@@ -16,13 +16,14 @@ public class BigDecimalFieldBuilder extends NumberFieldBuilder {
 
     @Override
     protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
+        // TODO
         return bytes == null || bytes.length == 0 ?
                 null : new BigDecimal(new String(bytes, messageDefinition.getCharset()));
     }
 
     @Override
     public int getOrder() {
-        return ORDER + 3;
+        return super.getOrder() + 3;
     }
 
     @Override

@@ -21,14 +21,16 @@ public class FieldBuilderFactory {
     private FieldBuilderFactory() {
         list = Arrays.asList(
                 // datetime
-                // collection
-                new ListFieldBuilder(),
                 // string
                 new StringFieldBuilder(),
                 // number
                 new IntegerFieldBuilder(),
                 new BigDecimalFieldBuilder(),
-                new LongFieldBuilder()
+                new LongFieldBuilder(),
+                // collection
+                new ListFieldBuilder(),
+                // map
+                new BitmapFieldBuilder()
         );
     }
 

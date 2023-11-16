@@ -11,11 +11,13 @@ import com.alatka.support.parsed.context.FieldDefinition;
  */
 public abstract class NumberFieldBuilder extends AbstractFieldBuilder {
 
-    protected static final int ORDER = StringFieldBuilder.ORDER + 10;
-
     @Override
     protected String fromObject(Object value, FieldDefinition fieldDefinition) {
         return value == null ? "" : String.valueOf(value);
     }
 
+    @Override
+    public int getOrder() {
+        return super.getOrder() + 20;
+    }
 }

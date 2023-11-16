@@ -11,8 +11,6 @@ import com.alatka.support.parsed.context.FieldDefinition;
  */
 public class StringFieldBuilder extends AbstractFieldBuilder {
 
-    protected static final int ORDER = 0;
-
     @Override
     protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
         return new String(bytes, messageDefinition.getCharset());
@@ -25,7 +23,7 @@ public class StringFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     public int getOrder() {
-        return ORDER;
+        return super.getOrder();
     }
 
     @Override

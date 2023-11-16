@@ -4,6 +4,8 @@ import com.alatka.support.parsed.util.ClassUtil;
 
 /**
  * 报文域定义类
+ *
+ * @author ybliu
  */
 public class FieldDefinition {
 
@@ -152,6 +154,11 @@ public class FieldDefinition {
         this.status = status;
     }
 
+    /**
+     * 字段类型
+     *
+     * @see FieldType
+     */
     public FieldType getFieldType() {
         return fieldType;
     }

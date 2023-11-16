@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.holder;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.util.ClassUtil;
 
@@ -13,12 +14,11 @@ public class MessageHolderUtil {
         return (T) ClassUtil.getFieldValue(instance, name);
     }
 
-    public static <T> T getByDomainNo(Object instance, Integer domainNo) {
+    public static <T> T getByDomainNo(MessageDefinition messageDefinition, Object instance, Integer domainNo) {
         if (instance instanceof MessageHolder) {
             return ((MessageHolder) instance).getByDomainNo(domainNo);
         }
-        // TODO
-        String fieldName = MessageDefinitionContext.getInstance().fieldDefinitions("")
+        String fieldName = MessageDefinitionContext.getInstance().fieldDefinitions(messageDefinition)
                 .stream()
                 .filter(definition -> definition.getDomainNo().equals(domainNo))
                 .map(FieldDefinition::getName)

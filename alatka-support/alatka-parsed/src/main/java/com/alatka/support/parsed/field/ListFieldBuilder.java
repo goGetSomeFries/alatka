@@ -48,7 +48,7 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     public int getOrder() {
-        return StringFieldBuilder.ORDER + 30;
+        return super.getOrder() + 40;
     }
 
     @Override

@@ -22,7 +22,7 @@ public class LongFieldBuilder extends NumberFieldBuilder {
 
     @Override
     public int getOrder() {
-        return ORDER + 1;
+        return super.getOrder() + 1;
     }
 
     @Override

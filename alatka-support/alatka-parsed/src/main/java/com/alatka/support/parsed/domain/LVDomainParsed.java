@@ -2,6 +2,7 @@ package com.alatka.support.parsed.domain;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.Arrays;
@@ -23,7 +24,7 @@ public class LVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public boolean matched(FieldDefinition fieldDefinition) {
-        return !fieldDefinition.getFixed() && fieldDefinition instanceof IsoFieldDefinition;
+        return !fieldDefinition.getFixed() && MessageDefinition.TYPE_8583.equals(messageDefinition.getType());
     }
 
     @Override

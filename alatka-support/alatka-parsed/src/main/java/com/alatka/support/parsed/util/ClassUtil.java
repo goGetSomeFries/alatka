@@ -2,6 +2,9 @@ package com.alatka.support.parsed.util;
 
 import java.lang.reflect.Field;
 
+/**
+ * @author ybliu
+ */
 public class ClassUtil {
 
     public static Object newInstance(Class<?> clazz) {
