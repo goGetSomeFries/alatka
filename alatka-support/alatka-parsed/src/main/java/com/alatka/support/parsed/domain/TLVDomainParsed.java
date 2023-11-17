@@ -2,6 +2,7 @@ package com.alatka.support.parsed.domain;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.FixedFieldDefinition;
+import com.alatka.support.parsed.context.IsoFieldDefinition;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -12,7 +13,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see com.alatka.support.parsed.domain.AbstractDomainParsed
  * @see com.alatka.support.parsed.domain.DomainParsed
  */
-public class TLVDomainParsed extends AbstractDomainParsed<FixedFieldDefinition> {
+public class TLVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public int getOrder() {
@@ -26,12 +27,12 @@ public class TLVDomainParsed extends AbstractDomainParsed<FixedFieldDefinition> 
     }
 
     @Override
-    public byte[] pack(byte[] bytes, FixedFieldDefinition fieldDefinition) {
+    public byte[] pack(byte[] bytes, IsoFieldDefinition fieldDefinition) {
         return null;
     }
 
     @Override
-    public byte[] unpack(byte[] bytes, FixedFieldDefinition fieldDefinition, AtomicInteger counter) {
+    public byte[] unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
         return null;
     }
 }
