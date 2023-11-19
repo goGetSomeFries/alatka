@@ -9,3 +9,4 @@
 - BCD编码
 - bitmap 生成
 - bitmap 长度确定/动态
+- req res
