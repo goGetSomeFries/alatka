@@ -18,11 +18,15 @@ public class MessageDefinitionUtil {
         definition.setType(annotation.type());
         definition.setGroup(annotation.group());
         definition.setCode(annotation.code());
+        definition.setKind(annotation.kind());
         return generateIdentity(definition);
     }
 
     public static String generateIdentity(MessageDefinition definition) {
-        return definition.getType().concat(":").concat(definition.getGroup()).concat(":").concat(definition.getCode());
+        return definition.getType().concat(":")
+                .concat(definition.getGroup()).concat(":")
+                .concat(definition.getCode()).concat(":")
+                .concat(definition.getKind().name());
     }
 
     public static MessageDefinition parsingIdentity(String identity) {
@@ -31,6 +35,7 @@ public class MessageDefinitionUtil {
         definition.setType(array[0]);
         definition.setGroup(array[1]);
         definition.setCode(array[2]);
+        definition.setKind(MessageDefinition.Kind.valueOf(array[3]));
         return definition;
     }
 

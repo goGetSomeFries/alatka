@@ -7,10 +7,7 @@ import com.alatka.support.parsed.holder.MessageHolder;
 import org.reflections.Reflections;
 
 import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
@@ -28,7 +25,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
     }
 
     @Override
-    protected <S extends FieldDefinition> List<S> buildFieldDefinitions(Class<?> source) {
+    protected <S extends FieldDefinition> List<S> buildFieldDefinitions(MessageDefinition definition, Class<?> source) {
         List<Field> list = new ArrayList<>();
         this.buildDeclaredFields(source, list);
 
@@ -56,16 +53,17 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
     protected abstract <S extends FieldDefinition> S buildFieldDefinition(Field field, AtomicInteger counter);
 
     @Override
-    protected MessageDefinition buildMessageDefinition(Class<?> source) {
+    protected List<MessageDefinition> buildMessageDefinitions(Class<?> source) {
         MessageMeta annotation = source.getAnnotation(MessageMeta.class);
         MessageDefinition definition = new MessageDefinition();
         definition.setType(annotation.type());
         definition.setGroup(annotation.group());
         definition.setCode(annotation.code());
+        definition.setKind(annotation.kind());
         definition.setHolder(annotation.customize() ? MessageHolder.class : source);
         definition.setCharset(annotation.charset());
         definition.setRemark(annotation.remark());
-        return definition;
+        return Collections.singletonList(definition);
     }
 
     @Override

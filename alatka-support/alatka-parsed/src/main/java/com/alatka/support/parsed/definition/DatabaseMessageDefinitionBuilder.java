@@ -11,12 +11,12 @@ import java.util.List;
 public abstract class DatabaseMessageDefinitionBuilder extends AbstractMessageDefinitionBuilder<Object> {
 
     @Override
-    protected MessageDefinition buildMessageDefinition(Object source) {
+    protected List<MessageDefinition> buildMessageDefinitions(Object source) {
         return null;
     }
 
     @Override
-    protected <S extends FieldDefinition> List<S> buildFieldDefinitions(Object source) {
+    protected <S extends FieldDefinition> List<S> buildFieldDefinitions(MessageDefinition definition, Object source) {
         return null;
     }
 

@@ -3,5 +3,5 @@ alatka.parsed:
   charset: GBK
   remark:
   payload:
-  list:
+  page:
     - { }

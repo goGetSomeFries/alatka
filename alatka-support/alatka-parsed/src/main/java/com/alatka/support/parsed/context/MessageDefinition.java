@@ -16,10 +16,15 @@ public class MessageDefinition {
     private String type;
     private String group;
     private String code;
+    private Kind kind;
     private MessageDefinition header;
     private Class<?> holder;
     private String charset;
     private String remark;
+
+    public enum Kind {
+        header, payload, request, response, page, none
+    }
 
     public String getType() {
         return type;
@@ -43,6 +48,14 @@ public class MessageDefinition {
 
     public void setCode(String code) {
         this.code = code;
+    }
+
+    public Kind getKind() {
+        return kind;
+    }
+
+    public void setKind(Kind kind) {
+        this.kind = kind;
     }
 
     public MessageDefinition getHeader() {
@@ -88,11 +101,12 @@ public class MessageDefinition {
         MessageDefinition that = (MessageDefinition) o;
         return Objects.equals(type, that.type)
                 && Objects.equals(group, that.group)
-                && Objects.equals(code, that.code);
+                && Objects.equals(code, that.code)
+                && Objects.equals(kind, that.kind);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, group, code);
+        return Objects.hash(type, group, code, kind);
     }
 }

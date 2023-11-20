@@ -1,6 +1,8 @@
 package com.alatka.support.parsed.definition;
 
+import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilder {
 
@@ -10,6 +12,11 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
 
     public IsoYamlMessageDefinitionBuilder(String classpath) {
         super(classpath);
+    }
+
+    @Override
+    protected void postBuildFieldDefinition(MessageDefinition definition, FieldDefinition fieldDefinition) {
+        // do nothing
     }
 
     @Override

@@ -11,7 +11,11 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
+ * {@link MessageDefinitionBuilder}抽象类
+ *
+ * @param <T> source
  * @author ybliu
+ * @see MessageDefinitionBuilder
  */
 public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefinitionBuilder {
 
@@ -19,34 +23,40 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
     public void build() {
         List<T> sources = this.getSources();
 
-        // source -> messageDefinition 映射
-        Map<T, MessageDefinition> mapping = sources.stream()
-                .collect(Collectors.toMap(Function.identity(), this::buildMessageDefinition));
+        // source -> List<messageDefinition> 映射
+        Map<T, List<MessageDefinition>> mapping = sources.stream()
+                .collect(Collectors.toMap(Function.identity(), this::buildMessageDefinitions));
 
         // 模板对象，减少FieldDefinition对象创建，节省内存开销
         Map<String, List<FieldDefinition>> fieldDefinitionsTemplate = sources.stream()
-                .filter(source -> isTemplate(mapping.get(source)))
-                .collect(Collectors.toMap(source -> buildTemplateKey(mapping.get(source)),
-                        source -> {
-                            List<FieldDefinition> list = this.buildFieldDefinitions(source);
+                .flatMap(source -> mapping.get(source).stream().map(definition -> new Wrapper<>(definition, source)))
+                .filter(wrapper -> isTemplate(wrapper.definition))
+                .collect(Collectors.toMap(
+                        wrapper -> buildTemplateKey(wrapper.definition),
+                        wrapper -> {
+                            List<FieldDefinition> list = this.buildFieldDefinitions(wrapper.definition, wrapper.source);
                             list.forEach(this::postBuildFieldDefinition);
                             return list;
                         }));
 
         Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = sources.stream()
-                .filter(source -> !isTemplate(mapping.get(source)))
-                .collect(Collectors.toMap(source -> mapping.get(source),
-                        source -> buildFieldDefinitions(mapping.get(source), source, fieldDefinitionsTemplate)));
+                .flatMap(source -> mapping.get(source).stream().map(definition -> new Wrapper<>(definition, source)))
+                .filter(wrapper -> !isTemplate(wrapper.definition))
+                .collect(Collectors.toMap(
+                        wrapper -> wrapper.definition,
+                        wrapper -> buildFieldDefinitions(wrapper.definition, wrapper.source, fieldDefinitionsTemplate)));
 
         // 模板对象，默认值
         Map<String, MessageDefinition> messageDefinitionTemplate = sources.stream()
-                .filter(source -> isTemplate(mapping.get(source)))
-                .collect(Collectors.toMap(source -> buildTemplateKey(mapping.get(source)), mapping::get));
+                .flatMap(source -> mapping.get(source).stream())
+                .filter(definition -> isTemplate(definition))
+                .collect(Collectors.toMap(definition -> buildTemplateKey(definition), Function.identity()));
 
         Map<String, MessageDefinition> messageDefinitionMap = sources.stream()
-                .filter(source -> !isTemplate(mapping.get(source)))
-                .collect(Collectors.toMap(source -> MessageDefinitionUtil.generateIdentity(mapping.get(source)),
-                        source -> buildMessageDefinition(mapping.get(source), messageDefinitionTemplate)));
+                .flatMap(source -> mapping.get(source).stream())
+                .filter(definition -> !isTemplate(definition))
+                .collect(Collectors.toMap(definition -> MessageDefinitionUtil.generateIdentity(definition),
+                        definition -> buildMessageDefinition(definition, messageDefinitionTemplate)));
 
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
         context.setFieldDefinitionsMap(fieldDefinitionsMap);
@@ -73,45 +83,23 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                 .stream().collect(Collectors.toMap(Function.identity(), Function.identity()));
 
         // 如果模板对象存在，使用该对象，减少FieldDefinition对象创建
-        return this.buildFieldDefinitions(source).stream()
+        return this.buildFieldDefinitions(definition, source).stream()
                 .peek(this::postBuildFieldDefinition)
                 .map(fieldDefinition -> map.getOrDefault(fieldDefinition, (S) fieldDefinition))
                 .collect(Collectors.toList());
     }
 
+    /**
+     * @param definition
+     * @param templates
+     * @return
+     */
     private MessageDefinition buildMessageDefinition(MessageDefinition definition, Map<String, MessageDefinition> templates) {
         MessageDefinition template = templates.get(buildTemplateKey(definition));
         if (definition.getCharset() == null && template != null) {
             definition.setCharset(template.getCharset().name());
         }
         return definition;
-    }
-
-    /**
-     * 构建模板key
-     *
-     * @param definition {@link MessageDefinition}
-     * @return
-     */
-    private String buildTemplateKey(MessageDefinition definition) {
-        return definition.getType().concat(":").concat(definition.getGroup());
-    }
-
-    protected void postBuildFieldDefinition(FieldDefinition definition) {
-        if (definition.getFieldType() == null) {
-            FieldDefinition.FieldType fieldType = null;
-            if (this.isNumberType(definition.getClazz())) {
-                fieldType = FieldDefinition.FieldType.NUMBER;
-            } else {
-                fieldType = FieldDefinition.FieldType.STRING;
-            }
-            definition.setFieldType(fieldType);
-        }
-    }
-
-    private boolean isNumberType(Class<?> clazz) {
-        return clazz == byte.class || clazz == short.class || clazz == int.class || clazz == long.class
-                || clazz == float.class || clazz == double.class || clazz.isAssignableFrom(Number.class);
     }
 
     /**
@@ -125,27 +113,85 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
     }
 
     /**
-     * 根据数据源构建{@link MessageDefinition}
+     * 构建模板key
+     *
+     * @param definition {@link MessageDefinition}
+     * @return 模板key
+     */
+    private String buildTemplateKey(MessageDefinition definition) {
+        return definition.getType().concat(":")
+                .concat(definition.getGroup()).concat(":")
+                .concat(definition.getKind().name());
+    }
+
+    /**
+     * {@link FieldDefinition} 后处理器
+     *
+     * @param definition {@link FieldDefinition}
+     */
+    protected void postBuildFieldDefinition(FieldDefinition definition) {
+        if (definition.getFieldType() == null) {
+            FieldDefinition.FieldType fieldType = null;
+            if (this.isNumberType(definition.getClazz())) {
+                fieldType = FieldDefinition.FieldType.NUMBER;
+            } else {
+                fieldType = FieldDefinition.FieldType.STRING;
+            }
+            definition.setFieldType(fieldType);
+        }
+    }
+
+    /**
+     * 数值类型
+     *
+     * @param clazz
+     * @return 是否数值类型
+     */
+    private boolean isNumberType(Class<?> clazz) {
+        return clazz == byte.class || clazz == short.class || clazz == int.class || clazz == long.class
+                || clazz == float.class || clazz == double.class || clazz.isAssignableFrom(Number.class);
+    }
+
+    /**
+     * 根据数据源构建{@link MessageDefinition}集合<br>
+     * source:messageDefinition 可为 1:1 或 1:N
      *
      * @param source 数据源
-     * @return {@link MessageDefinition}
+     * @return {@link MessageDefinition}集合
      */
-    protected abstract MessageDefinition buildMessageDefinition(T source);
+    protected abstract List<MessageDefinition> buildMessageDefinitions(T source);
 
     /**
      * 根据数据源构造{@link FieldDefinition}集合
      *
-     * @param source 数据源
-     * @param <S>    {@link FieldDefinition}
+     * @param <S>        {@link FieldDefinition}
+     * @param definition {@link MessageDefinition}
+     * @param source     数据源
      * @return {@link FieldDefinition}集合
      */
-    protected abstract <S extends FieldDefinition> List<S> buildFieldDefinitions(T source);
+    protected abstract <S extends FieldDefinition> List<S> buildFieldDefinitions(MessageDefinition definition, T source);
 
     /**
-     * 获取报文配置信息数据源：文件、数据库表、配置文件...
+     * 获取报文配置信息数据源：注解、数据库表、配置文件...
      *
      * @return 配置源集合
      */
     protected abstract List<T> getSources();
+
+    /**
+     * source & {@link MessageDefinition} container
+     *
+     * @param <T> source type
+     */
+    private class Wrapper<T> {
+
+        private MessageDefinition definition;
+        private T source;
+
+        public Wrapper(MessageDefinition definition, T source) {
+            this.definition = definition;
+            this.source = source;
+        }
+    }
 
 }

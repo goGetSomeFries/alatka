@@ -1,7 +1,12 @@
 package com.alatka.support.parsed.definition;
 
+import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.FixedFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
+/**
+ * @author ybliu
+ */
 public class FixedYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilder {
 
     public FixedYamlMessageDefinitionBuilder() {
@@ -10,6 +15,19 @@ public class FixedYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuil
 
     public FixedYamlMessageDefinitionBuilder(String classpath) {
         super(classpath);
+    }
+
+    @Override
+    protected void postBuildFieldDefinition(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
+        if (!fieldDefinition.getFixed()) {
+            FixedFieldDefinition definition = (FixedFieldDefinition) fieldDefinition;
+            MessageDefinition pageMessageDefinition = new MessageDefinition();
+            pageMessageDefinition.setType(messageDefinition.getType());
+            pageMessageDefinition.setGroup(messageDefinition.getGroup());
+            pageMessageDefinition.setCode(messageDefinition.getCode());
+            pageMessageDefinition.setKind(MessageDefinition.Kind.page);
+            definition.setPageMessageDefinition(pageMessageDefinition);
+        }
     }
 
     @Override

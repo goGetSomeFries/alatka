@@ -2,7 +2,7 @@ package com.alatka.support.parsed.definition;
 
 /**
  * 报文定义解析器<br>
- * 解析报文/报文域配置
+ * 解析报文/报文域配置信息
  *
  * @author ybliu
  */
@@ -14,7 +14,7 @@ public interface MessageDefinitionBuilder {
     void build();
 
     /**
-     * 动态刷新报文配置
+     * 动态刷新报文配置信息
      */
     void refresh();
 }

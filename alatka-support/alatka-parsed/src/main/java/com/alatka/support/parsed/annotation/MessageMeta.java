@@ -1,5 +1,6 @@
 package com.alatka.support.parsed.annotation;
 
+import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.holder.MessageHolder;
 
 import java.lang.annotation.*;
@@ -31,6 +32,11 @@ public @interface MessageMeta {
      * 报文标识
      */
     String code();
+
+    /**
+     * {@link MessageDefinition.Kind}
+     */
+    MessageDefinition.Kind kind() default MessageDefinition.Kind.none;
 
     /**
      * true: 使用 {@link MessageHolder} 对象，作为报文解析后的容器<br>
