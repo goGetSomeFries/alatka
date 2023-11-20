@@ -1,8 +1,8 @@
 package com.alatka.support.parsed.definition;
 
-import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.util.ClassUtil;
 import com.alatka.support.parsed.util.FileUtil;
 import com.alatka.support.parsed.util.JsonUtil;
@@ -15,6 +15,8 @@ import java.util.stream.Collectors;
 
 /**
  * yaml文件报文定义解析器
+ *
+ * @author ybliu
  */
 public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefinitionBuilder<Path> {
 

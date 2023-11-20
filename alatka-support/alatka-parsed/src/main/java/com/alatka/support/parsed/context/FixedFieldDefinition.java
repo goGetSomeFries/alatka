@@ -9,6 +9,7 @@ public class FixedFieldDefinition extends FieldDefinition {
 
     private Integer offset;
     private String pageSizeName;
+    private MessageDefinition pageMessageDefinition;
 
     /**
      * 偏移量
@@ -30,5 +31,16 @@ public class FixedFieldDefinition extends FieldDefinition {
 
     public void setPageSizeName(String pageSizeName) {
         this.pageSizeName = pageSizeName;
+    }
+
+    /**
+     * 分页集合
+     */
+    public MessageDefinition getPageMessageDefinition() {
+        return pageMessageDefinition;
+    }
+
+    public void setPageMessageDefinition(MessageDefinition pageMessageDefinition) {
+        this.pageMessageDefinition = pageMessageDefinition;
     }
 }

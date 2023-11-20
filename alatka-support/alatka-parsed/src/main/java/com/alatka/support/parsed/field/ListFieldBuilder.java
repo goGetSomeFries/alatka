@@ -2,6 +2,8 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.MessageBuilder;
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.FixedFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.util.Arrays;
 import java.util.List;
@@ -28,8 +30,7 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
                 .mapToObj(i -> {
                     byte[] elementBytes =
                             Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(fieldDefinition.getLength()));
-                    // TODO
-                    return MessageBuilder.unpack(elementBytes, "");
+                    return MessageBuilder.unpack(elementBytes, ((FixedFieldDefinition) fieldDefinition).getPageMessageDefinition());
                 }).collect(Collectors.toList());
     }
 
@@ -40,8 +41,7 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
         }
         List<?> list = (List<?>) value;
         return list.stream()
-                // TODO
-                .map(instance -> MessageBuilder.pack(instance, ""))
+                .map(instance -> MessageBuilder.pack(instance, ((FixedFieldDefinition) fieldDefinition).getPageMessageDefinition()))
                 .map(bytes -> new String(bytes, messageDefinition.getCharset()))
                 .collect(Collectors.joining(""));
     }
@@ -53,6 +53,7 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return definition.getClazz().isAssignableFrom(List.class);
+        return MessageDefinition.TYPE_FIXED.equals(messageDefinition.getType())
+                && definition.getClazz().isAssignableFrom(List.class);
     }
 }

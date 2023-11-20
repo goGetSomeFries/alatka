@@ -16,6 +16,7 @@ public class MessageDefinition {
     private String type;
     private String group;
     private String code;
+    private MessageDefinition header;
     private Class<?> holder;
     private String charset;
     private String remark;
@@ -42,6 +43,14 @@ public class MessageDefinition {
 
     public void setCode(String code) {
         this.code = code;
+    }
+
+    public MessageDefinition getHeader() {
+        return header;
+    }
+
+    public void setHeader(MessageDefinition header) {
+        this.header = header;
     }
 
     public Class<?> getHolder() {

@@ -23,7 +23,7 @@ public @interface MessageMeta {
 
     /**
      * 8583: visa/jcb/master/cups...<br>
-     * fixed:
+     * fixed: 400
      */
     String group();
 

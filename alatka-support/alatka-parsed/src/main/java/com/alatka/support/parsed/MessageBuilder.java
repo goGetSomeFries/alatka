@@ -25,6 +25,10 @@ public class MessageBuilder {
         return pack(instance, MessageDefinitionUtil.generateIdentity(clazz));
     }
 
+    public static <T> byte[] pack(T instance, MessageDefinition definition) {
+        return pack(instance, MessageDefinitionUtil.generateIdentity(definition));
+    }
+
     public static byte[] pack(Object instance, String key) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
         MessageDefinition messageDefinition = context.messageDefinition(key);
@@ -39,6 +43,10 @@ public class MessageBuilder {
 
     public static <T> T unpack(byte[] bytes, Class<?> clazz) {
         return unpack(bytes, MessageDefinitionUtil.generateIdentity(clazz));
+    }
+
+    public static <T> T unpack(byte[] bytes, MessageDefinition definition) {
+        return unpack(bytes, MessageDefinitionUtil.generateIdentity(definition));
     }
 
     public static <T> T unpack(byte[] bytes, String key) {
