@@ -34,7 +34,7 @@ public class MessageDefinitionContext {
     }
 
     public List<FieldDefinition> fieldDefinitions(MessageDefinition definition) {
-        return this.fieldDefinitions(definition);
+        return this.fieldDefinitionsMap.get(definition);
     }
 
     public List<FieldDefinition> fieldDefinitions(String key) {
