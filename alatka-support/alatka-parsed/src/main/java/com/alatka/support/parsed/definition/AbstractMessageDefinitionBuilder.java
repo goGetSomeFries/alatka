@@ -49,13 +49,13 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         // 模板对象，默认值
         Map<String, MessageDefinition> messageDefinitionTemplate = sources.stream()
                 .flatMap(source -> mapping.get(source).stream())
-                .filter(definition -> isTemplate(definition))
-                .collect(Collectors.toMap(definition -> buildTemplateKey(definition), Function.identity()));
+                .filter(this::isTemplate)
+                .collect(Collectors.toMap(this::buildTemplateKey, Function.identity()));
 
         Map<String, MessageDefinition> messageDefinitionMap = sources.stream()
                 .flatMap(source -> mapping.get(source).stream())
                 .filter(definition -> !isTemplate(definition))
-                .collect(Collectors.toMap(definition -> MessageDefinitionUtil.generateIdentity(definition),
+                .collect(Collectors.toMap(MessageDefinitionUtil::generateIdentity,
                         definition -> buildMessageDefinition(definition, messageDefinitionTemplate)));
 
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
@@ -77,8 +77,8 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * @param templates  {@link MessageDefinition}模板对象
      * @return {@link FieldDefinition}集合
      */
-    private <S extends FieldDefinition> List<S>
-    buildFieldDefinitions(MessageDefinition definition, T source, Map<String, List<S>> templates) {
+    private <S extends FieldDefinition> List<S> buildFieldDefinitions(
+            MessageDefinition definition, T source, Map<String, List<S>> templates) {
         Map<S, S> map = templates.get(buildTemplateKey(definition))
                 .stream().collect(Collectors.toMap(Function.identity(), Function.identity()));
 
