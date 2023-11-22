@@ -3,6 +3,7 @@ package com.alatka.support.parsed.definition;
 import com.alatka.support.parsed.annotation.MessageMeta;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionUtil;
 import com.alatka.support.parsed.holder.MessageHolder;
 import org.reflections.Reflections;
 
@@ -15,6 +16,7 @@ import java.util.stream.Collectors;
  * 注解报文定义解析器
  *
  * @author ybliu
+ * @see AbstractMessageDefinitionBuilder
  */
 public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessageDefinitionBuilder<Class<?>> {
 
@@ -33,6 +35,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         return list.stream()
                 .map(field -> this.buildFieldDefinition(field, counter))
                 .map(obj -> (S) obj)
+                .sorted(Comparator.comparing(FieldDefinition::getIndex))
                 .collect(Collectors.toList());
     }
 
@@ -50,6 +53,14 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         }
     }
 
+    /**
+     * 构建{@link FieldDefinition}对象
+     *
+     * @param field   {@link Field}
+     * @param counter 报文字节位置计数器
+     * @param <S>     {@link FieldDefinition}
+     * @return {@link FieldDefinition}
+     */
     protected abstract <S extends FieldDefinition> S buildFieldDefinition(Field field, AtomicInteger counter);
 
     @Override
@@ -60,6 +71,8 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         definition.setGroup(annotation.group());
         definition.setCode(annotation.code());
         definition.setKind(annotation.kind());
+        definition.setHeader(annotation.header() == Class.class ?
+                null : MessageDefinitionUtil.parsingIdentity(annotation.header()));
         definition.setHolder(annotation.customize() ? MessageHolder.class : source);
         definition.setCharset(annotation.charset());
         definition.setRemark(annotation.remark());

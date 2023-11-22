@@ -35,7 +35,7 @@ public abstract class AbstractDomainParsed<T extends FieldDefinition> implements
     protected byte[] padding(byte[] bytes, int length, FieldDefinition.FieldType fieldType) {
         int paddingLength = length - bytes.length;
         if (paddingLength < 0) {
-            throw new RuntimeException("bytes length: " + bytes.length + ", param length value: " + length);
+            throw new RuntimeException("actual length: " + bytes.length + ", expected length: " + length);
         }
         if (paddingLength == 0) {
             return bytes;

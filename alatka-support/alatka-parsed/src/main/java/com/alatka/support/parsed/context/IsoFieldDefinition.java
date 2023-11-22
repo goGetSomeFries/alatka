@@ -76,21 +76,23 @@ public class IsoFieldDefinition extends FieldDefinition {
             return false;
         }
         IsoFieldDefinition that = (IsoFieldDefinition) o;
-        return Objects.equals(maxLength, that.maxLength)
-                && Objects.equals(subDomainNo, that.subDomainNo)
-                && Objects.equals(tag, that.tag)
-                && Objects.equals(getDomainNo(), that.getDomainNo())
-                && Objects.equals(getLength(), that.getLength())
+        // TODO
+        return Objects.equals(getDomainNo(), that.getDomainNo())
+                && Objects.equals(getName(), that.getName())
                 && Objects.equals(getClazz(), that.getClazz())
                 && Objects.equals(getPattern(), that.getPattern())
                 && Objects.equals(getFixed(), that.getFixed())
-                && Objects.equals(getStatus(), that.getStatus())
-                && Objects.equals(getName(), that.getName());
+                && Objects.equals(getLength(), that.getLength())
+                && Objects.equals(maxLength, that.maxLength)
+                && Objects.equals(subDomainNo, that.subDomainNo)
+                && Objects.equals(tag, that.tag)
+                && Objects.equals(getStatus(), that.getStatus());
 
     }
 
     @Override
     public int hashCode() {
+        // TODO
         return Objects.hash(getDomainNo(), maxLength, subDomainNo, tag, getLength(),
                 getClazz(), getPattern(), getFixed(), getStatus(), getName());
     }

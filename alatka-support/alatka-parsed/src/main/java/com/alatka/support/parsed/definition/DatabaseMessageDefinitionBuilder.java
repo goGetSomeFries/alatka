@@ -7,6 +7,8 @@ import java.util.List;
 
 /**
  * TODO
+ *
+ * @author ybliu
  */
 public abstract class DatabaseMessageDefinitionBuilder extends AbstractMessageDefinitionBuilder<Object> {
 

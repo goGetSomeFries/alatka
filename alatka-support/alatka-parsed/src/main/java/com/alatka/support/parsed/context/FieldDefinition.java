@@ -18,7 +18,12 @@ public class FieldDefinition {
     private Integer length;
     private String remark;
     private Integer status;
+    private DomainType domainType;
     private FieldType fieldType;
+
+    public enum DomainType {
+        ASCII, BCD, BINARY
+    }
 
     public enum FieldType {
         STRING("R", " ", null),
@@ -92,7 +97,7 @@ public class FieldDefinition {
     }
 
     public void setClazz(String clazz) {
-        ClassUtil.forName(clazz);
+        this.clazz = ClassUtil.forName(clazz);
     }
 
     public void setOriginClass(Class<?> clazz) {
@@ -141,6 +146,17 @@ public class FieldDefinition {
 
     public void setRemark(String remark) {
         this.remark = remark;
+    }
+
+    /**
+     * 字段域解析类型
+     */
+    public DomainType getDomainType() {
+        return domainType;
+    }
+
+    public void setDomainType(DomainType domainType) {
+        this.domainType = domainType;
     }
 
     /**

@@ -36,11 +36,10 @@ public class FieldBuilderFactory {
 
     public static FieldBuilder getInstance(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         FieldBuilder builder = FACTORY.list.stream()
+                .peek(fieldBuilder -> fieldBuilder.setMessageDefinition(messageDefinition))
                 .filter(fieldBuilder -> fieldBuilder.matched(fieldDefinition))
-                .sorted(Comparator.comparing(FieldBuilder::getOrder).reversed())
-                .findFirst()
+                .max(Comparator.comparing(FieldBuilder::getOrder))
                 .orElseThrow(() -> new RuntimeException("do not found matched 'FieldBuilder' instance"));
-        builder.setMessageDefinition(messageDefinition);
         return builder;
     }
 }

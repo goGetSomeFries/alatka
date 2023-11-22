@@ -33,15 +33,14 @@ public class MessageBuilder {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
         MessageDefinition messageDefinition = context.messageDefinition(key);
 
-        byte[] bytes = context.fieldDefinitions(key).stream()
+        return context.fieldDefinitions(messageDefinition).stream()
                 .map(fieldDefinition -> {
                     FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(messageDefinition, fieldDefinition);
                     return fieldBuilder.serialize(instance, fieldDefinition);
                 }).reduce(new byte[0], (b1, b2) -> BytesUtil.concat(b1.length + b2.length, b1, b2));
-        return bytes;
     }
 
-    public static <T> T unpack(byte[] bytes, Class<?> clazz) {
+    public static <T> T unpack(byte[] bytes, Class<T> clazz) {
         return unpack(bytes, MessageDefinitionUtil.generateIdentity(clazz));
     }
 
@@ -69,7 +68,7 @@ public class MessageBuilder {
                                   MessageDefinition messageDefinition,
                                   FieldDefinition fieldDefinition,
                                   Object instance) {
-        if (MessageDefinition.TYPE_8583.equals(messageDefinition.getType()) && fieldDefinition.getDomainNo() > 1) {
+        if (MessageDefinition.Type.iso == messageDefinition.getType() && fieldDefinition.getDomainNo() > 1) {
             if (bitmap.isEmpty()) {
                 bitmap = MessageHolderUtil.getByDomainNo(messageDefinition, instance, 1);
             }

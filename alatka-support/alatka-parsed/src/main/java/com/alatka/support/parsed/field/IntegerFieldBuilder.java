@@ -17,7 +17,7 @@ public class IntegerFieldBuilder extends NumberFieldBuilder {
         if (bytes == null || bytes.length == 0) {
             return fieldDefinition.getClazz() == int.class ? 0 : null;
         }
-        return Integer.parseInt(new String(bytes, messageDefinition.getCharset()));
+        return Integer.parseInt(new String(bytes));
     }
 
     @Override

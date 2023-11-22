@@ -12,6 +12,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * {@link FieldBuilder} 抽象类，实现序列化/反序列化方法，定义各个类型转换抽象方法
  *
  * @author ybliu
+ * @see FieldBuilder
  */
 public abstract class AbstractFieldBuilder implements FieldBuilder {
 
@@ -51,6 +52,7 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         // 1.解析报文域字节数组
         byte[] valueBytes = DomainParsedFactory.getInstance(instance, this.messageDefinition, fieldDefinition)
                 .unpack(bytes, fieldDefinition, counter);
+        // TODO bcd
         // 2.报文域类型转换
         Object value = this.toObject(valueBytes, fieldDefinition);
         // 3.属性赋值

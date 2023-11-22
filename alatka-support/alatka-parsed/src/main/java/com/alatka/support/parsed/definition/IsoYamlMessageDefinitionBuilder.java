@@ -4,10 +4,17 @@ import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 
+/**
+ * 8583 yaml文件报文定义解析器
+ *
+ * @author ybliu
+ * @see YamlMessageDefinitionBuilder
+ * @see AbstractMessageDefinitionBuilder
+ */
 public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilder {
 
     public IsoYamlMessageDefinitionBuilder() {
-        super("/");
+        this("");
     }
 
     public IsoYamlMessageDefinitionBuilder(String classpath) {
@@ -15,8 +22,11 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
     }
 
     @Override
-    protected void postBuildFieldDefinition(MessageDefinition definition, FieldDefinition fieldDefinition) {
-        // do nothing
+    protected void postBuildFieldDefinition(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
+        IsoFieldDefinition definition = (IsoFieldDefinition) fieldDefinition;
+        if (definition.getFixed() && definition.getMaxLength() == null) {
+            definition.setMaxLength(definition.getLength());
+        }
     }
 
     @Override
@@ -26,7 +36,7 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
 
     @Override
     protected String fileSuffix() {
-        return ".8583.yml";
+        return ".iso.yml";
     }
 
 }

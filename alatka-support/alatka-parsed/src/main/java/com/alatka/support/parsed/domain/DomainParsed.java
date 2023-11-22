@@ -6,10 +6,12 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * 报文域类型解析器
+ * 报文域解析器<br>
+ * TODO
  *
  * @param <T> {@link FieldDefinition}
  * @author ybliu
+ * @see com.alatka.support.parsed.field.FieldBuilder
  */
 public interface DomainParsed<T extends FieldDefinition> {
 

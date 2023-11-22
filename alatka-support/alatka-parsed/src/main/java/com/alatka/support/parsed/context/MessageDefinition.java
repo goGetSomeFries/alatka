@@ -10,10 +10,7 @@ import java.util.Objects;
  */
 public class MessageDefinition {
 
-    public static final String TYPE_8583 = "8583";
-    public static final String TYPE_FIXED = "fixed";
-
-    private String type;
+    private Type type;
     private String group;
     private String code;
     private Kind kind;
@@ -22,15 +19,19 @@ public class MessageDefinition {
     private String charset;
     private String remark;
 
+    public enum Type {
+        iso, fixed
+    }
+
     public enum Kind {
         header, payload, request, response, page, none
     }
 
-    public String getType() {
+    public Type getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(Type type) {
         this.type = type;
     }
 

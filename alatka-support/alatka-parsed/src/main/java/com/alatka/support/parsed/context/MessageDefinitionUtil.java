@@ -3,7 +3,7 @@ package com.alatka.support.parsed.context;
 import com.alatka.support.parsed.annotation.MessageMeta;
 
 /**
- * 报文定义类
+ * 报文定义工具类
  *
  * @author ybliu
  */
@@ -22,17 +22,28 @@ public class MessageDefinitionUtil {
         return generateIdentity(definition);
     }
 
+    /**
+     * {@link MessageDefinition}
+     *
+     * @param definition
+     * @return
+     */
     public static String generateIdentity(MessageDefinition definition) {
-        return definition.getType().concat(":")
+        return definition.getType().name().concat(":")
                 .concat(definition.getGroup()).concat(":")
                 .concat(definition.getCode()).concat(":")
                 .concat(definition.getKind().name());
     }
 
+    public static MessageDefinition parsingIdentity(Class<?> clazz) {
+        String identity = generateIdentity(clazz);
+        return parsingIdentity(identity);
+    }
+
     public static MessageDefinition parsingIdentity(String identity) {
         String[] array = identity.split(":");
         MessageDefinition definition = new MessageDefinition();
-        definition.setType(array[0]);
+        definition.setType(MessageDefinition.Type.valueOf(array[0]));
         definition.setGroup(array[1]);
         definition.setCode(array[2]);
         definition.setKind(MessageDefinition.Kind.valueOf(array[3]));

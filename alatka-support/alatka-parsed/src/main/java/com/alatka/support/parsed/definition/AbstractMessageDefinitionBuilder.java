@@ -5,6 +5,7 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.context.MessageDefinitionUtil;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -23,9 +24,21 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
     public void build() {
         List<T> sources = this.getSources();
 
-        // source -> List<messageDefinition> 映射
+        // source -> List<MessageDefinition> 映射
         Map<T, List<MessageDefinition>> mapping = sources.stream()
                 .collect(Collectors.toMap(Function.identity(), this::buildMessageDefinitions));
+
+        // 模板对象，默认值
+        Map<String, MessageDefinition> messageDefinitionTemplate = sources.stream()
+                .flatMap(source -> mapping.get(source).stream())
+                .filter(this::isTemplate)
+                .collect(Collectors.toMap(this::buildTemplateKey, Function.identity()));
+
+        Map<String, MessageDefinition> messageDefinitionMap = sources.stream()
+                .flatMap(source -> mapping.get(source).stream())
+                .filter(definition -> !isTemplate(definition))
+                .collect(Collectors.toMap(MessageDefinitionUtil::generateIdentity,
+                        definition -> buildMessageDefinition(definition, messageDefinitionTemplate)));
 
         // 模板对象，减少FieldDefinition对象创建，节省内存开销
         Map<String, List<FieldDefinition>> fieldDefinitionsTemplate = sources.stream()
@@ -46,21 +59,9 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                         wrapper -> wrapper.definition,
                         wrapper -> buildFieldDefinitions(wrapper.definition, wrapper.source, fieldDefinitionsTemplate)));
 
-        // 模板对象，默认值
-        Map<String, MessageDefinition> messageDefinitionTemplate = sources.stream()
-                .flatMap(source -> mapping.get(source).stream())
-                .filter(this::isTemplate)
-                .collect(Collectors.toMap(this::buildTemplateKey, Function.identity()));
-
-        Map<String, MessageDefinition> messageDefinitionMap = sources.stream()
-                .flatMap(source -> mapping.get(source).stream())
-                .filter(definition -> !isTemplate(definition))
-                .collect(Collectors.toMap(MessageDefinitionUtil::generateIdentity,
-                        definition -> buildMessageDefinition(definition, messageDefinitionTemplate)));
-
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        context.setFieldDefinitionsMap(fieldDefinitionsMap);
         context.setMessageDefinitionMap(messageDefinitionMap);
+        context.setFieldDefinitionsMap(fieldDefinitionsMap);
     }
 
     @Override
@@ -79,8 +80,9 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      */
     private <S extends FieldDefinition> List<S> buildFieldDefinitions(
             MessageDefinition definition, T source, Map<String, List<S>> templates) {
-        Map<S, S> map = templates.get(buildTemplateKey(definition))
-                .stream().collect(Collectors.toMap(Function.identity(), Function.identity()));
+        List<S> list = templates.get(buildTemplateKey(definition));
+        Map<S, S> map = list == null ? Collections.emptyMap()
+                : list.stream().collect(Collectors.toMap(Function.identity(), Function.identity()));
 
         // 如果模板对象存在，使用该对象，减少FieldDefinition对象创建
         return this.buildFieldDefinitions(definition, source).stream()
@@ -96,8 +98,17 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      */
     private MessageDefinition buildMessageDefinition(MessageDefinition definition, Map<String, MessageDefinition> templates) {
         MessageDefinition template = templates.get(buildTemplateKey(definition));
-        if (definition.getCharset() == null && template != null) {
+        if (template == null) {
+            return definition;
+        }
+        if (definition.getHolder() == null) {
+            definition.setHolder(template.getHolder());
+        }
+        if (definition.getCharset() == null) {
             definition.setCharset(template.getCharset().name());
+        }
+        if (definition.getRemark() == null) {
+            definition.setRemark(template.getRemark());
         }
         return definition;
     }
@@ -119,7 +130,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * @return 模板key
      */
     private String buildTemplateKey(MessageDefinition definition) {
-        return definition.getType().concat(":")
+        return definition.getType().name().concat(":")
                 .concat(definition.getGroup()).concat(":")
                 .concat(definition.getKind().name());
     }
@@ -130,6 +141,12 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * @param definition {@link FieldDefinition}
      */
     protected void postBuildFieldDefinition(FieldDefinition definition) {
+        if (definition.getStatus() == null) {
+            definition.setStatus(1);
+        }
+        if (definition.getDomainType() == null) {
+            definition.setDomainType(FieldDefinition.DomainType.ASCII);
+        }
         if (definition.getFieldType() == null) {
             FieldDefinition.FieldType fieldType = null;
             if (this.isNumberType(definition.getClazz())) {

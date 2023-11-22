@@ -12,12 +12,14 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
 /**
  * yaml文件报文定义解析器
  *
  * @author ybliu
+ * @see AbstractMessageDefinitionBuilder
  */
 public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefinitionBuilder<Path> {
 
@@ -32,8 +34,10 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
     @Override
     protected <S extends FieldDefinition> List<S> buildFieldDefinitions(MessageDefinition definition, Path source) {
         Map<String, Object> yaml = YamlUtil.getMap(source.toFile(), YAML_ROOT_NAME, Object.class);
-        List<Map<String, Object>> payload = (List<Map<String, Object>>) yaml.get(definition.getKind().name());
-        return payload.stream()
+        Map<String, Object> message = (Map<String, Object>) yaml.get("message");
+        List<Map<String, Object>> list = (List<Map<String, Object>>) message.get(definition.getKind().name());
+
+        return list.stream()
                 .map(map -> JsonUtil.mapToObject(map, fieldDefinitionClass()))
                 .map(entity -> (S) entity)
                 .peek(fieldDefinition -> this.postBuildFieldDefinition(definition, fieldDefinition))
@@ -42,22 +46,37 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
 
     @Override
     protected List<MessageDefinition> buildMessageDefinitions(Path source) {
-        String[] arr = source.getFileName().toString().split("\\.");
+        String[] array = source.getFileName().toString().split("\\.");
         Map<String, Object> yaml = YamlUtil.getMap(source.toFile(), YAML_ROOT_NAME, Object.class);
+        AtomicReference<MessageDefinition> header = new AtomicReference<>();
+
         return Arrays.stream(MessageDefinition.Kind.values())
-                .filter(kind -> yaml.containsKey(kind.name()))
-                .map(kind -> {
+                .filter(kind -> yaml.containsKey("message"))
+                .filter(kind -> {
+                    Map<String, Object> message = (Map<String, Object>) yaml.get("message");
+                    return message.containsKey(kind.name());
+                }).map(kind -> {
                     MessageDefinition definition = new MessageDefinition();
-                    definition.setType(arr[2]);
-                    definition.setGroup(arr[0]);
-                    definition.setCode(arr[1]);
+                    definition.setType(MessageDefinition.Type.valueOf(array[2]));
+                    definition.setGroup(array[0]);
+                    definition.setCode(array[1]);
                     definition.setKind(kind);
+                    if (definition.getKind() == MessageDefinition.Kind.payload ||
+                            definition.getKind() == MessageDefinition.Kind.request ||
+                            definition.getKind() == MessageDefinition.Kind.response) {
+                        definition.setHeader(header.get());
+                    }
                     definition.setHolder(yaml.get("holder") == null ?
                             MessageHolder.class : ClassUtil.forName(yaml.get("holder").toString()));
                     definition.setCharset(yaml.get("charset") == null ? "GBK" : yaml.get("charset").toString());
                     definition.setRemark(yaml.get("remark") == null ? null : yaml.get("remark").toString());
                     return definition;
-                }).collect(Collectors.toList());
+                }).peek(definition -> {
+                    if (definition.getKind() == MessageDefinition.Kind.header) {
+                        header.set(definition);
+                    }
+                })
+                .collect(Collectors.toList());
     }
 
     @Override
@@ -65,6 +84,12 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         return FileUtil.getClasspathFiles(this.classpath, "*" + this.fileSuffix());
     }
 
+    /**
+     * {@link FieldDefinition}后处理器
+     *
+     * @param definition      {@link MessageDefinition}
+     * @param fieldDefinition {@link FieldDefinition}
+     */
     protected abstract void postBuildFieldDefinition(MessageDefinition definition, FieldDefinition fieldDefinition);
 
     /**

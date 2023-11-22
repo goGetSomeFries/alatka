@@ -53,7 +53,7 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return MessageDefinition.TYPE_FIXED.equals(messageDefinition.getType())
+        return MessageDefinition.Type.fixed == messageDefinition.getType()
                 && definition.getClazz().isAssignableFrom(List.class);
     }
 }

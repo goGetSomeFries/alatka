@@ -59,7 +59,7 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder {
     @Override
     public boolean matched(FieldDefinition definition) {
         return definition.getClazz().isAssignableFrom(Map.class)
-                && MessageDefinition.TYPE_8583.equals(messageDefinition.getType())
+                && MessageDefinition.Type.iso == messageDefinition.getType()
                 && definition.getDomainNo() == 1;
     }
 }

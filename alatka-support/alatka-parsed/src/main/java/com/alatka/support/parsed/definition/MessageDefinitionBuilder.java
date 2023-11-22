@@ -2,9 +2,10 @@ package com.alatka.support.parsed.definition;
 
 /**
  * 报文定义解析器<br>
- * 解析报文/报文域配置信息
+ * 解析报文/报文域配置信息<br>
  *
  * @author ybliu
+ * @see com.alatka.support.parsed.MessageBuilder
  */
 public interface MessageDefinitionBuilder {
 

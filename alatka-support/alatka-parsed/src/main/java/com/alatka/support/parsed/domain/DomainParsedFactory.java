@@ -29,10 +29,10 @@ public class DomainParsedFactory {
     public static <T extends FieldDefinition> DomainParsed<T>
     getInstance(Object instance, MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         DomainParsed domainParsed = FACTORY.list.stream()
+                .peek(parsed -> parsed.setMessageDefinition(messageDefinition))
                 .filter(parsed -> parsed.matched(fieldDefinition))
                 .max(Comparator.comparingInt(DomainParsed::getOrder))
                 .orElseThrow(() -> new RuntimeException("do not found matched 'DomainParsed' instance"));
-        domainParsed.setMessageDefinition(messageDefinition);
         if (domainParsed instanceof MessageHolderAware) {
             ((MessageHolderAware) domainParsed).setMessageHolder(instance);
         }

@@ -1,23 +1,28 @@
 package com.alatka.support.parsed;
 
+import com.alatka.support.parsed.definition.IsoAnnotationMessageDefinitionBuilder;
+import com.alatka.support.parsed.definition.MessageDefinitionBuilder;
+import com.alatka.support.parsed.template.CupsHeader;
 import org.junit.jupiter.api.Test;
-
-import java.math.BigInteger;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 public class MessageBuilderTest {
 
     @Test
-    public void test() {
-        byte[] bytes = new byte[16];
-        for (int i = 0; i < bytes.length; i++) {
-            bytes[i] = Byte.valueOf("3");
-        }
-        String s = new BigInteger(1, bytes).toString(2);
-        String result = IntStream.range(0, bytes.length * 8 - s.length()).mapToObj(i -> "0").collect(Collectors.joining(""));
+    public void test01() {
+        MessageDefinitionBuilder builder = new IsoAnnotationMessageDefinitionBuilder("com.alatka.support");
+        builder.build();
+        CupsHeader header = new CupsHeader();
+        header.setHeaderLength(46);
+        header.setVersion("10000001");
+        header.setMessageLength(1024);
+        header.setDestinationId("wroieqruei");
+        header.setSourceId("dajfkdlsja");
+        header.setReserved(null);
+        header.setBatchNum("0");
+        header.setTransInfo("qazwsxed");
+        header.setUserInfo("0");
+        header.setRejectCode("00000");
 
-        System.out.println(result.split("").length);
-
+        MessageBuilder.pack(header, CupsHeader.class);
     }
 }

@@ -1,6 +1,10 @@
 package com.alatka.support.parsed.util;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 /**
  * @author ybliu
@@ -20,6 +24,31 @@ public class ClassUtil {
             return Class.forName(className);
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public static <T> T mapToObject(Map<String, Object> map, Class<T> clazz) {
+        List<Field> list = new ArrayList<>();
+        buildDeclaredFields(clazz, list);
+        try {
+            T instance = clazz.newInstance();
+            for (Field field : list) {
+                if (map.containsKey(field.getName())) {
+                    field.setAccessible(true);
+                    field.set(instance, map.get(field.getName()));
+                }
+            }
+            return instance;
+        } catch (InstantiationException | IllegalAccessException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static void buildDeclaredFields(Class<?> clazz, List<Field> list) {
+        list.addAll(Arrays.asList(clazz.getDeclaredFields()));
+        Class<?> superclass = clazz.getSuperclass();
+        if (superclass != null) {
+            buildDeclaredFields(superclass, list);
         }
     }
 

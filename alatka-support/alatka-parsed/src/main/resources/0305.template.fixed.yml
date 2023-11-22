@@ -2,11 +2,12 @@ alatka.parsed:
   holder: com.alatka.support.parsed.holder.MessageHolder
   charset: GBK
   remark:
-  header:
-    - { "index": 0, "domainNo": 1, "name": "trxType", "fixed": true, "length": 4, "maxLength": 4, "remark": "交易代码", "clazz": "java.lang.String" }
-    - { "index": 1, "domainNo": 2, "name": "retCode", "fixed": true, "length": 6, "maxLength": 6, "remark": "响应码", "clazz": "java.lang.String" }
-    - { "index": 2, "domainNo": 3, "name": "bnkNbr", "fixed": true, "length": 4, "maxLength": 4, "remark": "银行代号", "clazz": "java.lang.String" }
-    - { "index": 3, "domainNo": 4, "name": "source", "fixed": true, "length": 2, "maxLength": 2, "remark": "交易来源", "clazz": "java.lang.String" }
-    - { "index": 4, "domainNo": 5, "name": "brnNo", "fixed": true, "length": 6, "maxLength": 6, "remark": "网点代号", "clazz": "java.lang.String" }
-    - { "index": 5, "domainNo": 6, "name": "opeNo", "fixed": true, "length": 6, "maxLength": 6, "remark": "操作员号", "clazz": "java.lang.String" }
-    - { "index": 6, "domainNo": 7, "name": "seqNo", "fixed": true, "length": 6, "maxLength": 6, "remark": "流水号", "clazz": "java.lang.Integer" }
+  message:
+    header:
+      - { "index": 0, "domainNo": 1, "name": "trxType", "fixed": true, "length": 4, "maxLength": 4, "remark": "交易代码", "clazz": "java.lang.String" }
+      - { "index": 1, "domainNo": 2, "name": "retCode", "fixed": true, "length": 6, "maxLength": 6, "remark": "响应码", "clazz": "java.lang.String" }
+      - { "index": 2, "domainNo": 3, "name": "bnkNbr", "fixed": true, "length": 4, "maxLength": 4, "remark": "银行代号", "clazz": "java.lang.String" }
+      - { "index": 3, "domainNo": 4, "name": "source", "fixed": true, "length": 2, "maxLength": 2, "remark": "交易来源", "clazz": "java.lang.String" }
+      - { "index": 4, "domainNo": 5, "name": "brnNo", "fixed": true, "length": 6, "maxLength": 6, "remark": "网点代号", "clazz": "java.lang.String" }
+      - { "index": 5, "domainNo": 6, "name": "opeNo", "fixed": true, "length": 6, "maxLength": 6, "remark": "操作员号", "clazz": "java.lang.String" }
+      - { "index": 6, "domainNo": 7, "name": "seqNo", "fixed": true, "length": 6, "maxLength": 6, "remark": "流水号", "clazz": "java.lang.Integer" }

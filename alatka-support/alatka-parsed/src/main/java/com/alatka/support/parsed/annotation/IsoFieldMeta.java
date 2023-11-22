@@ -1,5 +1,7 @@
 package com.alatka.support.parsed.annotation;
 
+import com.alatka.support.parsed.context.FieldDefinition;
+
 import java.lang.annotation.*;
 
 /**
@@ -21,7 +23,9 @@ public @interface IsoFieldMeta {
 
     int length();
 
-    int maxLength();
+    int maxLength() default -1;
+
+    FieldDefinition.DomainType domainType() default FieldDefinition.DomainType.ASCII;
 
     String remark() default "";
 

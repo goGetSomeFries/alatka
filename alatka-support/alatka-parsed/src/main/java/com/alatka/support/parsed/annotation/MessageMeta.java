@@ -11,6 +11,7 @@ import java.lang.annotation.*;
  * @author ybliu
  * @see FixedFieldMeta
  * @see IsoFieldMeta
+ * @see MessageDefinition
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -20,11 +21,11 @@ public @interface MessageMeta {
     /**
      * 8583/fixed
      */
-    String type();
+    MessageDefinition.Type type();
 
     /**
      * 8583: visa/jcb/master/cups...<br>
-     * fixed: 400
+     * fixed: 0305...
      */
     String group();
 

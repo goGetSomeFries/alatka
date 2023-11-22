@@ -11,7 +11,11 @@ import java.lang.reflect.ParameterizedType;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
+ * 固定格式注解报文定义解析器
+ *
  * @author ybliu
+ * @see AnnotationMessageDefinitionBuilder
+ * @see AbstractMessageDefinitionBuilder
  */
 public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDefinitionBuilder {
 
@@ -25,12 +29,13 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
         FixedFieldMeta annotation = field.getAnnotation(FixedFieldMeta.class);
         fieldDefinition.setIndex(annotation.index());
         fieldDefinition.setName(annotation.name());
-        fieldDefinition.setOriginClass(field.getDeclaringClass());
+        fieldDefinition.setOriginClass(field.getType());
         fieldDefinition.setPattern(annotation.pattern());
         fieldDefinition.setFixed(annotation.fixed());
         fieldDefinition.setLength(annotation.length());
         fieldDefinition.setRemark(annotation.remark());
         fieldDefinition.setStatus(annotation.status());
+        fieldDefinition.setDomainType(annotation.domainType());
 
         fieldDefinition.setOffset(annotation.offset());
         if (fieldDefinition.getOffset() == -1) {
@@ -49,6 +54,12 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
         return fieldDefinition;
     }
 
+    /**
+     * 获取集合泛型类型
+     *
+     * @param field {@link Field}
+     * @return 集合泛型类型
+     */
     private Class<?> getGenericType(Field field) {
         ParameterizedType type = (ParameterizedType) field.getGenericType();
         return (Class<?>) type.getActualTypeArguments()[0];

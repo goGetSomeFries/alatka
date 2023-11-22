@@ -1,5 +1,7 @@
 package com.alatka.support.parsed.annotation;
 
+import com.alatka.support.parsed.context.FieldDefinition;
+
 import java.lang.annotation.*;
 
 /**
@@ -22,6 +24,8 @@ public @interface FixedFieldMeta {
     String pageSizeName() default "";
 
     int length();
+
+    FieldDefinition.DomainType domainType() default FieldDefinition.DomainType.ASCII;
 
     int offset() default -1;
 
