@@ -11,6 +11,14 @@ public class BytesUtil {
         return byteBuffer.array();
     }
 
+    public static String toString(byte[] bytes) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : bytes) {
+            sb.append(String.format("%08d", Integer.toBinaryString(b)));
+        }
+        return sb.toString();
+    }
+
     public static byte[] toBCD(byte[] bytes) {
         byte[] bcdBytes = new byte[bytes.length / 2];
         for (int i = 0; i < bcdBytes.length; i++) {

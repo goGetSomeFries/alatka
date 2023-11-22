@@ -52,7 +52,6 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         // 1.解析报文域字节数组
         byte[] valueBytes = DomainParsedFactory.getInstance(instance, this.messageDefinition, fieldDefinition)
                 .unpack(bytes, fieldDefinition, counter);
-        // TODO bcd
         // 2.报文域类型转换
         Object value = this.toObject(valueBytes, fieldDefinition);
         // 3.属性赋值

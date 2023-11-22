@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.util.BytesUtil;
 
 /**
  * 字符串类型报文域解析器
@@ -13,12 +14,19 @@ public class StringFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
-        return new String(bytes, messageDefinition.getCharset());
+        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
+            return new String(bytes, messageDefinition.getCharset());
+        }
+        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BINARY) {
+            return BytesUtil.toString(bytes);
+        }
+        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType() + " with class " + String.class);
     }
 
     @Override
     protected String fromObject(Object value, FieldDefinition fieldDefinition) {
-        return value == null ? "" : value.toString();
+        String str = value == null ? "" : value.toString();
+        return null;
     }
 
     @Override

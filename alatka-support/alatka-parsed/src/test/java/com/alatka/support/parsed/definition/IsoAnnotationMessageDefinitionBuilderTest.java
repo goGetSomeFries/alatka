@@ -8,6 +8,7 @@ public class IsoAnnotationMessageDefinitionBuilderTest {
     public void test() {
         MessageDefinitionBuilder builder = new IsoAnnotationMessageDefinitionBuilder("com.alatka.support");
         builder.build();
+
     }
 
 }
