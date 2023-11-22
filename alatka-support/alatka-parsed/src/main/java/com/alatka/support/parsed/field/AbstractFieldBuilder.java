@@ -19,13 +19,13 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
     protected MessageDefinition messageDefinition;
 
     /**
-     * java类型数据转换字节数组（字符串）
+     * java类型数据转换字节数组
      *
      * @param value           java类型数据
      * @param fieldDefinition {@link FieldDefinition}
-     * @return 转换后字符串
+     * @return 转换后字节数组
      */
-    protected abstract String fromObject(Object value, FieldDefinition fieldDefinition);
+    protected abstract byte[] fromObject(Object value, FieldDefinition fieldDefinition);
 
     /**
      * 报文域字节数组转换java类型对象
@@ -41,7 +41,7 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         // 1.获取instance属性值
         Object value = this.getValue(instance, fieldDefinition);
         // 2.属性值转换为字节数组
-        byte[] bytes = this.fromObject(value, fieldDefinition).getBytes(messageDefinition.getCharset());
+        byte[] bytes = this.fromObject(value, fieldDefinition);
         // 3.字节数组包装成定义格式报文域
         return DomainParsedFactory.getInstance(instance, this.messageDefinition, fieldDefinition)
                 .pack(bytes, fieldDefinition);

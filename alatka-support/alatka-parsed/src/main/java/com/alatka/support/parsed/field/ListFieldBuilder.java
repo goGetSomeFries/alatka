@@ -4,6 +4,7 @@ import com.alatka.support.parsed.MessageBuilder;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.FixedFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.Arrays;
 import java.util.List;
@@ -35,15 +36,14 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
     }
 
     @Override
-    protected String fromObject(Object value, FieldDefinition fieldDefinition) {
+    protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
         if (value == null) {
-            return "";
+            return new byte[0];
         }
         List<?> list = (List<?>) value;
         return list.stream()
                 .map(instance -> MessageBuilder.pack(instance, ((FixedFieldDefinition) fieldDefinition).getPageMessageDefinition()))
-                .map(bytes -> new String(bytes, messageDefinition.getCharset()))
-                .collect(Collectors.joining(""));
+                .reduce(new byte[0], (b1, b2) -> BytesUtil.concat(b1.length + b2.length, b1, b2));
     }
 
     @Override

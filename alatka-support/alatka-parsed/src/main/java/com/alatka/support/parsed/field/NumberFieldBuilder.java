@@ -12,8 +12,8 @@ import com.alatka.support.parsed.context.FieldDefinition;
 public abstract class NumberFieldBuilder extends AbstractFieldBuilder {
 
     @Override
-    protected String fromObject(Object value, FieldDefinition fieldDefinition) {
-        return value == null ? "" : String.valueOf(value);
+    protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
+        return null; // value == null ? "" : String.valueOf(value);
     }
 
     @Override

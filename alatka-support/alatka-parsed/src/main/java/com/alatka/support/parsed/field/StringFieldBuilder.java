@@ -24,9 +24,15 @@ public class StringFieldBuilder extends AbstractFieldBuilder {
     }
 
     @Override
-    protected String fromObject(Object value, FieldDefinition fieldDefinition) {
+    protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
         String str = value == null ? "" : value.toString();
-        return null;
+        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
+            return str.getBytes(messageDefinition.getCharset());
+        }
+        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BINARY) {
+            return BytesUtil.toBytes(str);
+        }
+        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType() + " with class " + String.class);
     }
 
     @Override

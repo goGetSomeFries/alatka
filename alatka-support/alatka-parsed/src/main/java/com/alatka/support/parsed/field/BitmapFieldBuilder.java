@@ -3,6 +3,7 @@ package com.alatka.support.parsed.field;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.util.BytesUtil;
 
 import java.math.BigInteger;
 import java.util.Comparator;
@@ -24,19 +25,14 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder {
     @Override
     protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
         int length = bytes.length * 8;
-
-        String tempBitmapStr = new BigInteger(1, bytes).toString(2);
-        // 左补0
-        String bitmapStr = IntStream.range(0, length - tempBitmapStr.length())
-                .mapToObj(i -> "0")
-                .collect(Collectors.joining("")).concat(tempBitmapStr);
+        String bitmapStr = BytesUtil.toString(bytes);
         Map<Integer, Boolean> bitmap = new HashMap<>(length);
         IntStream.range(0, length).forEach(i -> bitmap.put(i + 1, bitmapStr.charAt(i) == '1'));
         return bitmap;
     }
 
     @Override
-    protected String fromObject(Object value, FieldDefinition fieldDefinition) {
+    protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
         Map<Integer, Boolean> bitmap = null;
         if (value != null) {
             bitmap = (Map<Integer, Boolean>) value;
@@ -45,10 +41,10 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder {
             // TODO
         }
         return bitmap.entrySet().stream()
-                .sorted(Comparator.comparing(Map.Entry::getKey))
+                .sorted(Map.Entry.comparingByKey())
                 .map(Map.Entry::getValue)
                 .map(flag -> flag ? "1" : "0")
-                .collect(Collectors.joining(""));
+                .collect(Collectors.joining("")).getBytes();
     }
 
     @Override
