@@ -37,7 +37,8 @@ public class IntegerFieldBuilder extends NumberFieldBuilder<Integer> {
 
     @Override
     protected byte[] fromNumberWithBinary(Integer value) {
-        return BytesUtil.decimalToBytes(value.toString());
+        String str = Integer.toBinaryString(value);
+        return BytesUtil.toBytes(str);
     }
 
     @Override

@@ -37,7 +37,8 @@ public class LongFieldBuilder extends NumberFieldBuilder<Long> {
 
     @Override
     protected byte[] fromNumberWithBinary(Long value) {
-        return BytesUtil.decimalToBytes(value.toString());
+        String str = Long.toBinaryString(value);
+        return BytesUtil.toBytes(str);
     }
 
     @Override

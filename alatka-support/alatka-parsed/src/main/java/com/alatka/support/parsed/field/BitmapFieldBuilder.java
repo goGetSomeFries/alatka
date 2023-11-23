@@ -43,7 +43,7 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder {
                 .map(Map.Entry::getValue)
                 .map(flag -> flag ? "1" : "0")
                 .collect(Collectors.joining(""));
-        return BytesUtil.binaryToBytes(str);
+        return BytesUtil.toBytes(str);
     }
 
     @Override

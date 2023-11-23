@@ -3,6 +3,7 @@ package com.alatka.support.parsed.util;
 import java.math.BigInteger;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -16,28 +17,27 @@ public class BytesUtil {
     }
 
     public static String toString(byte[] bytes) {
-        String binaryStr = new BigInteger(bytes).toString(2);
+        String binaryStr = new BigInteger(1, bytes).toString(2);
         // 左补0
-        return IntStream.range(0, binaryStr.length() % 8)
-                .mapToObj(i -> "0")
-                .collect(Collectors.joining(""))
-                .concat(binaryStr);
+        return padding(binaryStr);
     }
 
-    public static byte[] decimalToBytes(String str) {
-        return new BigInteger(str).toByteArray();
+    public static byte[] toBytes(String binaryStr) {
+        String result = padding(binaryStr);
+        List<Byte> list = IntStream.range(0, result.length() / 8)
+                .mapToObj(i -> result.substring(i * 8, (i + 1) * 8))
+                .mapToInt(s -> Integer.parseInt(s, 2))
+                .mapToObj(i -> (byte) i)
+                .collect(Collectors.toList());
+        byte[] bytes = new byte[list.size()];
+        IntStream.range(0, list.size()).forEach(i -> bytes[i] = list.get(i));
+        return bytes;
     }
 
-    public static byte[] binaryToBytes(String str) {
-        return new BigInteger(str, 2).toByteArray();
-    }
-
-    public static void main(String[] args) {
-        String str = "10000000";
-        byte[] bytes = binaryToBytes(str);
-        System.out.println(bytes.length);
-        System.out.println(new BigInteger(bytes).toString(2));
-        System.out.println(Integer.parseInt(str, 2));
+    private static String padding(String str) {
+        int count = str.length() % 8;
+        return count == 0 ? str :
+                IntStream.range(0, 8 - count).mapToObj(i -> "0").collect(Collectors.joining("")).concat(str);
     }
 
     public static byte[] toBCD(byte[] bytes) {
@@ -50,8 +50,8 @@ public class BytesUtil {
 
     public static String fromBCD(byte[] bytes) {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < bytes.length; i++) {
-            sb.append(bytes[i] >> 4 & 0xf).append(bytes[i] & 0xf);
+        for (byte b : bytes) {
+            sb.append(b >> 4 & 0xf).append(b & 0xf);
         }
         return sb.toString();
     }

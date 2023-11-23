@@ -30,8 +30,7 @@ public class StringFieldBuilder extends AbstractFieldBuilder {
             return str.getBytes(messageDefinition.getCharset());
         }
         if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BINARY) {
-            byte[] bytes = BytesUtil.binaryToBytes(str);
-            return bytes; // TODO
+            return BytesUtil.toBytes(str);
         }
         throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType() + " with class " + fieldDefinition.getClazz());
     }
