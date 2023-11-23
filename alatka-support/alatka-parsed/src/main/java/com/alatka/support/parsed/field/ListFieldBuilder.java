@@ -23,9 +23,6 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
-        if (bytes == null || bytes.length == 0) {
-            return null;
-        }
         AtomicInteger counter = new AtomicInteger(0);
         return IntStream.range(0, bytes.length / fieldDefinition.getLength())
                 .mapToObj(i -> {
@@ -37,13 +34,10 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
-        if (value == null) {
-            return new byte[0];
-        }
         List<?> list = (List<?>) value;
         return list.stream()
                 .map(instance -> MessageBuilder.pack(instance, ((FixedFieldDefinition) fieldDefinition).getPageMessageDefinition()))
-                .reduce(new byte[0], (b1, b2) -> BytesUtil.concat(b1.length + b2.length, b1, b2));
+                .reduce(new byte[0], (b1, b2) -> BytesUtil.concat(b1, b2));
     }
 
     @Override

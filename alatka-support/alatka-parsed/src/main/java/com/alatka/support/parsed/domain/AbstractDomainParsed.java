@@ -46,9 +46,9 @@ public abstract class AbstractDomainParsed<T extends FieldDefinition> implements
                 .collect(Collectors.joining(""));
 
         if (FieldDefinition.FieldType.DIRECTION_L.equals(fieldType.getDirection())) {
-            return BytesUtil.concat(bytes.length + padding.getBytes().length, padding.getBytes(), bytes);
+            return BytesUtil.concat(padding.getBytes(), bytes);
         } else if (FieldDefinition.FieldType.DIRECTION_R.equals(fieldType.getDirection())) {
-            return BytesUtil.concat(bytes.length + padding.getBytes().length, bytes, padding.getBytes());
+            return BytesUtil.concat(bytes, padding.getBytes());
         } else {
             return bytes;
         }

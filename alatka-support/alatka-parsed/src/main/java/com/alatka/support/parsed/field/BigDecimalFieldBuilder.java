@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 
 /**
  * BigDecimal类型报文域解析器
+ * TODO
  *
  * @author ybliu
  * @see NumberFieldBuilder
@@ -15,10 +16,38 @@ import java.math.BigDecimal;
 public class BigDecimalFieldBuilder extends NumberFieldBuilder {
 
     @Override
-    protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
-        // TODO
-        return bytes == null || bytes.length == 0 ?
-                null : new BigDecimal(new String(bytes, messageDefinition.getCharset()));
+    protected Object toNumberWithAscii(byte[] bytes) {
+        return null;
+    }
+
+    @Override
+    protected Object toNumberWithBinary(byte[] bytes) {
+        return null;
+    }
+
+    @Override
+    protected Object toNumberWithBcd(byte[] bytes) {
+        return null;
+    }
+
+    @Override
+    protected byte[] fromNumberWithAscii(Object value) {
+        return new byte[0];
+    }
+
+    @Override
+    protected byte[] fromNumberWithBinary(Object value) {
+        return new byte[0];
+    }
+
+    @Override
+    protected byte[] fromNumberWithBcd(Object value) {
+        return new byte[0];
+    }
+
+    @Override
+    protected Object convertType(Object value) {
+        return null;
     }
 
     @Override

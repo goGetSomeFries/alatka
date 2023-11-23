@@ -20,19 +20,20 @@ public class StringFieldBuilder extends AbstractFieldBuilder {
         if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BINARY) {
             return BytesUtil.toString(bytes);
         }
-        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType() + " with class " + String.class);
+        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType() + " with class " + fieldDefinition.getClazz());
     }
 
     @Override
     protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
-        String str = value == null ? "" : value.toString();
+        String str = value.toString();
         if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
             return str.getBytes(messageDefinition.getCharset());
         }
         if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BINARY) {
-            return BytesUtil.toBytes(str);
+            byte[] bytes = BytesUtil.binaryToBytes(str);
+            return bytes; // TODO
         }
-        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType() + " with class " + String.class);
+        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType() + " with class " + fieldDefinition.getClazz());
     }
 
     @Override

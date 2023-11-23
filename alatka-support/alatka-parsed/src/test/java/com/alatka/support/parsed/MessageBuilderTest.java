@@ -18,11 +18,11 @@ public class MessageBuilderTest {
         header.setDestinationId("wroieqruei");
         header.setSourceId("dajfkdlsja");
         header.setReserved(null);
-        header.setBatchNum("0");
+        header.setBatchNum("00000000");
         header.setTransInfo("qazwsxed");
-        header.setUserInfo("0");
+        header.setUserInfo("00000000");
         header.setRejectCode("00000");
 
-        MessageBuilder.pack(header, CupsHeader.class);
+        byte[] bytes = MessageBuilder.pack(header, CupsHeader.class);
     }
 }

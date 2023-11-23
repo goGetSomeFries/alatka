@@ -5,8 +5,6 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.util.BytesUtil;
 
-import java.math.BigInteger;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,11 +38,12 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder {
             List<FieldDefinition> list = MessageDefinitionContext.getInstance().fieldDefinitions(messageDefinition);
             // TODO
         }
-        return bitmap.entrySet().stream()
+        String str = bitmap.entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
                 .map(Map.Entry::getValue)
                 .map(flag -> flag ? "1" : "0")
-                .collect(Collectors.joining("")).getBytes();
+                .collect(Collectors.joining(""));
+        return BytesUtil.binaryToBytes(str);
     }
 
     @Override
