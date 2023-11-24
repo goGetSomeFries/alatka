@@ -15,7 +15,8 @@ public class StringFieldBuilder extends AbstractFieldBuilder {
     @Override
     protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
         if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
-            return new String(bytes, messageDefinition.getCharset());
+            String result = new String(bytes, messageDefinition.getCharset()).trim();
+            return result.isEmpty() ? null : result;
         }
         if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BINARY) {
             return BytesUtil.toString(bytes);
@@ -25,6 +26,10 @@ public class StringFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
+        if (value == null) {
+            return new byte[0];
+        }
+
         String str = value.toString();
         if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
             return str.getBytes(messageDefinition.getCharset());

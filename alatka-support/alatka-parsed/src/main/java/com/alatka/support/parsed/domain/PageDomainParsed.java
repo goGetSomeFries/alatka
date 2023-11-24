@@ -30,7 +30,7 @@ public class PageDomainParsed extends AbstractDomainParsed<FixedFieldDefinition>
     public boolean matched(FieldDefinition fieldDefinition) {
         return !fieldDefinition.getFixed()
                 && MessageDefinition.Type.fixed == messageDefinition.getType()
-                && fieldDefinition.getClazz().isAssignableFrom(List.class);
+                && List.class.isAssignableFrom(fieldDefinition.getClazz());
     }
 
     @Override

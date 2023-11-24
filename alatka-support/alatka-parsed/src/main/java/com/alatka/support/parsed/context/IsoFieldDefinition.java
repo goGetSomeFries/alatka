@@ -68,6 +68,13 @@ public class IsoFieldDefinition extends FieldDefinition {
     }
 
     @Override
+    public String toString() {
+        return "IsoFieldDefinition{"
+                + String.join(":", getDomainNo().toString(), getName(), getLength().toString())
+                + "}";
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;

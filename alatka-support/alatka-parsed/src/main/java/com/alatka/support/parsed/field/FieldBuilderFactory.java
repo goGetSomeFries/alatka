@@ -2,6 +2,7 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.holder.MessageHolderAware;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -34,12 +35,16 @@ public class FieldBuilderFactory {
         );
     }
 
-    public static FieldBuilder getInstance(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
+    public static FieldBuilder getInstance(
+            Object instance, MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         FieldBuilder builder = FACTORY.list.stream()
                 .peek(fieldBuilder -> fieldBuilder.setMessageDefinition(messageDefinition))
                 .filter(fieldBuilder -> fieldBuilder.matched(fieldDefinition))
                 .max(Comparator.comparing(FieldBuilder::getOrder))
-                .orElseThrow(() -> new RuntimeException("do not found matched 'FieldBuilder' instance"));
+                .orElseThrow(() -> new RuntimeException("FieldDefinition: " + fieldDefinition + " do not found matched 'FieldBuilder' instance"));
+        if (builder instanceof MessageHolderAware) {
+            ((MessageHolderAware) builder).setMessageHolder(instance);
+        }
         return builder;
     }
 }

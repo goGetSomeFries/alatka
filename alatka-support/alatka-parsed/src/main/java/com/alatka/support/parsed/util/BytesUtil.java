@@ -27,6 +27,7 @@ public class BytesUtil {
         List<Byte> list = IntStream.range(0, result.length() / 8)
                 .mapToObj(i -> result.substring(i * 8, (i + 1) * 8))
                 .mapToInt(s -> Integer.parseInt(s, 2))
+                // int强转byte，解决无符号byte问题
                 .mapToObj(i -> (byte) i)
                 .collect(Collectors.toList());
         byte[] bytes = new byte[list.size()];

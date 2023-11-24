@@ -34,10 +34,14 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
+        if (value == null) {
+            return new byte[0];
+        }
+
         List<?> list = (List<?>) value;
         return list.stream()
                 .map(instance -> MessageBuilder.pack(instance, ((FixedFieldDefinition) fieldDefinition).getPageMessageDefinition()))
-                .reduce(new byte[0], (b1, b2) -> BytesUtil.concat(b1, b2));
+                .reduce(new byte[0], BytesUtil::concat);
     }
 
     @Override
@@ -48,6 +52,6 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
     @Override
     public boolean matched(FieldDefinition definition) {
         return MessageDefinition.Type.fixed == messageDefinition.getType()
-                && definition.getClazz().isAssignableFrom(List.class);
+                && List.class.isAssignableFrom(definition.getClazz());
     }
 }

@@ -92,6 +92,11 @@ public class MessageDefinition {
     }
 
     @Override
+    public String toString() {
+        return "MessageDefinition{" + MessageDefinitionUtil.generateIdentity(this) + ":" + this.remark + "}";
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;

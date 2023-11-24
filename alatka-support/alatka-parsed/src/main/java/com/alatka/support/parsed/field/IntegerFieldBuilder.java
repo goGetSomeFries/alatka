@@ -4,7 +4,7 @@ import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.util.BytesUtil;
 
 /**
- * int类型报文域解析器
+ * Integer类型报文域解析器
  *
  * @author ybliu
  * @see NumberFieldBuilder
@@ -59,6 +59,6 @@ public class IntegerFieldBuilder extends NumberFieldBuilder<Integer> {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return definition.getClazz() == Integer.class || definition.getClazz() == int.class;
+        return definition.getClazz() == Integer.class;
     }
 }

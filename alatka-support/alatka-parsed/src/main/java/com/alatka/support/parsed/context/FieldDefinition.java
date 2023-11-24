@@ -26,8 +26,8 @@ public class FieldDefinition {
     }
 
     public enum FieldType {
-        STRING("R", " ", null),
-        NUMBER("L", "0", null),
+        STRING(" ", FieldType.DIRECTION_R, null),
+        NUMBER("0", FieldType.DIRECTION_L, null),
         NONE(null, null, null);
 
         public static final String DIRECTION_R = "R";

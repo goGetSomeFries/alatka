@@ -141,6 +141,10 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * @param definition {@link FieldDefinition}
      */
     protected void postBuildFieldDefinition(FieldDefinition definition) {
+        if (definition.getClazz().isPrimitive()) {
+            throw new IllegalArgumentException("fieldDefinition: " + definition + "不支持原始类型");
+        }
+
         if (definition.getStatus() == null) {
             definition.setStatus(1);
         }
@@ -165,8 +169,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * @return 是否数值类型
      */
     private boolean isNumberType(Class<?> clazz) {
-        return clazz == byte.class || clazz == short.class || clazz == int.class || clazz == long.class
-                || clazz == float.class || clazz == double.class || clazz.isAssignableFrom(Number.class);
+        return Number.class.isAssignableFrom(clazz);
     }
 
     /**

@@ -3,6 +3,8 @@ package com.alatka.support.parsed.field;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.holder.MessageHolderAware;
+import com.alatka.support.parsed.holder.MessageHolderUtil;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.HashMap;
@@ -18,7 +20,9 @@ import java.util.stream.IntStream;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class BitmapFieldBuilder extends AbstractFieldBuilder {
+public class BitmapFieldBuilder extends AbstractFieldBuilder implements MessageHolderAware {
+
+    private Object messageHolder;
 
     @Override
     protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
@@ -31,13 +35,27 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
-        Map<Integer, Boolean> bitmap = null;
-        if (value != null) {
-            bitmap = (Map<Integer, Boolean>) value;
-        } else {
+        Map<Integer, Boolean> bitmap;
+        if (value == null) {
             List<FieldDefinition> list = MessageDefinitionContext.getInstance().fieldDefinitions(messageDefinition);
-            // TODO
+            Map<Integer, Boolean> map = list.stream()
+                    .filter(definition -> definition.getDomainNo() > 1)
+                    .collect(Collectors.toMap(
+                            FieldDefinition::getDomainNo,
+                            definition -> MessageHolderUtil.getByName(messageHolder, definition.getName()) != null));
+
+            // 1域
+            map.put(1, fieldDefinition.getLength() == 16);
+            // 2-64/128域
+            IntStream.range(2, fieldDefinition.getLength() * 8 + 1)
+                    .boxed()
+                    .filter(i -> !map.containsKey(i))
+                    .forEach(i -> map.put(i, false));
+            bitmap = map;
+        } else {
+            bitmap = (Map<Integer, Boolean>) value;
         }
+
         String str = bitmap.entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
                 .map(Map.Entry::getValue)
@@ -53,8 +71,14 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return definition.getClazz().isAssignableFrom(Map.class)
+        return Map.class.isAssignableFrom(definition.getClazz())
                 && MessageDefinition.Type.iso == messageDefinition.getType()
+                && MessageDefinition.Kind.payload == messageDefinition.getKind()
                 && definition.getDomainNo() == 1;
+    }
+
+    @Override
+    public void setMessageHolder(Object instance) {
+        this.messageHolder = instance;
     }
 }

@@ -35,7 +35,8 @@ public class MessageBuilder {
 
         return context.fieldDefinitions(messageDefinition).stream()
                 .map(fieldDefinition -> {
-                    FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(messageDefinition, fieldDefinition);
+                    FieldBuilder fieldBuilder =
+                            FieldBuilderFactory.getInstance(instance, messageDefinition, fieldDefinition);
                     return fieldBuilder.serialize(instance, fieldDefinition);
                 }).reduce(new byte[0], BytesUtil::concat);
     }
@@ -58,7 +59,8 @@ public class MessageBuilder {
         context.fieldDefinitions(messageDefinition).stream()
                 .filter(fieldDefinition -> filter(bitmap, messageDefinition, fieldDefinition, instance))
                 .forEach(fieldDefinition -> {
-                    FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(messageDefinition, fieldDefinition);
+                    FieldBuilder fieldBuilder =
+                            FieldBuilderFactory.getInstance(instance, messageDefinition, fieldDefinition);
                     fieldBuilder.deserialize(bytes, fieldDefinition, instance, counter);
                 });
         return (T) instance;
@@ -68,7 +70,9 @@ public class MessageBuilder {
                                   MessageDefinition messageDefinition,
                                   FieldDefinition fieldDefinition,
                                   Object instance) {
-        if (MessageDefinition.Type.iso == messageDefinition.getType() && fieldDefinition.getDomainNo() > 1) {
+        if (MessageDefinition.Type.iso == messageDefinition.getType()
+                && MessageDefinition.Kind.payload == messageDefinition.getKind()
+                && fieldDefinition.getDomainNo() > 1) {
             if (bitmap.isEmpty()) {
                 bitmap = MessageHolderUtil.getByDomainNo(messageDefinition, instance, 1);
             }

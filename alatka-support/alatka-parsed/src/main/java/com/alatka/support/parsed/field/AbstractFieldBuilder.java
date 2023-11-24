@@ -41,11 +41,11 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         // 1.获取instance属性值
         Object value = this.getValue(instance, fieldDefinition);
         // 2.属性值转换为字节数组
-        // TODO bitmap
-        byte[] bytes = value == null ? new byte[0] : this.fromObject(value, fieldDefinition);
+        byte[] bytes = this.fromObject(value, fieldDefinition);
         // 3.字节数组包装成定义格式报文域
-        return DomainParsedFactory.getInstance(instance, this.messageDefinition, fieldDefinition)
+        byte[] result = DomainParsedFactory.getInstance(instance, this.messageDefinition, fieldDefinition)
                 .pack(bytes, fieldDefinition);
+        return result;
     }
 
     @Override
@@ -54,7 +54,7 @@ public abstract class AbstractFieldBuilder implements FieldBuilder {
         byte[] valueBytes = DomainParsedFactory.getInstance(instance, this.messageDefinition, fieldDefinition)
                 .unpack(bytes, fieldDefinition, counter);
         // 2.报文域类型转换
-        Object value = this.toObject(valueBytes, fieldDefinition);
+        Object value = valueBytes.length == 0 ? null : this.toObject(valueBytes, fieldDefinition);
         // 3.属性赋值
         this.setValue(instance, fieldDefinition, value);
     }

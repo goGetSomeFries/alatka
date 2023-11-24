@@ -1,9 +1,16 @@
 package com.alatka.support.parsed;
 
+import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.definition.IsoAnnotationMessageDefinitionBuilder;
+import com.alatka.support.parsed.definition.IsoYamlMessageDefinitionBuilder;
 import com.alatka.support.parsed.definition.MessageDefinitionBuilder;
+import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.template.CupsHeader;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 public class MessageBuilderTest {
 
@@ -24,5 +31,33 @@ public class MessageBuilderTest {
         header.setRejectCode("00000");
 
         byte[] bytes = MessageBuilder.pack(header, CupsHeader.class);
+        CupsHeader instance = MessageBuilder.unpack(bytes, CupsHeader.class);
     }
+
+    @Test
+    public void test02() {
+        MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder();
+        builder.build();
+        byte[] expected = {46, -127, 49, 48, 50, 52, 119, 114, 111, 105, 101, 113, 114, 117, 101, 105, 32, 100, 97, 106, 102, 107, 100, 108, 115, 106, 97, 32, 32, 32, 32, 0, 113, 97, 122, 119, 115, 120, 101, 100, 0, 48, 48, 48, 48, 48};
+        MessageHolder instance = MessageBuilder.unpack(expected, "iso:cups:test:header");
+        byte[] actual = MessageBuilder.pack(instance, "iso:cups:test:header");
+
+        Assertions.assertArrayEquals(expected, actual);
+    }
+
+    @Test
+    public void test03() {
+        MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder();
+        builder.build();
+
+        List<FieldDefinition> list = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:payload");
+        MessageHolder instance = new MessageHolder();
+        instance.put(list.get(0), "0100");
+        instance.put(list.get(2), "6225880155238798");
+        instance.put(list.get(3), "000000");
+
+        byte[] actual = MessageBuilder.pack(instance, "iso:cups:test:payload");
+
+    }
+
 }

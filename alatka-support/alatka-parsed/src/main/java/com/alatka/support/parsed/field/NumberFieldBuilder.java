@@ -42,6 +42,10 @@ public abstract class NumberFieldBuilder<T> extends AbstractFieldBuilder {
 
     @Override
     protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
+        if (value == null) {
+            return new byte[0];
+        }
+
         T result = this.convertType(value);
         if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
             return this.fromNumberWithAscii(result);

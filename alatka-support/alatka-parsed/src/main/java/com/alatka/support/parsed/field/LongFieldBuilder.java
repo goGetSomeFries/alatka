@@ -59,6 +59,6 @@ public class LongFieldBuilder extends NumberFieldBuilder<Long> {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return definition.getClazz() == Long.class || definition.getClazz() == long.class;
+        return definition.getClazz() == Long.class;
     }
 }

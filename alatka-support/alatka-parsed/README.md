@@ -1,20 +1,30 @@
-# TODO
+# 固定格式/8583报文解析工具包
+
+- 支持固定格式和ISO8583报文解析；
+- 支持YAML文件、注解、数据库表（待实现）三种配置形式；
+- YAML文件、数据库表（待实现）支持动态配置，可做热更新；
+- 支持报文域值映射java类型（Boolean/Integer/String/LocalDate/BigDecimal/List/Map...）
+
+## 快速入门
+
+### 1.配置报文格式
+
+### 2.打包解包处理
+
+## 注意
+
+- 报文域类型不支持java原始类型（int/byte/long/short/boolean...）：原始类型有默认值，会影响报文域取值和赋值；
+-
+
+## TODO
 
 - 子域解析
     - 与父域同级处理
     - 在父域下级处理
 - MessageBuilder实现
 - header处理
-- BCD编码
-- bitmap 生成
-- bitmap 长度确定/动态
-
-# 固定格式/8583报文解析工具包
-
-- 支持YAML文件、注解、数据库表（待实现）三种配置形式；
-- YAML文件、数据库表（待实现）支持动态配置；
-- 支持
-
-##
-
-##   
+- ascii bcd binary
+    - date number 关系
+- bitmap 长度确定
+- MessageHolder实现
+- pom 优化
