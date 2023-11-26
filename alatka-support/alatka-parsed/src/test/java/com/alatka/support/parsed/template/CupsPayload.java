@@ -2,6 +2,7 @@ package com.alatka.support.parsed.template;
 
 import com.alatka.support.parsed.annotation.IsoFieldMeta;
 import com.alatka.support.parsed.annotation.MessageMeta;
+import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.util.Map;
@@ -18,6 +19,6 @@ public class CupsPayload {
     @IsoFieldMeta(index = 0, domainNo = 0, fixed = true, length = 4, remark = "报文类型")
     private String messageType;
 
-    @IsoFieldMeta(index = 0, domainNo = 1, fixed = true, length = 16, remark = "位图")
+    @IsoFieldMeta(index = 0, domainNo = 1, fixed = true, length = 16, remark = "位图", domainType = FieldDefinition.DomainType.BINARY)
     private Map<Integer, Boolean> bitmap;
 }

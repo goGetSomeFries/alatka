@@ -14,42 +14,37 @@ import com.alatka.support.parsed.util.BytesUtil;
 public class IntegerFieldBuilder extends NumberFieldBuilder<Integer> {
 
     @Override
-    protected Object toNumberWithAscii(byte[] bytes) {
+    protected Integer toObjectWithAscii(byte[] bytes, FieldDefinition definition) {
         // TODO 最大范围校验
         return Integer.parseInt(new String(bytes));
     }
 
     @Override
-    protected Object toNumberWithBinary(byte[] bytes) {
+    protected Integer toObjectWithBinary(byte[] bytes, FieldDefinition definition) {
         String binaryStr = BytesUtil.toString(bytes);
         return Integer.parseInt(binaryStr, 2);
     }
 
     @Override
-    protected Object toNumberWithBcd(byte[] bytes) {
+    protected Integer toObjectWithBcd(byte[] bytes, FieldDefinition definition) {
         return Integer.parseInt(BytesUtil.fromBCD(bytes));
     }
 
     @Override
-    protected byte[] fromNumberWithAscii(Integer value) {
+    protected byte[] fromObjectToAscii(Integer value, FieldDefinition definition) {
         return String.valueOf(value).getBytes();
     }
 
     @Override
-    protected byte[] fromNumberWithBinary(Integer value) {
+    protected byte[] fromObjectToBinary(Integer value, FieldDefinition definition) {
         String str = Integer.toBinaryString(value);
         return BytesUtil.toBytes(str);
     }
 
     @Override
-    protected byte[] fromNumberWithBcd(Integer value) {
+    protected byte[] fromObjectToBcd(Integer value, FieldDefinition definition) {
         byte[] bytes = String.valueOf(value).getBytes();
         return BytesUtil.toBCD(bytes);
-    }
-
-    @Override
-    protected Integer convertType(Object value) {
-        return (Integer) value;
     }
 
     @Override

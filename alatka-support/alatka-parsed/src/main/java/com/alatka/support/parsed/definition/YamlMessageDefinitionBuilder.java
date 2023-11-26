@@ -103,7 +103,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
     /**
      * yaml配置文件后缀
      *
-     * @return
+     * @return yaml配置文件后缀
      */
     protected abstract String fileSuffix();
 

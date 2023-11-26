@@ -13,40 +13,36 @@ import java.math.BigDecimal;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class BigDecimalFieldBuilder extends NumberFieldBuilder {
+public class BigDecimalFieldBuilder extends NumberFieldBuilder<BigDecimal> {
+
 
     @Override
-    protected Object toNumberWithAscii(byte[] bytes) {
-        return null;
-    }
-
-    @Override
-    protected Object toNumberWithBinary(byte[] bytes) {
-        return null;
-    }
-
-    @Override
-    protected Object toNumberWithBcd(byte[] bytes) {
-        return null;
-    }
-
-    @Override
-    protected byte[] fromNumberWithAscii(Object value) {
+    protected byte[] fromObjectToAscii(BigDecimal value, FieldDefinition fieldDefinition) {
         return new byte[0];
     }
 
     @Override
-    protected byte[] fromNumberWithBinary(Object value) {
+    protected byte[] fromObjectToBinary(BigDecimal value, FieldDefinition fieldDefinition) {
         return new byte[0];
     }
 
     @Override
-    protected byte[] fromNumberWithBcd(Object value) {
+    protected byte[] fromObjectToBcd(BigDecimal value, FieldDefinition fieldDefinition) {
         return new byte[0];
     }
 
     @Override
-    protected Object convertType(Object value) {
+    protected BigDecimal toObjectWithAscii(byte[] bytes, FieldDefinition fieldDefinition) {
+        return null;
+    }
+
+    @Override
+    protected BigDecimal toObjectWithBinary(byte[] bytes, FieldDefinition fieldDefinition) {
+        return null;
+    }
+
+    @Override
+    protected BigDecimal toObjectWithBcd(byte[] bytes, FieldDefinition fieldDefinition) {
         return null;
     }
 

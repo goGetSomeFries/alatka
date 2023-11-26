@@ -14,48 +14,48 @@ import java.util.Date;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class DateFieldBuilder extends AbstractFieldBuilder {
+public class DateFieldBuilder extends AbstractFieldBuilder<Date> {
+
+    protected SimpleDateFormat formatter(FieldDefinition fieldDefinition) {
+        String pattern = fieldDefinition.getPattern();
+        return new SimpleDateFormat(pattern);
+    }
 
     @Override
-    protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
-        String pattern = fieldDefinition.getPattern();
-        String datetime = null;
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
-            datetime = new String(bytes);
-        } else if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BCD) {
-            datetime = BytesUtil.fromBCD(bytes);
-        } else {
-            throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType()
-                    + " with class " + fieldDefinition.getClazz());
-        }
+    protected byte[] fromObjectToAscii(Date value, FieldDefinition fieldDefinition) {
+        String datetime = this.formatter(fieldDefinition).format(value);
+        return datetime.getBytes();
+    }
+
+    @Override
+    protected byte[] fromObjectToBcd(Date value, FieldDefinition fieldDefinition) {
+        String datetime = this.formatter(fieldDefinition).format(value);
+        return BytesUtil.toBCD(datetime.getBytes());
+    }
+
+    @Override
+    protected Date toObjectWithAscii(byte[] bytes, FieldDefinition fieldDefinition) {
+        String datetime = new String(bytes);
         try {
-            return new SimpleDateFormat(pattern).parse(datetime);
+            return this.formatter(fieldDefinition).parse(datetime);
         } catch (ParseException e) {
             throw new IllegalArgumentException("fieldDefinition: " + fieldDefinition, e);
         }
     }
 
     @Override
-    protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
-        if (value == null) {
-            return new byte[0];
+    protected Date toObjectWithBcd(byte[] bytes, FieldDefinition fieldDefinition) {
+        String datetime = BytesUtil.fromBCD(bytes);
+        try {
+            return this.formatter(fieldDefinition).parse(datetime);
+        } catch (ParseException e) {
+            throw new IllegalArgumentException("fieldDefinition: " + fieldDefinition, e);
         }
-        String pattern = fieldDefinition.getPattern();
-        String datetime = new SimpleDateFormat(pattern).format((Date) value);
-
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
-            return datetime.getBytes();
-        }
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BCD) {
-            return BytesUtil.toBCD(datetime.getBytes());
-        }
-        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType()
-                + " with class " + fieldDefinition.getClazz());
     }
 
     @Override
     public int getOrder() {
-        return super.getOrder() + 80;
+        return super.getOrder() + 90;
     }
 
     @Override

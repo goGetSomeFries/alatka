@@ -14,42 +14,37 @@ import com.alatka.support.parsed.util.BytesUtil;
 public class LongFieldBuilder extends NumberFieldBuilder<Long> {
 
     @Override
-    protected Object toNumberWithAscii(byte[] bytes) {
+    protected Long toObjectWithAscii(byte[] bytes, FieldDefinition definition) {
         // TODO 最大范围校验
         return Long.parseLong(new String(bytes));
     }
 
     @Override
-    protected Object toNumberWithBinary(byte[] bytes) {
+    protected Long toObjectWithBinary(byte[] bytes, FieldDefinition definition) {
         String binaryStr = BytesUtil.toString(bytes);
         return Long.parseLong(binaryStr, 2);
     }
 
     @Override
-    protected Object toNumberWithBcd(byte[] bytes) {
+    protected Long toObjectWithBcd(byte[] bytes, FieldDefinition definition) {
         return Long.parseLong(BytesUtil.fromBCD(bytes));
     }
 
     @Override
-    protected byte[] fromNumberWithAscii(Long value) {
+    protected byte[] fromObjectToAscii(Long value, FieldDefinition definition) {
         return String.valueOf(value).getBytes();
     }
 
     @Override
-    protected byte[] fromNumberWithBinary(Long value) {
+    protected byte[] fromObjectToBinary(Long value, FieldDefinition definition) {
         String str = Long.toBinaryString(value);
         return BytesUtil.toBytes(str);
     }
 
     @Override
-    protected byte[] fromNumberWithBcd(Long value) {
+    protected byte[] fromObjectToBcd(Long value, FieldDefinition definition) {
         byte[] bytes = String.valueOf(value).getBytes();
         return BytesUtil.toBCD(bytes);
-    }
-
-    @Override
-    protected Long convertType(Object value) {
-        return (Long) value;
     }
 
     @Override

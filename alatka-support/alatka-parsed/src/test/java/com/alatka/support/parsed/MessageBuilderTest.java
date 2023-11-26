@@ -60,4 +60,12 @@ public class MessageBuilderTest {
 
     }
 
+    @Test
+    public void test04() {
+        MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder();
+        builder.build();
+        byte[] bytes = {48, 49, 48, 48, -32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 54, 54, 50, 50, 53, 56, 56, 48, 49, 53, 53, 50, 51, 56, 55, 57, 56, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 48, 48, 48, 48, 48, 48, 48, 48};
+        MessageHolder instance = MessageBuilder.unpack(bytes, "iso:cups:test:payload");
+    }
+
 }

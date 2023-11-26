@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
  */
 public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessageDefinitionBuilder<Class<?>> {
 
-    private String packageName;
+    private final String packageName;
 
     public AnnotationMessageDefinitionBuilder(String packageName) {
         this.packageName = packageName;
@@ -42,7 +42,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
     /**
      * 获取（父）类字段
      *
-     * @param clazz
+     * @param clazz 配置类
      * @param list  {@link Field}集合
      */
     private void buildDeclaredFields(Class<?> clazz, List<Field> list) {

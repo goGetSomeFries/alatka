@@ -20,12 +20,17 @@ import java.util.stream.IntStream;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class BitmapFieldBuilder extends AbstractFieldBuilder implements MessageHolderAware {
+public class BitmapFieldBuilder extends AbstractFieldBuilder<Map<Integer, Boolean>> implements MessageHolderAware {
 
     private Object messageHolder;
 
     @Override
-    protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
+    protected boolean returnIfNull() {
+        return false;
+    }
+
+    @Override
+    protected Map<Integer, Boolean> toObjectWithBinary(byte[] bytes, FieldDefinition fieldDefinition) {
         int length = bytes.length * 8;
         String bitmapStr = BytesUtil.toString(bytes);
         Map<Integer, Boolean> bitmap = new HashMap<>(length);
@@ -34,29 +39,26 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder implements MessageH
     }
 
     @Override
-    protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
-        Map<Integer, Boolean> bitmap;
+    protected byte[] fromObjectToBinary(Map<Integer, Boolean> value, FieldDefinition fieldDefinition) {
         if (value == null) {
             List<FieldDefinition> list = MessageDefinitionContext.getInstance().fieldDefinitions(messageDefinition);
-            Map<Integer, Boolean> map = list.stream()
+            Map<Integer, Boolean> bitmap = list.stream()
                     .filter(definition -> definition.getDomainNo() > 1)
                     .collect(Collectors.toMap(
                             FieldDefinition::getDomainNo,
                             definition -> MessageHolderUtil.getByName(messageHolder, definition.getName()) != null));
 
             // 1域
-            map.put(1, fieldDefinition.getLength() == 16);
+            bitmap.put(1, fieldDefinition.getLength() == 16);
             // 2-64/128域
             IntStream.range(2, fieldDefinition.getLength() * 8 + 1)
                     .boxed()
-                    .filter(i -> !map.containsKey(i))
-                    .forEach(i -> map.put(i, false));
-            bitmap = map;
-        } else {
-            bitmap = (Map<Integer, Boolean>) value;
+                    .filter(i -> !bitmap.containsKey(i))
+                    .forEach(i -> bitmap.put(i, false));
+            value = bitmap;
         }
 
-        String str = bitmap.entrySet().stream()
+        String str = value.entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
                 .map(Map.Entry::getValue)
                 .map(flag -> flag ? "1" : "0")

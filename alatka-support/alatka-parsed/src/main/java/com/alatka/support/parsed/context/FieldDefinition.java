@@ -22,7 +22,7 @@ public class FieldDefinition {
     private FieldType fieldType;
 
     public enum DomainType {
-        ASCII, BCD, BINARY
+        ASCII, BCD, BINARY, NONE
     }
 
     public enum FieldType {
@@ -33,9 +33,9 @@ public class FieldDefinition {
         public static final String DIRECTION_R = "R";
         public static final String DIRECTION_L = "L";
 
-        private String fillChar;
-        private String direction;
-        private String specialChar;
+        private final String fillChar;
+        private final String direction;
+        private final String specialChar;
 
         FieldType(String fillChar, String direction, String specialChar) {
             this.fillChar = fillChar;

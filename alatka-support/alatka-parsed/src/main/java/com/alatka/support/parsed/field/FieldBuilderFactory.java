@@ -15,13 +15,21 @@ import java.util.List;
  */
 public class FieldBuilderFactory {
 
-    private List<FieldBuilder> list;
+    private final List<FieldBuilder> list;
 
-    private static FieldBuilderFactory FACTORY = new FieldBuilderFactory();
+    private static final FieldBuilderFactory FACTORY = new FieldBuilderFactory();
 
     private FieldBuilderFactory() {
         list = Arrays.asList(
                 // datetime
+                new LocalDateTimeFieldBuilder(),
+                new LocalDateFieldBuilder(),
+                new LocalTimeFieldBuilder(),
+                new DateFieldBuilder(),
+                new YearMonthFieldBuilder(),
+                new MonthDayFieldBuilder(),
+                // byte[]
+                new BytesFieldBuilder(),
                 // string
                 new StringFieldBuilder(),
                 // number

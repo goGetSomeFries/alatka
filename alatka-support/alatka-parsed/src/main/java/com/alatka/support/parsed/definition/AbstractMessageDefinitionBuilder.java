@@ -5,7 +5,9 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.context.MessageDefinitionUtil;
 
+import java.time.temporal.Temporal;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -42,7 +44,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
 
         // 模板对象，减少FieldDefinition对象创建，节省内存开销
         Map<String, List<FieldDefinition>> fieldDefinitionsTemplate = sources.stream()
-                .flatMap(source -> mapping.get(source).stream().map(definition -> new Wrapper<>(definition, source)))
+                .flatMap(source -> mapping.get(source).stream().map(definition -> new Wrapper(definition, source)))
                 .filter(wrapper -> isTemplate(wrapper.definition))
                 .collect(Collectors.toMap(
                         wrapper -> buildTemplateKey(wrapper.definition),
@@ -53,7 +55,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                         }));
 
         Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = sources.stream()
-                .flatMap(source -> mapping.get(source).stream().map(definition -> new Wrapper<>(definition, source)))
+                .flatMap(source -> mapping.get(source).stream().map(definition -> new Wrapper(definition, source)))
                 .filter(wrapper -> !isTemplate(wrapper.definition))
                 .collect(Collectors.toMap(
                         wrapper -> wrapper.definition,
@@ -92,9 +94,11 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
     }
 
     /**
-     * @param definition
-     * @param templates
-     * @return
+     * 构造{@link MessageDefinition}集合
+     *
+     * @param definition {@link MessageDefinition}
+     * @param templates  {@link MessageDefinition}模板
+     * @return {@link MessageDefinition}
      */
     private MessageDefinition buildMessageDefinition(MessageDefinition definition, Map<String, MessageDefinition> templates) {
         MessageDefinition template = templates.get(buildTemplateKey(definition));
@@ -117,7 +121,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * 是否为模板配置
      *
      * @param definition {@link MessageDefinition}
-     * @return
+     * @return 是否为模板配置
      */
     private boolean isTemplate(MessageDefinition definition) {
         return "template".equals(definition.getCode());
@@ -148,28 +152,35 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         if (definition.getStatus() == null) {
             definition.setStatus(1);
         }
-        if (definition.getDomainType() == null) {
-            definition.setDomainType(FieldDefinition.DomainType.ASCII);
-        }
         if (definition.getFieldType() == null) {
             FieldDefinition.FieldType fieldType = null;
             if (this.isNumberType(definition.getClazz())) {
                 fieldType = FieldDefinition.FieldType.NUMBER;
-            } else {
+            } else if (String.class == definition.getClazz()) {
                 fieldType = FieldDefinition.FieldType.STRING;
+            } else {
+                fieldType = FieldDefinition.FieldType.NONE;
             }
             definition.setFieldType(fieldType);
+        }
+        if (definition.getDomainType() == null) {
+            FieldDefinition.DomainType domainType = definition.getFieldType() == FieldDefinition.FieldType.NUMBER
+                    || definition.getFieldType() == FieldDefinition.FieldType.STRING ?
+                    FieldDefinition.DomainType.ASCII : FieldDefinition.DomainType.NONE;
+            definition.setDomainType(domainType);
         }
     }
 
     /**
      * 数值类型
      *
-     * @param clazz
+     * @param clazz {@link FieldDefinition#getClazz()}
      * @return 是否数值类型
      */
     private boolean isNumberType(Class<?> clazz) {
-        return Number.class.isAssignableFrom(clazz);
+        return Number.class.isAssignableFrom(clazz)
+                || Date.class.isAssignableFrom(clazz)
+                || Temporal.class.isAssignableFrom(clazz);
     }
 
     /**
@@ -200,13 +211,11 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
 
     /**
      * source & {@link MessageDefinition} container
-     *
-     * @param <T> source type
      */
-    private class Wrapper<T> {
+    private class Wrapper {
 
-        private MessageDefinition definition;
-        private T source;
+        private final MessageDefinition definition;
+        private final T source;
 
         public Wrapper(MessageDefinition definition, T source) {
             this.definition = definition;

@@ -10,34 +10,27 @@ import com.alatka.support.parsed.util.BytesUtil;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class StringFieldBuilder extends AbstractFieldBuilder {
+public class StringFieldBuilder extends AbstractFieldBuilder<String> {
 
     @Override
-    protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
-            String result = new String(bytes, messageDefinition.getCharset()).trim();
-            return result.isEmpty() ? null : result;
-        }
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BINARY) {
-            return BytesUtil.toString(bytes);
-        }
-        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType() + " with class " + fieldDefinition.getClazz());
+    protected byte[] fromObjectToAscii(String value, FieldDefinition fieldDefinition) {
+        return value.getBytes(messageDefinition.getCharset());
     }
 
     @Override
-    protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
-        if (value == null) {
-            return new byte[0];
-        }
+    protected byte[] fromObjectToBinary(String value, FieldDefinition fieldDefinition) {
+        return BytesUtil.toBytes(value);
+    }
 
-        String str = value.toString();
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
-            return str.getBytes(messageDefinition.getCharset());
-        }
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BINARY) {
-            return BytesUtil.toBytes(str);
-        }
-        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType() + " with class " + fieldDefinition.getClazz());
+    @Override
+    protected String toObjectWithAscii(byte[] bytes, FieldDefinition fieldDefinition) {
+        String result = new String(bytes, messageDefinition.getCharset()).trim();
+        return result.isEmpty() ? null : result;
+    }
+
+    @Override
+    protected String toObjectWithBinary(byte[] bytes, FieldDefinition fieldDefinition) {
+        return BytesUtil.toString(bytes);
     }
 
     @Override

@@ -4,56 +4,27 @@ import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.time.temporal.Temporal;
 
 /**
- * {@link java.time.LocalTime}类型报文域解析器
+ * {@link LocalTime}类型报文域解析器
  *
  * @author ybliu
  * @see AbstractFieldBuilder
  * @see FieldBuilder
+ * @see TimeFieldBuilder
  */
-public class LocalTimeFieldBuilder extends AbstractFieldBuilder {
+public class LocalTimeFieldBuilder extends TimeFieldBuilder<LocalTime> {
 
     @Override
-    protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
-        String pattern = fieldDefinition.getPattern();
-        String datetime = null;
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
-            datetime = new String(bytes);
-        } else if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BCD) {
-            datetime = BytesUtil.fromBCD(bytes);
-        } else {
-            throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType()
-                    + " with class " + fieldDefinition.getClazz());
-        }
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
-        return LocalTime.parse(datetime, formatter);
-    }
-
-    public static void main(String[] args) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HHmmss");
-        LocalTime.parse("123344", formatter);
-        System.out.println(LocalTime.parse("123344", formatter));
+    protected LocalTime toObjectWithAscii(byte[] bytes, FieldDefinition fieldDefinition) {
+        String datetime = new String(bytes);
+        return LocalTime.parse(datetime, this.formatter(fieldDefinition));
     }
 
     @Override
-    protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
-        if (value == null) {
-            return new byte[0];
-        }
-        String pattern = fieldDefinition.getPattern();
-        String datetime = DateTimeFormatter.ofPattern(pattern).format((Temporal) value);
-
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.ASCII) {
-            return datetime.getBytes();
-        }
-        if (fieldDefinition.getDomainType() == FieldDefinition.DomainType.BCD) {
-            return BytesUtil.toBCD(datetime.getBytes());
-        }
-        throw new IllegalArgumentException("illegal domainType: " + fieldDefinition.getDomainType()
-                + " with class " + fieldDefinition.getClazz());
+    protected LocalTime toObjectWithBcd(byte[] bytes, FieldDefinition fieldDefinition) {
+        String datetime = BytesUtil.fromBCD(bytes);
+        return LocalTime.parse(datetime, this.formatter(fieldDefinition));
     }
 
     @Override

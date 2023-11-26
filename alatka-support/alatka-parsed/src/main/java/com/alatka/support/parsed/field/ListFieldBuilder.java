@@ -19,10 +19,10 @@ import java.util.stream.IntStream;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class ListFieldBuilder extends AbstractFieldBuilder {
+public class ListFieldBuilder extends AbstractFieldBuilder<List<?>> {
 
     @Override
-    protected Object toObject(byte[] bytes, FieldDefinition fieldDefinition) {
+    protected List<?> toObjectWithNone(byte[] bytes, FieldDefinition fieldDefinition) {
         AtomicInteger counter = new AtomicInteger(0);
         return IntStream.range(0, bytes.length / fieldDefinition.getLength())
                 .mapToObj(i -> {
@@ -33,13 +33,8 @@ public class ListFieldBuilder extends AbstractFieldBuilder {
     }
 
     @Override
-    protected byte[] fromObject(Object value, FieldDefinition fieldDefinition) {
-        if (value == null) {
-            return new byte[0];
-        }
-
-        List<?> list = (List<?>) value;
-        return list.stream()
+    protected byte[] fromObjectToNone(List<?> value, FieldDefinition fieldDefinition) {
+        return value.stream()
                 .map(instance -> MessageBuilder.pack(instance, ((FixedFieldDefinition) fieldDefinition).getPageMessageDefinition()))
                 .reduce(new byte[0], BytesUtil::concat);
     }

@@ -28,3 +28,4 @@
 - bitmap 长度确定
 - MessageHolder实现
 - pom 优化
+- 单元测试
