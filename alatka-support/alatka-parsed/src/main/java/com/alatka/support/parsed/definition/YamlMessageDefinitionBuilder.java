@@ -75,8 +75,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
                     if (definition.getKind() == MessageDefinition.Kind.header) {
                         header.set(definition);
                     }
-                })
-                .collect(Collectors.toList());
+                }).collect(Collectors.toList());
     }
 
     @Override
