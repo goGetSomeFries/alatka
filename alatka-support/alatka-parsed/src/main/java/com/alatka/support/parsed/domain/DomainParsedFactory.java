@@ -20,8 +20,8 @@ public class DomainParsedFactory {
     private DomainParsedFactory() {
         list = Arrays.asList(
                 new FixedDomainParsed(),
-                new LVDomainParsed(),
-                new TLVDomainParsed(),
+                new UnfixedDomainParsed(),
+                new TLV1DomainParsed(),
                 new PageDomainParsed()
         );
     }

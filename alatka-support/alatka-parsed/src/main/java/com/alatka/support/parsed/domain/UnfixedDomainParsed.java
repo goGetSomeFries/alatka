@@ -15,11 +15,11 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see com.alatka.support.parsed.domain.AbstractDomainParsed
  * @see com.alatka.support.parsed.domain.DomainParsed
  */
-public class LVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
+public class UnfixedDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public int getOrder() {
-        return 80;
+        return 90;
     }
 
     @Override

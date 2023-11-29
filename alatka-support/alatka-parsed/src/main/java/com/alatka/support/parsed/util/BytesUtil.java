@@ -35,6 +35,11 @@ public class BytesUtil {
         return bytes;
     }
 
+    public static byte[] toBytes(int i) {
+        String s = Integer.toBinaryString(i);
+        return toBytes(s);
+    }
+
     private static String padding(String str) {
         int count = str.length() % 8;
         return count == 0 ? str :

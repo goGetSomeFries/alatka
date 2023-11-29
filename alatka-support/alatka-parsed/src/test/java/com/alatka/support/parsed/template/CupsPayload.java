@@ -21,4 +21,7 @@ public class CupsPayload {
 
     @IsoFieldMeta(index = 0, domainNo = 1, fixed = true, length = 16, remark = "位图", domainType = FieldDefinition.DomainType.BINARY)
     private Map<Integer, Boolean> bitmap;
+
+    @IsoFieldMeta(index = 0, domainNo = 48, fixed = false, length = 3, maxLength = 512, remark = "附加数据－私有")
+    private byte[] addtnlDataPrivate;
 }
