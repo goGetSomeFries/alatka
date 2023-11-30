@@ -15,14 +15,14 @@ public class SubFieldBuilder<T> extends AbstractFieldBuilder<T> {
 
     @Override
     protected T toObjectWithNone(byte[] bytes, FieldDefinition fieldDefinition) {
-        MessageDefinition definition = null; // TODO
-        return MessageBuilder.unpack(bytes, definition);
+        MessageDefinition messageDefinition = null;
+        return MessageBuilder.unpackSub(bytes, messageDefinition);
     }
+
 
     @Override
     protected byte[] fromObjectToNone(T value, FieldDefinition fieldDefinition) {
-        MessageDefinition definition = null; // TODO
-        return MessageBuilder.pack(value, definition);
+        return null;
     }
 
     @Override

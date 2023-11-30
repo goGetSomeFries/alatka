@@ -24,3 +24,9 @@ alatka.parsed:
       - { "index": 6, "domainNo": 6, "name": "amtCdhldrBil", "fixed": true, "length": 12,  "remark": "持卡人扣账金额", "clazz": "java.lang.Long" }
       - { "index": 7, "domainNo": 7, "name": "transmsnDateTime", "fixed": true, "length": 10, "remark": "交易传输时间", "clazz": "java.time.LocalDateTime", "pattern": "MMddhhmmss" }
       - { "index": 8, "domainNo": 9, "name": "convRateSettlmt", "fixed": true, "length": 8,  "remark": "清算汇率", "clazz": "java.lang.Integer" }
+      - { "index": 8, "domainNo": 55, "name": "convRateSettlmt", "fixed": false, "length": 3,  "maxLength": 255, "remark": "基于UICS借贷记标准的IC卡数据域", "clazz": "[B" }
+    subPayload:
+      F55:
+        - { "index": 0, "domainNo": 55, "name": "convRateSettlmt", "fixed": false, "length": 3, "maxLength": 255, "remark": "基于UICS借贷记标准的IC卡数据域", "clazz": "[B" }
+      F63:
+        - { "index": 0, "domainNo": 63, "name": "convRateSettlmt", "fixed": false, "length": 3, "maxLength": 255, "remark": "基于UICS借贷记标准的IC卡数据域", "clazz": "[B" }

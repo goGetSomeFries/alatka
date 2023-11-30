@@ -1,9 +1,10 @@
 # 固定格式/8583报文解析工具包
 
 - 支持固定格式和ISO8583报文解析；
+- 支持ISO8583子域解析；
+- 支持报文域值映射java类型（Boolean/Integer/String/LocalDate/BigDecimal/List/Map...）
 - 支持YAML文件、注解、数据库表（待实现）三种配置形式；
 - YAML文件、数据库表支持动态配置，可做热更新；
-- 支持报文域值映射java类型（Boolean/Integer/String/LocalDate/BigDecimal/List/Map...）
 
 ## 一、快速入门
 

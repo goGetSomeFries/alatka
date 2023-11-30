@@ -14,6 +14,7 @@ public class MessageDefinition {
     private String group;
     private String code;
     private Kind kind;
+    private String domain;
     private MessageDefinition header;
     private Class<?> holder;
     private String charset;
@@ -24,7 +25,7 @@ public class MessageDefinition {
     }
 
     public enum Kind {
-        header, payload, request, response, page, none
+        header, payload, request, response, subPayload, page, none
     }
 
     public Type getType() {
@@ -49,6 +50,14 @@ public class MessageDefinition {
 
     public void setCode(String code) {
         this.code = code;
+    }
+
+    public String getDomain() {
+        return domain;
+    }
+
+    public void setDomain(String domain) {
+        this.domain = domain;
     }
 
     public Kind getKind() {
@@ -108,11 +117,12 @@ public class MessageDefinition {
         return Objects.equals(type, that.type)
                 && Objects.equals(group, that.group)
                 && Objects.equals(code, that.code)
-                && Objects.equals(kind, that.kind);
+                && Objects.equals(kind, that.kind)
+                && Objects.equals(domain, that.domain);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, group, code, kind);
+        return Objects.hash(type, group, code, kind, domain);
     }
 }

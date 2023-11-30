@@ -2,6 +2,9 @@ package com.alatka.support.parsed.context;
 
 import com.alatka.support.parsed.annotation.MessageMeta;
 
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 /**
  * 报文定义工具类
  *
@@ -19,6 +22,7 @@ public class MessageDefinitionUtil {
         definition.setGroup(annotation.group());
         definition.setCode(annotation.code());
         definition.setKind(annotation.kind());
+        definition.setDomain(annotation.domain());
         return generateIdentity(definition);
     }
 
@@ -29,10 +33,13 @@ public class MessageDefinitionUtil {
      * @return
      */
     public static String generateIdentity(MessageDefinition definition) {
-        return definition.getType().name().concat(":")
-                .concat(definition.getGroup()).concat(":")
-                .concat(definition.getCode()).concat(":")
-                .concat(definition.getKind().name());
+        return Stream.of(definition.getType().name(),
+                        definition.getGroup(),
+                        definition.getCode(),
+                        definition.getKind().name(),
+                        definition.getDomain())
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.joining(":"));
     }
 
     public static MessageDefinition parsingIdentity(Class<?> clazz) {
@@ -47,6 +54,9 @@ public class MessageDefinitionUtil {
         definition.setGroup(array[1]);
         definition.setCode(array[2]);
         definition.setKind(MessageDefinition.Kind.valueOf(array[3]));
+        if (array.length == 5) {
+            definition.setDomain(array[4]);
+        }
         return definition;
     }
 

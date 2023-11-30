@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * yaml文件报文定义解析器
@@ -25,7 +26,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
 
     private static final String YAML_ROOT_NAME = "alatka.parsed";
 
-    private String classpath;
+    private final String classpath;
 
     public YamlMessageDefinitionBuilder(String classpath) {
         this.classpath = classpath;
@@ -35,10 +36,19 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
     protected <S extends FieldDefinition> List<S> buildFieldDefinitions(MessageDefinition definition, Path source) {
         Map<String, Object> yaml = YamlUtil.getMap(source.toFile(), YAML_ROOT_NAME, Object.class);
         Map<String, Object> message = (Map<String, Object>) yaml.get("message");
-        List<Map<String, Object>> list = (List<Map<String, Object>>) message.get(definition.getKind().name());
+        MessageDefinition.Kind kind = definition.getKind();
+
+        List<Map<String, Object>> list;
+        if (kind == MessageDefinition.Kind.subPayload) {
+            Map<String, Object> subPayload = (Map<String, Object>) message.get(kind.name());
+            // TODO
+            list = (List<Map<String, Object>>) subPayload.get(definition.getDomain());
+        } else {
+            list = (List<Map<String, Object>>) message.get(kind.name());
+        }
 
         return list.stream()
-                .map(map -> JsonUtil.mapToObject(map, fieldDefinitionClass()))
+                .map(map -> JsonUtil.mapToObject(map, fieldDefinitionClass(kind)))
                 .map(entity -> (S) entity)
                 .peek(fieldDefinition -> this.postBuildFieldDefinition(definition, fieldDefinition))
                 .collect(Collectors.toList());
@@ -55,27 +65,41 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
                 .filter(kind -> {
                     Map<String, Object> message = (Map<String, Object>) yaml.get("message");
                     return message.containsKey(kind.name());
-                }).map(kind -> {
-                    MessageDefinition definition = new MessageDefinition();
-                    definition.setType(MessageDefinition.Type.valueOf(array[2]));
-                    definition.setGroup(array[0]);
-                    definition.setCode(array[1]);
-                    definition.setKind(kind);
+                }).flatMap(kind -> {
+                    if (kind == MessageDefinition.Kind.subPayload) {
+                        Map<String, Object> message = (Map<String, Object>) yaml.get("message");
+                        Map<String, Object> subPayload = (Map<String, Object>) message.get(kind.name());
+                        return subPayload.keySet().stream().map(domain -> buildMessageDefinition(array, kind, domain, yaml));
+                    }
+                    return Stream.of(buildMessageDefinition(array, kind, null, yaml));
+                }).peek(definition -> {
+                    if (definition.getKind() == MessageDefinition.Kind.header) {
+                        header.set(definition);
+                    }
                     if (definition.getKind() == MessageDefinition.Kind.payload ||
                             definition.getKind() == MessageDefinition.Kind.request ||
                             definition.getKind() == MessageDefinition.Kind.response) {
                         definition.setHeader(header.get());
                     }
-                    definition.setHolder(yaml.get("holder") == null ?
-                            MessageHolder.class : ClassUtil.forName(yaml.get("holder").toString()));
-                    definition.setCharset(yaml.get("charset") == null ? "GBK" : yaml.get("charset").toString());
-                    definition.setRemark(yaml.get("remark") == null ? null : yaml.get("remark").toString());
-                    return definition;
-                }).peek(definition -> {
-                    if (definition.getKind() == MessageDefinition.Kind.header) {
-                        header.set(definition);
-                    }
                 }).collect(Collectors.toList());
+    }
+
+    private MessageDefinition buildMessageDefinition(String[] array,
+                                                     MessageDefinition.Kind kind,
+                                                     String domain,
+                                                     Map<String, Object> yaml) {
+        MessageDefinition definition = new MessageDefinition();
+        definition.setType(MessageDefinition.Type.valueOf(array[2]));
+        definition.setGroup(array[0]);
+        definition.setCode(array[1]);
+        definition.setKind(kind);
+        definition.setDomain(domain);
+        definition.setHolder(yaml.get("holder") == null ?
+                MessageHolder.class : ClassUtil.forName(yaml.get("holder").toString()));
+        definition.setCharset(yaml.get("charset") == null ? "GBK" : yaml.get("charset").toString());
+        definition.setRemark(yaml.get("remark") == null ? null : yaml.get("remark").toString());
+        return definition;
+
     }
 
     @Override
@@ -97,7 +121,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
      * @param <S> {@link FieldDefinition}
      * @return {@link FieldDefinition} type
      */
-    protected abstract <S extends FieldDefinition> Class<S> fieldDefinitionClass();
+    protected abstract <S extends FieldDefinition> Class<S> fieldDefinitionClass(MessageDefinition.Kind kind);
 
     /**
      * yaml配置文件后缀

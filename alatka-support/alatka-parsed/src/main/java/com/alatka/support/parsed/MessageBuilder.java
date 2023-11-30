@@ -1,9 +1,6 @@
 package com.alatka.support.parsed;
 
-import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.context.MessageDefinition;
-import com.alatka.support.parsed.context.MessageDefinitionContext;
-import com.alatka.support.parsed.context.MessageDefinitionUtil;
+import com.alatka.support.parsed.context.*;
 import com.alatka.support.parsed.field.FieldBuilder;
 import com.alatka.support.parsed.field.FieldBuilderFactory;
 import com.alatka.support.parsed.holder.MessageHolderUtil;
@@ -11,6 +8,7 @@ import com.alatka.support.parsed.util.BytesUtil;
 import com.alatka.support.parsed.util.ClassUtil;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -64,6 +62,25 @@ public class MessageBuilder {
                     fieldBuilder.deserialize(bytes, fieldDefinition, instance, counter);
                 });
         return (T) instance;
+    }
+
+    public static <T> T unpackSub(byte[] bytes, MessageDefinition definition) {
+        return unpackSub(bytes, MessageDefinitionUtil.generateIdentity(definition));
+    }
+
+    public static <T> T unpackSub(byte[] bytes, String key) {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        MessageDefinition messageDefinition = context.messageDefinition(key);
+        Object instance = ClassUtil.newInstance(messageDefinition.getHolder());
+        AtomicInteger counter = new AtomicInteger(0);
+        List<IsoFieldDefinition> list = null;
+        list.stream().forEach(fieldDefinition -> {
+            FieldBuilder fieldBuilder =
+                    FieldBuilderFactory.getInstance(instance, messageDefinition, fieldDefinition);
+            fieldBuilder.deserialize(bytes, fieldDefinition, instance, counter);
+        });
+        return (T) instance;
+
     }
 
     private static boolean filter(Map<Integer, Boolean> bitmap,

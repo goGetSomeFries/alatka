@@ -8,9 +8,6 @@ import java.util.Objects;
 public class IsoFieldDefinition extends FieldDefinition {
 
     private Integer maxLength;
-    private Boolean parsed;
-    private Integer subDomainNo;
-    private String tag;
 
     /**
      * {@link IsoFieldDefinition#getFixed()} = true：字段字节长度<br>
@@ -32,39 +29,6 @@ public class IsoFieldDefinition extends FieldDefinition {
 
     public void setMaxLength(Integer maxLength) {
         this.maxLength = maxLength;
-    }
-
-    /**
-     * 是否解析
-     */
-    public Boolean getParsed() {
-        return parsed;
-    }
-
-    public void setParsed(Boolean parsed) {
-        this.parsed = parsed;
-    }
-
-    /**
-     * 子域序号
-     */
-    public Integer getSubDomainNo() {
-        return subDomainNo;
-    }
-
-    public void setSubDomainNo(Integer subDomainNo) {
-        this.subDomainNo = subDomainNo;
-    }
-
-    /**
-     * 标签
-     */
-    public String getTag() {
-        return tag;
-    }
-
-    public void setTag(String tag) {
-        this.tag = tag;
     }
 
     @Override
@@ -91,8 +55,6 @@ public class IsoFieldDefinition extends FieldDefinition {
                 && Objects.equals(getFixed(), that.getFixed())
                 && Objects.equals(getLength(), that.getLength())
                 && Objects.equals(maxLength, that.maxLength)
-                && Objects.equals(subDomainNo, that.subDomainNo)
-                && Objects.equals(tag, that.tag)
                 && Objects.equals(getStatus(), that.getStatus());
 
     }
@@ -100,7 +62,7 @@ public class IsoFieldDefinition extends FieldDefinition {
     @Override
     public int hashCode() {
         // TODO
-        return Objects.hash(getDomainNo(), maxLength, subDomainNo, tag, getLength(),
+        return Objects.hash(getDomainNo(), maxLength, getLength(),
                 getClazz(), getPattern(), getFixed(), getStatus(), getName());
     }
 }

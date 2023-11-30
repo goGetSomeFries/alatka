@@ -2,6 +2,7 @@ package com.alatka.support.parsed.definition;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
+import com.alatka.support.parsed.context.IsoSubFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 
 /**
@@ -30,8 +31,8 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
     }
 
     @Override
-    protected Class<IsoFieldDefinition> fieldDefinitionClass() {
-        return IsoFieldDefinition.class;
+    protected Class<?> fieldDefinitionClass(MessageDefinition.Kind kind) {
+        return kind == MessageDefinition.Kind.subPayload ? IsoSubFieldDefinition.class : IsoFieldDefinition.class;
     }
 
     @Override

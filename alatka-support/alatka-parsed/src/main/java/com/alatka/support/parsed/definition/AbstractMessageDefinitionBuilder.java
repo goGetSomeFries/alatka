@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * {@link MessageDefinitionBuilder}抽象类
@@ -134,9 +135,12 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * @return 模板key
      */
     private String buildTemplateKey(MessageDefinition definition) {
-        return definition.getType().name().concat(":")
-                .concat(definition.getGroup()).concat(":")
-                .concat(definition.getKind().name());
+        return Stream.of(definition.getType().name(),
+                        definition.getGroup(),
+                        definition.getKind().name(),
+                        definition.getDomain())
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.joining(":"));
     }
 
     /**

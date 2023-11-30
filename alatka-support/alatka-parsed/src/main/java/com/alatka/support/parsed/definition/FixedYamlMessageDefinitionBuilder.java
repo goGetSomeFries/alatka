@@ -35,7 +35,7 @@ public class FixedYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuil
     }
 
     @Override
-    protected Class<FixedFieldDefinition> fieldDefinitionClass() {
+    protected Class<FixedFieldDefinition> fieldDefinitionClass(MessageDefinition.Kind kind) {
         return FixedFieldDefinition.class;
     }
 

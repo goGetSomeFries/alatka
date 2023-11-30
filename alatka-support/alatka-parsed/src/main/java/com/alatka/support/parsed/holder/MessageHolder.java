@@ -1,7 +1,6 @@
 package com.alatka.support.parsed.holder;
 
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.context.IsoFieldDefinition;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -18,7 +17,8 @@ public class MessageHolder {
 
     public void put(FieldDefinition definition, Object value) {
         Integer domainNo = definition.getDomainNo();
-        Integer subDomainNo = definition instanceof IsoFieldDefinition ? ((IsoFieldDefinition) definition).getSubDomainNo() : null;
+        // TODO
+        Integer subDomainNo = null; // definition instanceof IsoFieldDefinition ? ((IsoFieldDefinition) definition).getSubDomainNo() : null;
 
         this.domainNoMap.put(domainNo.toString().concat(subDomainNo == null ? "" : ".".concat(subDomainNo.toString())), definition);
         this.nameMap.put(definition.getName(), definition);
