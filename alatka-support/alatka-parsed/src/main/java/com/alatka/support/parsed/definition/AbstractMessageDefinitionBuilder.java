@@ -25,6 +25,8 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
 
     @Override
     public void build() {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+
         List<T> sources = this.getSources();
 
         // source -> List<MessageDefinition> 映射
@@ -37,11 +39,15 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                 .filter(this::isTemplate)
                 .collect(Collectors.toMap(this::buildTemplateKey, Function.identity()));
 
-        Map<String, MessageDefinition> messageDefinitionMap = sources.stream()
+        // context 设置 MessageDefinition
+        sources.stream()
                 .flatMap(source -> mapping.get(source).stream())
                 .filter(definition -> !isTemplate(definition))
-                .collect(Collectors.toMap(MessageDefinitionUtil::generateIdentity,
-                        definition -> buildMessageDefinition(definition, messageDefinitionTemplate)));
+                .sorted()
+                .forEach(definition -> context.messageDefinition(
+                        MessageDefinitionUtil.generateIdentity(definition),
+                        buildMessageDefinition(definition, messageDefinitionTemplate))
+                );
 
         // 模板对象，减少FieldDefinition对象创建，节省内存开销
         Map<String, List<FieldDefinition>> fieldDefinitionsTemplate = sources.stream()
@@ -55,16 +61,14 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                             return list;
                         }));
 
-        Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = sources.stream()
+        // context 设置 List<FieldDefinition>
+        sources.stream()
                 .flatMap(source -> mapping.get(source).stream().map(definition -> new Wrapper(definition, source)))
                 .filter(wrapper -> !isTemplate(wrapper.definition))
-                .collect(Collectors.toMap(
-                        wrapper -> wrapper.definition,
-                        wrapper -> buildFieldDefinitions(wrapper.definition, wrapper.source, fieldDefinitionsTemplate)));
-
-        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        context.setMessageDefinitionMap(messageDefinitionMap);
-        context.setFieldDefinitionsMap(fieldDefinitionsMap);
+                .sorted()
+                .forEach(wrapper -> context.fieldDefinitions(
+                        wrapper.definition,
+                        buildFieldDefinitions(wrapper.definition, wrapper.source, fieldDefinitionsTemplate)));
     }
 
     @Override
@@ -136,9 +140,9 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      */
     private String buildTemplateKey(MessageDefinition definition) {
         return Stream.of(definition.getType().name(),
-                        definition.getGroup(),
-                        definition.getKind().name(),
-                        definition.getDomain())
+                definition.getGroup(),
+                definition.getKind().name(),
+                definition.getDomain())
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.joining(":"));
     }
@@ -216,7 +220,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
     /**
      * source & {@link MessageDefinition} container
      */
-    private class Wrapper {
+    private class Wrapper implements Comparable<Wrapper> {
 
         private final MessageDefinition definition;
         private final T source;
@@ -224,6 +228,11 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         public Wrapper(MessageDefinition definition, T source) {
             this.definition = definition;
             this.source = source;
+        }
+
+        @Override
+        public int compareTo(Wrapper o) {
+            return this.definition.compareTo(o.definition);
         }
     }
 

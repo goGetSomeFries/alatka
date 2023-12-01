@@ -34,10 +34,10 @@ public class MessageDefinitionUtil {
      */
     public static String generateIdentity(MessageDefinition definition) {
         return Stream.of(definition.getType().name(),
-                        definition.getGroup(),
-                        definition.getCode(),
-                        definition.getKind().name(),
-                        definition.getDomain())
+                definition.getGroup(),
+                definition.getCode(),
+                definition.getKind().name(),
+                definition.getDomain())
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.joining(":"));
     }

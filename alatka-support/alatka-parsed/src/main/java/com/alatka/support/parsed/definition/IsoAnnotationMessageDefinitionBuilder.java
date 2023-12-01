@@ -2,9 +2,16 @@ package com.alatka.support.parsed.definition;
 
 import com.alatka.support.parsed.annotation.IsoFieldMeta;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.context.MessageDefinitionUtil;
 
 import java.lang.reflect.Field;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * 8583注解报文定义解析器
@@ -36,6 +43,20 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
         fieldDefinition.setDomainNo(annotation.domainNo());
         fieldDefinition.setMaxLength(fieldDefinition.getFixed() && annotation.maxLength() == -1 ?
                 fieldDefinition.getLength() : annotation.maxLength());
+        fieldDefinition.setExistSubDomain(annotation.existSubDomain());
+        if (fieldDefinition.getExistSubDomain()) {
+            MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+            Class[] classes = annotation.subDomain();
+            Map<String, MessageDefinition> map = Stream.of(classes)
+                    .map(MessageDefinitionUtil::generateIdentity)
+                    .map(context::messageDefinition)
+                    .collect(Collectors.toMap(d -> {
+                        String domain = d.getDomain();
+                        return domain.indexOf(".") == -1 ? "" : domain.substring(domain.indexOf("."));
+                    }, Function.identity()));
+            fieldDefinition.setSubFieldMessageDefinitionMap(map);
+        }
+        fieldDefinition.setTag(annotation.tag());
         return fieldDefinition;
     }
 }

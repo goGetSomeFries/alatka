@@ -1,13 +1,19 @@
 package com.alatka.support.parsed.context;
 
+import java.util.Map;
 import java.util.Objects;
 
 /**
  * 8583报文域定义类
+ *
+ * @author ybliu
  */
 public class IsoFieldDefinition extends FieldDefinition {
 
     private Integer maxLength;
+    private Boolean existSubDomain = Boolean.FALSE;
+    private Map<String, MessageDefinition> subFieldMessageDefinitionMap;
+    private String tag;
 
     /**
      * {@link IsoFieldDefinition#getFixed()} = true：字段字节长度<br>
@@ -30,6 +36,34 @@ public class IsoFieldDefinition extends FieldDefinition {
     public void setMaxLength(Integer maxLength) {
         this.maxLength = maxLength;
     }
+
+    public Boolean getExistSubDomain() {
+        return existSubDomain;
+    }
+
+    public void setExistSubDomain(Boolean existSubDomain) {
+        this.existSubDomain = existSubDomain;
+    }
+
+    public Map<String, MessageDefinition> getSubFieldMessageDefinitionMap() {
+        return subFieldMessageDefinitionMap;
+    }
+
+    public void setSubFieldMessageDefinitionMap(Map<String, MessageDefinition> subFieldMessageDefinitionMap) {
+        this.subFieldMessageDefinitionMap = subFieldMessageDefinitionMap;
+    }
+
+    /**
+     * 标签
+     */
+    public String getTag() {
+        return tag;
+    }
+
+    public void setTag(String tag) {
+        this.tag = tag;
+    }
+
 
     @Override
     public String toString() {

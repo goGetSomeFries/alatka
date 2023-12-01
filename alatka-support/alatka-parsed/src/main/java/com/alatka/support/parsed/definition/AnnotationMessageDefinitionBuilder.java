@@ -3,6 +3,7 @@ package com.alatka.support.parsed.definition;
 import com.alatka.support.parsed.annotation.MessageMeta;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.context.MessageDefinitionUtil;
 import com.alatka.support.parsed.holder.MessageHolder;
 import org.reflections.Reflections;
@@ -71,11 +72,15 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         definition.setGroup(annotation.group());
         definition.setCode(annotation.code());
         definition.setKind(annotation.kind());
-        definition.setHeader(annotation.header() == Class.class ?
-                null : MessageDefinitionUtil.parsingIdentity(annotation.header()));
+        definition.setDomain(annotation.domain());
         definition.setHolder(annotation.customize() ? MessageHolder.class : source);
         definition.setCharset(annotation.charset());
         definition.setRemark(annotation.remark());
+        if (annotation.header() != Class.class) {
+            String key = MessageDefinitionUtil.generateIdentity(annotation.header());
+            MessageDefinition header = MessageDefinitionContext.getInstance().messageDefinition(key);
+            definition.setHeader(header);
+        }
         return Collections.singletonList(definition);
     }
 

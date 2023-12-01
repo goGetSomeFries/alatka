@@ -8,7 +8,7 @@ import java.util.Objects;
  *
  * @author ybliu
  */
-public class MessageDefinition {
+public class MessageDefinition implements Comparable<MessageDefinition> {
 
     private Type type;
     private String group;
@@ -25,7 +25,8 @@ public class MessageDefinition {
     }
 
     public enum Kind {
-        header, payload, request, response, subPayload, page, none
+        header, subPayload, page,
+        payload, request, response, none
     }
 
     public Type getType() {
@@ -98,6 +99,25 @@ public class MessageDefinition {
 
     public void setRemark(String remark) {
         this.remark = remark;
+    }
+
+    public MessageDefinition copy() {
+        MessageDefinition definition = new MessageDefinition();
+        definition.setType(this.type);
+        definition.setGroup(this.group);
+        definition.setCode(this.code);
+        definition.setKind(this.kind);
+        definition.setDomain(this.domain);
+        return definition;
+    }
+
+    @Override
+    public int compareTo(MessageDefinition definition) {
+        int typeOrder = this.type.compareTo(definition.type);
+        int groupOrder = this.group.compareTo(definition.group);
+        int codeOrder = this.code.compareTo(definition.group);
+        int kindOrder = this.kind.compareTo(definition.kind);
+        return typeOrder != 0 ? typeOrder : groupOrder != 0 ? groupOrder : codeOrder != 0 ? codeOrder : kindOrder;
     }
 
     @Override

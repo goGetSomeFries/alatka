@@ -21,4 +21,7 @@ public class CupsTest {
 
     @IsoFieldMeta(index = 0, domainNo = 1, fixed = true, length = 16, remark = "位图", domainType = FieldDefinition.DomainType.BINARY)
     private Map<Integer, Boolean> bitmap;
+
+    @IsoFieldMeta(index = 0, domainNo = 55, fixed = true, length = 16, remark = "位图", existSubDomain = true, subDomain = {F63TK.class, F63SM.class})
+    private F63 test;
 }

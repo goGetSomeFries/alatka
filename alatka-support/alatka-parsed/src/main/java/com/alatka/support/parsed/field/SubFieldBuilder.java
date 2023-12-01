@@ -2,6 +2,7 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.MessageBuilder;
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 
 /**
@@ -15,6 +16,8 @@ public class SubFieldBuilder<T> extends AbstractFieldBuilder<T> {
 
     @Override
     protected T toObjectWithNone(byte[] bytes, FieldDefinition fieldDefinition) {
+        IsoFieldDefinition definition = (IsoFieldDefinition) fieldDefinition;
+        definition.getSubFieldMessageDefinitionMap();
         MessageDefinition messageDefinition = null;
         return MessageBuilder.unpackSub(bytes, messageDefinition);
     }
@@ -32,6 +35,7 @@ public class SubFieldBuilder<T> extends AbstractFieldBuilder<T> {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return false;
+        return messageDefinition.getType() == MessageDefinition.Type.iso
+                && ((IsoFieldDefinition) definition).getExistSubDomain();
     }
 }

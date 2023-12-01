@@ -59,7 +59,6 @@ public abstract class AbstractFieldBuilder<T> implements FieldBuilder {
         return null;
     }
 
-
     @Override
     public byte[] serialize(Object instance, FieldDefinition fieldDefinition) {
         // 1.获取instance属性值

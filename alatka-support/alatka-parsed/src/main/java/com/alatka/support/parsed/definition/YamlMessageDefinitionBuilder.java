@@ -2,6 +2,8 @@ package com.alatka.support.parsed.definition;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.context.MessageDefinitionUtil;
 import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.util.ClassUtil;
 import com.alatka.support.parsed.util.FileUtil;
@@ -12,7 +14,6 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -41,14 +42,13 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         List<Map<String, Object>> list;
         if (kind == MessageDefinition.Kind.subPayload) {
             Map<String, Object> subPayload = (Map<String, Object>) message.get(kind.name());
-            // TODO
             list = (List<Map<String, Object>>) subPayload.get(definition.getDomain());
         } else {
             list = (List<Map<String, Object>>) message.get(kind.name());
         }
 
         return list.stream()
-                .map(map -> JsonUtil.mapToObject(map, fieldDefinitionClass(kind)))
+                .map(map -> JsonUtil.mapToObject(map, fieldDefinitionClass()))
                 .map(entity -> (S) entity)
                 .peek(fieldDefinition -> this.postBuildFieldDefinition(definition, fieldDefinition))
                 .collect(Collectors.toList());
@@ -58,7 +58,6 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
     protected List<MessageDefinition> buildMessageDefinitions(Path source) {
         String[] array = source.getFileName().toString().split("\\.");
         Map<String, Object> yaml = YamlUtil.getMap(source.toFile(), YAML_ROOT_NAME, Object.class);
-        AtomicReference<MessageDefinition> header = new AtomicReference<>();
 
         return Arrays.stream(MessageDefinition.Kind.values())
                 .filter(kind -> yaml.containsKey("message"))
@@ -73,13 +72,18 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
                     }
                     return Stream.of(buildMessageDefinition(array, kind, null, yaml));
                 }).peek(definition -> {
-                    if (definition.getKind() == MessageDefinition.Kind.header) {
-                        header.set(definition);
-                    }
                     if (definition.getKind() == MessageDefinition.Kind.payload ||
                             definition.getKind() == MessageDefinition.Kind.request ||
                             definition.getKind() == MessageDefinition.Kind.response) {
-                        definition.setHeader(header.get());
+
+                        MessageDefinition headerKey = new MessageDefinition();
+                        headerKey.setType(definition.getType());
+                        headerKey.setGroup(definition.getGroup());
+                        headerKey.setCode(definition.getCode());
+                        headerKey.setKind(MessageDefinition.Kind.header);
+                        MessageDefinition header = MessageDefinitionContext.getInstance()
+                                .messageDefinition(MessageDefinitionUtil.generateIdentity(headerKey));
+                        definition.setHeader(header);
                     }
                 }).collect(Collectors.toList());
     }
@@ -121,7 +125,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
      * @param <S> {@link FieldDefinition}
      * @return {@link FieldDefinition} type
      */
-    protected abstract <S extends FieldDefinition> Class<S> fieldDefinitionClass(MessageDefinition.Kind kind);
+    protected abstract <S extends FieldDefinition> Class<S> fieldDefinitionClass();
 
     /**
      * yaml配置文件后缀

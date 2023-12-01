@@ -25,7 +25,13 @@ public @interface IsoFieldMeta {
 
     int maxLength() default -1;
 
+    boolean existSubDomain() default false;
+
+    Class[] subDomain() default {};
+
     FieldDefinition.DomainType domainType() default FieldDefinition.DomainType.ASCII;
+
+    String tag() default "";
 
     String remark() default "";
 
