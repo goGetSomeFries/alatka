@@ -21,6 +21,10 @@ public class FieldBuilderFactory {
 
     private FieldBuilderFactory() {
         list = Arrays.asList(
+                // subdomain
+                new SubdomainType1FieldBuilder<>(),
+                new SubdomainType2FieldBuilder(),
+                new SubdomainType3FieldBuilder(),
                 // datetime
                 new LocalDateTimeFieldBuilder(),
                 new LocalDateFieldBuilder(),

@@ -40,6 +40,10 @@ public class BytesUtil {
         return toBytes(s);
     }
 
+    public static int toInt(byte[] bytes) {
+        return Integer.parseInt(BytesUtil.toString(bytes), 2);
+    }
+
     private static String padding(String str) {
         int count = str.length() % 8;
         return count == 0 ? str :

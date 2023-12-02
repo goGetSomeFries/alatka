@@ -162,6 +162,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         }
         if (definition.getFieldType() == null) {
             FieldDefinition.FieldType fieldType = null;
+            // TODO
             if (this.isNumberType(definition.getClazz())) {
                 fieldType = FieldDefinition.FieldType.NUMBER;
             } else if (String.class == definition.getClazz()) {

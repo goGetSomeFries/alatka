@@ -12,9 +12,9 @@ import java.util.stream.Collectors;
  */
 public class MessageDefinitionContext {
 
-    private Map<String, MessageDefinition> messageDefinitionMap = new HashMap<>();
+    private final Map<String, MessageDefinition> messageDefinitionMap = new HashMap<>();
 
-    private Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = new HashMap<>();
+    private final Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = new HashMap<>();
 
     private MessageDefinitionContext() {
     }
@@ -48,7 +48,7 @@ public class MessageDefinitionContext {
     }
 
     public List<FieldDefinition> fieldDefinitions(String key) {
-        MessageDefinition definition = MessageDefinitionUtil.parsingIdentity(key);
+        MessageDefinition definition = this.messageDefinition(key);
         return fieldDefinitionsMap.get(definition);
     }
 

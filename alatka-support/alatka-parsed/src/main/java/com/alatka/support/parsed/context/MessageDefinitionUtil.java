@@ -34,30 +34,12 @@ public class MessageDefinitionUtil {
      */
     public static String generateIdentity(MessageDefinition definition) {
         return Stream.of(definition.getType().name(),
-                definition.getGroup(),
-                definition.getCode(),
-                definition.getKind().name(),
-                definition.getDomain())
+                        definition.getGroup(),
+                        definition.getCode(),
+                        definition.getKind().name(),
+                        definition.getDomain())
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.joining(":"));
-    }
-
-    public static MessageDefinition parsingIdentity(Class<?> clazz) {
-        String identity = generateIdentity(clazz);
-        return parsingIdentity(identity);
-    }
-
-    public static MessageDefinition parsingIdentity(String identity) {
-        String[] array = identity.split(":");
-        MessageDefinition definition = new MessageDefinition();
-        definition.setType(MessageDefinition.Type.valueOf(array[0]));
-        definition.setGroup(array[1]);
-        definition.setCode(array[2]);
-        definition.setKind(MessageDefinition.Kind.valueOf(array[3]));
-        if (array.length == 5) {
-            definition.setDomain(array[4]);
-        }
-        return definition;
     }
 
 }

@@ -10,9 +10,11 @@ import java.util.Objects;
  */
 public class IsoFieldDefinition extends FieldDefinition {
 
+    public static final String SUBFIELD_KEY_DEFAULT = "default";
+
     private Integer maxLength;
-    private Boolean existSubDomain = Boolean.FALSE;
-    private Map<String, MessageDefinition> subFieldMessageDefinitionMap;
+    private Boolean existSubdomain = Boolean.FALSE;
+    private Map<String, MessageDefinition> subdomainMap;
     private String tag;
 
     /**
@@ -37,20 +39,20 @@ public class IsoFieldDefinition extends FieldDefinition {
         this.maxLength = maxLength;
     }
 
-    public Boolean getExistSubDomain() {
-        return existSubDomain;
+    public Boolean getExistSubdomain() {
+        return existSubdomain;
     }
 
-    public void setExistSubDomain(Boolean existSubDomain) {
-        this.existSubDomain = existSubDomain;
+    public void setExistSubdomain(Boolean existSubdomain) {
+        this.existSubdomain = existSubdomain;
     }
 
-    public Map<String, MessageDefinition> getSubFieldMessageDefinitionMap() {
-        return subFieldMessageDefinitionMap;
+    public Map<String, MessageDefinition> getSubdomainMap() {
+        return subdomainMap;
     }
 
-    public void setSubFieldMessageDefinitionMap(Map<String, MessageDefinition> subFieldMessageDefinitionMap) {
-        this.subFieldMessageDefinitionMap = subFieldMessageDefinitionMap;
+    public void setSubdomainMap(Map<String, MessageDefinition> subdomainMap) {
+        this.subdomainMap = subdomainMap;
     }
 
     /**

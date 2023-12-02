@@ -7,10 +7,10 @@ import com.alatka.support.parsed.holder.MessageHolderUtil;
 import com.alatka.support.parsed.util.BytesUtil;
 import com.alatka.support.parsed.util.ClassUtil;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * 报文打包/解包器
@@ -23,18 +23,19 @@ public class MessageBuilder {
         return pack(instance, MessageDefinitionUtil.generateIdentity(clazz));
     }
 
-    public static <T> byte[] pack(T instance, MessageDefinition definition) {
-        return pack(instance, MessageDefinitionUtil.generateIdentity(definition));
-    }
-
     public static byte[] pack(Object instance, String key) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        MessageDefinition messageDefinition = context.messageDefinition(key);
+        MessageDefinition definition = context.messageDefinition(key);
+        return pack(instance, definition);
+    }
 
-        return context.fieldDefinitions(messageDefinition).stream()
+    public static <T> byte[] pack(T instance, MessageDefinition definition) {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        List<FieldDefinition> fieldDefinitions = context.fieldDefinitions(definition);
+
+        return fieldDefinitions.stream()
                 .map(fieldDefinition -> {
-                    FieldBuilder fieldBuilder =
-                            FieldBuilderFactory.getInstance(instance, messageDefinition, fieldDefinition);
+                    FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, definition, fieldDefinition);
                     return fieldBuilder.serialize(instance, fieldDefinition);
                 }).reduce(new byte[0], BytesUtil::concat);
     }
@@ -43,44 +44,62 @@ public class MessageBuilder {
         return unpack(bytes, MessageDefinitionUtil.generateIdentity(clazz));
     }
 
-    public static <T> T unpack(byte[] bytes, MessageDefinition definition) {
-        return unpack(bytes, MessageDefinitionUtil.generateIdentity(definition));
-    }
-
     public static <T> T unpack(byte[] bytes, String key) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        MessageDefinition messageDefinition = context.messageDefinition(key);
-        Object instance = ClassUtil.newInstance(messageDefinition.getHolder());
+        MessageDefinition definition = context.messageDefinition(key);
+        return unpack(bytes, definition);
+    }
+
+    public static <T> T unpack(byte[] bytes, MessageDefinition definition) {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        // TODO header payload request response subPayload... holder
+        Object instance = ClassUtil.newInstance(definition.getHolder());
         AtomicInteger counter = new AtomicInteger(0);
 
         Map<Integer, Boolean> bitmap = new HashMap<>(0);
-        context.fieldDefinitions(messageDefinition).stream()
-                .filter(fieldDefinition -> filter(bitmap, messageDefinition, fieldDefinition, instance))
+        List<FieldDefinition> fieldDefinitions = context.fieldDefinitions(definition);
+        fieldDefinitions.stream()
+                .filter(fieldDefinition -> filter(bitmap, definition, fieldDefinition, instance))
                 .forEach(fieldDefinition -> {
-                    FieldBuilder fieldBuilder =
-                            FieldBuilderFactory.getInstance(instance, messageDefinition, fieldDefinition);
+                    FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, definition, fieldDefinition);
                     fieldBuilder.deserialize(bytes, fieldDefinition, instance, counter);
                 });
         return (T) instance;
     }
 
-    public static <T> T unpackSub(byte[] bytes, MessageDefinition definition) {
-        return unpackSub(bytes, MessageDefinitionUtil.generateIdentity(definition));
-    }
-
-    public static <T> T unpackSub(byte[] bytes, String key) {
+    public static <T> T unpackTVL(byte[] bytes, MessageDefinition definition) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        MessageDefinition messageDefinition = context.messageDefinition(key);
-        Object instance = ClassUtil.newInstance(messageDefinition.getHolder());
+        Map<String, IsoFieldDefinition> tagMap = context.fieldDefinitions(definition).stream()
+                .map(s -> (IsoFieldDefinition) s)
+                .collect(Collectors.toMap(IsoFieldDefinition::getTag, Function.identity()));
+
+        Object instance = ClassUtil.newInstance(definition.getHolder());
         AtomicInteger counter = new AtomicInteger(0);
-        List<IsoFieldDefinition> list = null;
-        list.stream().forEach(fieldDefinition -> {
-            FieldBuilder fieldBuilder =
-                    FieldBuilderFactory.getInstance(instance, messageDefinition, fieldDefinition);
+        List<IsoFieldDefinition> fieldDefinitions = rebuildFieldDefinitions(bytes, tagMap);
+        fieldDefinitions.forEach(fieldDefinition -> {
+            FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, definition, fieldDefinition);
             fieldBuilder.deserialize(bytes, fieldDefinition, instance, counter);
         });
         return (T) instance;
+    }
 
+    private static List<IsoFieldDefinition> rebuildFieldDefinitions(byte[] bytes, Map<String, IsoFieldDefinition> tagMap) {
+        List<String> list = new ArrayList<>();
+        AtomicInteger counter = new AtomicInteger(0);
+        while (counter.get() < bytes.length) {
+            int tagLength = (bytes[counter.get()] & 0xF) == 0xF ? 2 : 1;
+            byte[] tagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(tagLength));
+            String tag = Integer.toHexString(Integer.parseInt(BytesUtil.toString(tagBytes), 2));
+            list.add(tag);
+
+            byte[] flagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.get() + 1);
+            int lenLength = (flagBytes[0] & 128) == 0 ? 1 : (flagBytes[0] & 127) + 1;
+
+            int valueLength = BytesUtil.toInt(Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(lenLength)));
+            counter.addAndGet(valueLength);
+        }
+
+        return list.stream().filter(tagMap::containsKey).map(tagMap::get).collect(Collectors.toList());
     }
 
     private static boolean filter(Map<Integer, Boolean> bitmap,

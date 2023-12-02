@@ -33,7 +33,7 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
         if (definition.getFixed() && definition.getMaxLength() == null) {
             definition.setMaxLength(definition.getLength());
         }
-        if (definition.getExistSubDomain()) {
+        if (definition.getExistSubdomain()) {
             MessageDefinition condition = messageDefinition.copy();
             condition.setKind(MessageDefinition.Kind.subPayload);
             condition.setDomain("F" + definition.getDomainNo());
@@ -41,9 +41,9 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
             Map<String, MessageDefinition> map =
                     list.stream().collect(Collectors.toMap(d -> {
                         String domain = d.getDomain();
-                        return domain.indexOf(".") == -1 ? "" : domain.substring(domain.indexOf("."));
+                        return domain.contains(".") ? domain.substring(domain.indexOf(".")) : IsoFieldDefinition.SUBFIELD_KEY_DEFAULT;
                     }, Function.identity()));
-            definition.setSubFieldMessageDefinitionMap(map);
+            definition.setSubdomainMap(map);
         }
     }
 

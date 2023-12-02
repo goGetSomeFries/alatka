@@ -13,22 +13,24 @@ import java.util.List;
  */
 public class DomainParsedFactory {
 
-    private List<DomainParsed> list;
+    private final List<DomainParsed> list;
 
-    private static DomainParsedFactory FACTORY = new DomainParsedFactory();
+    private static final DomainParsedFactory FACTORY = new DomainParsedFactory();
 
     private DomainParsedFactory() {
         list = Arrays.asList(
-                new FixedDomainParsed(),
                 new UnfixedDomainParsed(),
-                new TLV1DomainParsed(),
+                new LVDomainParsed(),
+                new TLVDomainParsed(),
+                new FixedDomainParsed(),
                 new PageDomainParsed()
         );
     }
 
-    public static <T extends FieldDefinition> DomainParsed<T>
-    getInstance(Object instance, MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
-        DomainParsed domainParsed = FACTORY.list.stream()
+    public static <T extends FieldDefinition> DomainParsed<T> getInstance(Object instance,
+                                                                          MessageDefinition messageDefinition,
+                                                                          FieldDefinition fieldDefinition) {
+        DomainParsed<T> domainParsed = FACTORY.list.stream()
                 .peek(parsed -> parsed.setMessageDefinition(messageDefinition))
                 .filter(parsed -> parsed.matched(fieldDefinition))
                 .max(Comparator.comparingInt(DomainParsed::getOrder))

@@ -16,7 +16,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 public interface DomainParsed<T extends FieldDefinition> {
 
     /**
-     * 报文域类型解析器优先级；数值越大，优先级越高
+     * 报文域类型解析器优先级；数值越大，优先级越高<br>
+     * 0~100 -> 8583<br>
+     * 100~  -> fixed
      *
      * @return 优先级数值
      */
@@ -28,7 +30,7 @@ public interface DomainParsed<T extends FieldDefinition> {
      * @param fieldDefinition {@link FieldDefinition}
      * @return 是否匹配
      */
-    boolean matched(FieldDefinition fieldDefinition);
+    boolean matched(T fieldDefinition);
 
     /**
      * 打包
