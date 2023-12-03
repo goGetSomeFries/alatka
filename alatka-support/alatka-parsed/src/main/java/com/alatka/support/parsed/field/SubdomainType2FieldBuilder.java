@@ -28,7 +28,6 @@ public class SubdomainType2FieldBuilder extends SubdomainFieldBuilder<Map<String
         return value.entrySet().stream()
                 .map(entry -> {
                     byte[] usageBytes = entry.getKey().getBytes();
-                    // TODO TLV pack
                     byte[] valueBytes = MessageBuilder.pack(entry.getValue(), map.get(entry.getKey()));
                     byte[] lenBytes = String.format("%" + USAGE_LEN_LENGTH + "0d", valueBytes.length).getBytes();
                     return BytesUtil.concat(usageBytes, lenBytes, valueBytes);

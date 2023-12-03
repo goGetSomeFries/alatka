@@ -17,10 +17,10 @@ import java.util.Map;
  */
 public class SubdomainType4FieldBuilder extends SubdomainFieldBuilder<Object> {
 
-
     @Override
     protected byte[] pack(Object value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> map) {
-        return null;
+        MessageDefinition definition = map.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
+        return MessageBuilder.pack(value, definition);
     }
 
     @Override

@@ -9,24 +9,21 @@ import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * length-usageFlag-value域解析器
+ * LV（length-value）域解析器
  *
  * @author ybliu
- * @see AbstractDomainParsed
- * @see DomainParsed
+ * @see com.alatka.support.parsed.domain.AbstractDomainParsed
+ * @see com.alatka.support.parsed.domain.DomainParsed
  */
-public class SubDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
-
-    private DomainParsed<IsoFieldDefinition> domainParsed = new UnfixedDomainParsed();
+public class LVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public int getOrder() {
-        return 80;
+        return 90;
     }
 
     @Override
-    public boolean matched(FieldDefinition fieldDefinition) {
-        // TODO
+    public boolean matched(IsoFieldDefinition fieldDefinition) {
         return !fieldDefinition.getFixed() && MessageDefinition.Type.iso == messageDefinition.getType();
     }
 
@@ -39,8 +36,12 @@ public class SubDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public byte[] unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
-        byte[] result = this.domainParsed.unpack(bytes, fieldDefinition, counter);
-        String usageFlag = new String(Arrays.copyOfRange(result, 0, 2));
-        return result;
+        Integer length = fieldDefinition.getLength();
+        byte[] lengthBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
+        byte[] valueBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(Integer.parseInt(new String(lengthBytes))));
+        if (valueBytes.length > fieldDefinition.getMaxLength()) {
+            throw new RuntimeException("fieldDefinition: " + fieldDefinition + ", actually length: " + valueBytes.length);
+        }
+        return valueBytes;
     }
 }

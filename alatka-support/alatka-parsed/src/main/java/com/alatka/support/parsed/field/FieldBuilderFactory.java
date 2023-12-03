@@ -25,6 +25,7 @@ public class FieldBuilderFactory {
                 new SubdomainType1FieldBuilder<>(),
                 new SubdomainType2FieldBuilder(),
                 new SubdomainType3FieldBuilder(),
+                new SubdomainType4FieldBuilder(),
                 // datetime
                 new LocalDateTimeFieldBuilder(),
                 new LocalDateFieldBuilder(),

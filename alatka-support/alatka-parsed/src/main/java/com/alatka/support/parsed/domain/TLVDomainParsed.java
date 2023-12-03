@@ -28,9 +28,12 @@ public class TLVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public byte[] pack(byte[] bytes, IsoFieldDefinition fieldDefinition) {
-        byte[] valueBytes = bytes;
-        int length = valueBytes.length;
-        return null;
+        byte[] tagBytes = BytesUtil.toBytes(Integer.parseInt(fieldDefinition.getTag(), 16));
+        int valueLength = bytes.length;
+        byte[] tempLenBytes = BytesUtil.toBytes(valueLength);
+        byte[] lenBytes = valueLength < 128 ? tempLenBytes :
+                BytesUtil.concat(new byte[]{(byte) (tempLenBytes.length | 128)}, tempLenBytes);
+        return BytesUtil.concat(tagBytes, lenBytes, bytes);
     }
 
     @Override
