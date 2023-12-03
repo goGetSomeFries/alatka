@@ -30,7 +30,7 @@ public interface DomainParsed<T extends FieldDefinition> {
      * @param fieldDefinition {@link FieldDefinition}
      * @return 是否匹配
      */
-    boolean matched(T fieldDefinition);
+    boolean matched(FieldDefinition fieldDefinition);
 
     /**
      * 打包

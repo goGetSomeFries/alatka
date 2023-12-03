@@ -9,20 +9,8 @@ import java.util.Objects;
  */
 public class FixedFieldDefinition extends FieldDefinition {
 
-    private Integer offset;
     private String pageSizeName;
     private MessageDefinition pageMessageDefinition;
-
-    /**
-     * 偏移量
-     */
-    public Integer getOffset() {
-        return offset;
-    }
-
-    public void setOffset(Integer offset) {
-        this.offset = offset;
-    }
 
     /**
      * 分页记录数字段名称

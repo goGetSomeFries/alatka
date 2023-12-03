@@ -4,11 +4,9 @@ import com.alatka.support.parsed.annotation.FixedFieldMeta;
 import com.alatka.support.parsed.context.FixedFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
-import com.alatka.support.parsed.context.MessageDefinitionUtil;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.ParameterizedType;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * 固定格式注解报文定义解析器
@@ -24,10 +22,11 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
     }
 
     @Override
-    protected FixedFieldDefinition buildFieldDefinition(Field field, AtomicInteger counter) {
+    protected FixedFieldDefinition buildFieldDefinition(Field field) {
         FixedFieldDefinition fieldDefinition = new FixedFieldDefinition();
         FixedFieldMeta annotation = field.getAnnotation(FixedFieldMeta.class);
         fieldDefinition.setIndex(annotation.index());
+        fieldDefinition.setDomainNo(annotation.index());
         fieldDefinition.setName(annotation.name());
         fieldDefinition.setOriginClass(field.getType());
         fieldDefinition.setPattern(annotation.pattern());
@@ -37,18 +36,11 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
         fieldDefinition.setStatus(annotation.status());
         fieldDefinition.setDomainType(annotation.domainType());
 
-        fieldDefinition.setOffset(annotation.offset());
-        if (fieldDefinition.getOffset() == -1) {
-            fieldDefinition.setOffset(counter.getAndAdd(fieldDefinition.getLength()));
-        } else {
-            counter.set(fieldDefinition.getOffset() + fieldDefinition.getLength());
-        }
         fieldDefinition.setPageSizeName(annotation.pageSizeName());
 
         if (!fieldDefinition.getFixed()) {
             Class<?> pageClass = this.getGenericType(field);
-            MessageDefinition definition = MessageDefinitionContext.getInstance()
-                    .messageDefinition(MessageDefinitionUtil.generateIdentity(pageClass));
+            MessageDefinition definition = MessageDefinitionContext.getInstance().messageDefinition(pageClass);
             fieldDefinition.setPageMessageDefinition(definition);
         }
         return fieldDefinition;

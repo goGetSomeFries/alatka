@@ -23,7 +23,7 @@ public class LVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     }
 
     @Override
-    public boolean matched(IsoFieldDefinition fieldDefinition) {
+    public boolean matched(FieldDefinition fieldDefinition) {
         return !fieldDefinition.getFixed() && MessageDefinition.Type.iso == messageDefinition.getType();
     }
 

@@ -2,8 +2,6 @@ package com.alatka.support.parsed.definition;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
-import com.alatka.support.parsed.context.MessageDefinitionContext;
-import com.alatka.support.parsed.context.MessageDefinitionUtil;
 import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.util.ClassUtil;
 import com.alatka.support.parsed.util.FileUtil;
@@ -14,6 +12,7 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -36,15 +35,15 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
     @Override
     protected <S extends FieldDefinition> List<S> buildFieldDefinitions(MessageDefinition definition, Path source) {
         Map<String, Object> yaml = YamlUtil.getMap(source.toFile(), YAML_ROOT_NAME, Object.class);
-        Map<String, Object> message = (Map<String, Object>) yaml.get("message");
+        Map<String, Object> message = this.getValueWithMap(yaml, "message");
         MessageDefinition.Kind kind = definition.getKind();
 
         List<Map<String, Object>> list;
         if (kind == MessageDefinition.Kind.subPayload) {
-            Map<String, Object> subPayload = (Map<String, Object>) message.get(kind.name());
-            list = (List<Map<String, Object>>) subPayload.get(definition.getDomain());
+            Map<String, Object> subPayload = this.getValueWithMap(message, kind.name());
+            list = this.getValueWithMap(subPayload, definition.getDomain());
         } else {
-            list = (List<Map<String, Object>>) message.get(kind.name());
+            list = this.getValueWithMap(message, kind.name());
         }
 
         return list.stream()
@@ -59,31 +58,28 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         String[] array = source.getFileName().toString().split("\\.");
         Map<String, Object> yaml = YamlUtil.getMap(source.toFile(), YAML_ROOT_NAME, Object.class);
 
+        AtomicReference<MessageDefinition> header = new AtomicReference<>();
+
         return Arrays.stream(MessageDefinition.Kind.values())
                 .filter(kind -> yaml.containsKey("message"))
                 .filter(kind -> {
-                    Map<String, Object> message = (Map<String, Object>) yaml.get("message");
+                    Map<String, Object> message = this.getValueWithMap(yaml, "message");
                     return message.containsKey(kind.name());
                 }).flatMap(kind -> {
                     if (kind == MessageDefinition.Kind.subPayload) {
-                        Map<String, Object> message = (Map<String, Object>) yaml.get("message");
-                        Map<String, Object> subPayload = (Map<String, Object>) message.get(kind.name());
+                        Map<String, Object> message = this.getValueWithMap(yaml, "message");
+                        Map<String, Object> subPayload = this.getValueWithMap(message, kind.name());
                         return subPayload.keySet().stream().map(domain -> buildMessageDefinition(array, kind, domain, yaml));
                     }
                     return Stream.of(buildMessageDefinition(array, kind, null, yaml));
                 }).peek(definition -> {
+                    if (definition.getKind() == MessageDefinition.Kind.header) {
+                        header.set(definition);
+                    }
                     if (definition.getKind() == MessageDefinition.Kind.payload ||
                             definition.getKind() == MessageDefinition.Kind.request ||
                             definition.getKind() == MessageDefinition.Kind.response) {
-
-                        MessageDefinition headerKey = new MessageDefinition();
-                        headerKey.setType(definition.getType());
-                        headerKey.setGroup(definition.getGroup());
-                        headerKey.setCode(definition.getCode());
-                        headerKey.setKind(MessageDefinition.Kind.header);
-                        MessageDefinition header = MessageDefinitionContext.getInstance()
-                                .messageDefinition(MessageDefinitionUtil.generateIdentity(headerKey));
-                        definition.setHeader(header);
+                        definition.setHeader(header.get());
                     }
                 }).collect(Collectors.toList());
     }
@@ -98,12 +94,16 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         definition.setCode(array[1]);
         definition.setKind(kind);
         definition.setDomain(domain);
-        definition.setHolder(yaml.get("holder") == null ?
-                MessageHolder.class : ClassUtil.forName(yaml.get("holder").toString()));
+        Map<String, Object> holder = this.getValueWithMap(yaml, "holder");
+        definition.setHolder(holder == null || this.getValueWithMap(holder, kind.name()) == null ?
+                MessageHolder.class : ClassUtil.forName(this.getValueWithMap(holder, kind.name()).toString()));
         definition.setCharset(yaml.get("charset") == null ? "GBK" : yaml.get("charset").toString());
         definition.setRemark(yaml.get("remark") == null ? null : yaml.get("remark").toString());
         return definition;
+    }
 
+    private <T> T getValueWithMap(Map<String, Object> map, String key) {
+        return (T) map.get(key);
     }
 
     @Override

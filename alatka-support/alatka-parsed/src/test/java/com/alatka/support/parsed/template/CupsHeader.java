@@ -24,7 +24,7 @@ public class CupsHeader {
     @IsoFieldMeta(index = 4, domainNo = 5, fixed = true, length = 11, remark = "源ID")
     private String sourceId;
     @IsoFieldMeta(index = 5, domainNo = 6, fixed = true, length = 3, remark = "保留使用")
-    private String reserved;
+    private byte[] reserved;
     @IsoFieldMeta(index = 6, domainNo = 7, fixed = true, length = 1, remark = "批次号", domainType = FieldDefinition.DomainType.BINARY)
     private String batchNum;
     @IsoFieldMeta(index = 7, domainNo = 8, fixed = true, length = 8, remark = "交易信息")
@@ -74,11 +74,11 @@ public class CupsHeader {
         this.sourceId = sourceId;
     }
 
-    public String getReserved() {
+    public byte[] getReserved() {
         return reserved;
     }
 
-    public void setReserved(String reserved) {
+    public void setReserved(byte[] reserved) {
         this.reserved = reserved;
     }
 

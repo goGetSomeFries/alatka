@@ -1,5 +1,4 @@
 alatka.parsed:
-  holder: com.alatka.support.parsed.holder.MessageHolder
   charset: GBK
   remark: 银联iso报文测试
   message:

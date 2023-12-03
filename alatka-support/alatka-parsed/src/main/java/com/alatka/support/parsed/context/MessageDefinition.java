@@ -2,6 +2,8 @@ package com.alatka.support.parsed.context;
 
 import java.nio.charset.Charset;
 import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * 报文定义类
@@ -111,18 +113,32 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
         return definition;
     }
 
+    public String identity() {
+        return Stream.of(this.type.name(),
+                        this.group,
+                        this.code,
+                        this.kind.name(),
+                        this.domain)
+                .filter(s -> s != null && !s.isEmpty())
+                .collect(Collectors.joining(":"));
+    }
+
     @Override
     public int compareTo(MessageDefinition definition) {
         int typeOrder = this.type.compareTo(definition.type);
         int groupOrder = this.group.compareTo(definition.group);
-        int codeOrder = this.code.compareTo(definition.group);
+        int codeOrder = this.code.compareTo(definition.code);
         int kindOrder = this.kind.compareTo(definition.kind);
-        return typeOrder != 0 ? typeOrder : groupOrder != 0 ? groupOrder : codeOrder != 0 ? codeOrder : kindOrder;
+        int domainOrder = this.domain.compareTo(definition.domain);
+        return typeOrder != 0 ? typeOrder
+                : groupOrder != 0 ? groupOrder
+                : codeOrder != 0 ? codeOrder
+                : kindOrder != 0 ? kindOrder : domainOrder;
     }
 
     @Override
     public String toString() {
-        return "MessageDefinition{" + MessageDefinitionUtil.generateIdentity(this) + ":" + this.remark + "}";
+        return "MessageDefinition{" + this.identity() + ":" + this.remark + "}";
     }
 
     @Override

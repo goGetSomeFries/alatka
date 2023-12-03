@@ -4,7 +4,6 @@ import com.alatka.support.parsed.annotation.MessageMeta;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
-import com.alatka.support.parsed.context.MessageDefinitionUtil;
 import com.alatka.support.parsed.holder.MessageHolder;
 import org.reflections.Reflections;
 
@@ -34,7 +33,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
 
         AtomicInteger counter = new AtomicInteger(0);
         return list.stream()
-                .map(field -> this.buildFieldDefinition(field, counter))
+                .map(this::buildFieldDefinition)
                 .map(obj -> (S) obj)
                 .sorted(Comparator.comparing(FieldDefinition::getIndex))
                 .collect(Collectors.toList());
@@ -57,38 +56,43 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
     /**
      * 构建{@link FieldDefinition}对象
      *
-     * @param field   {@link Field}
-     * @param counter 报文字节位置计数器
-     * @param <S>     {@link FieldDefinition}
+     * @param <S>   {@link FieldDefinition}
+     * @param field {@link Field}
      * @return {@link FieldDefinition}
      */
-    protected abstract <S extends FieldDefinition> S buildFieldDefinition(Field field, AtomicInteger counter);
+    protected abstract <S extends FieldDefinition> S buildFieldDefinition(Field field);
 
     @Override
     protected List<MessageDefinition> buildMessageDefinitions(Class<?> source) {
-        MessageMeta annotation = source.getAnnotation(MessageMeta.class);
+        MessageDefinition definition = this.buildMessageDefinition(source);
+        return Collections.singletonList(definition);
+    }
+
+    private MessageDefinition buildMessageDefinition(Class<?> clazz) {
+        MessageMeta annotation = clazz.getAnnotation(MessageMeta.class);
         MessageDefinition definition = new MessageDefinition();
         definition.setType(annotation.type());
         definition.setGroup(annotation.group());
         definition.setCode(annotation.code());
         definition.setKind(annotation.kind());
         definition.setDomain(annotation.domain());
-        definition.setHolder(annotation.customize() ? MessageHolder.class : source);
-        definition.setCharset(annotation.charset());
-        definition.setRemark(annotation.remark());
+        definition.setHolder(annotation.customize() ? MessageHolder.class : clazz);
+        definition.setCharset(annotation.charset().isEmpty() ? "GBK" : annotation.charset());
+        definition.setRemark(annotation.remark().isEmpty() ? null : annotation.remark());
         if (annotation.header() != Class.class) {
-            String key = MessageDefinitionUtil.generateIdentity(annotation.header());
-            MessageDefinition header = MessageDefinitionContext.getInstance().messageDefinition(key);
+            MessageDefinition header = MessageDefinitionContext.getInstance().messageDefinition(annotation.header());
             definition.setHeader(header);
         }
-        return Collections.singletonList(definition);
+        return definition;
     }
 
     @Override
     protected List<Class<?>> getSources() {
         Reflections reflections = new Reflections(this.packageName);
         Set<Class<?>> set = reflections.getTypesAnnotatedWith(MessageMeta.class, true);
-        return new ArrayList<>(set);
+        ArrayList<Class<?>> list = new ArrayList<>(set);
+        list.sort(Comparator.comparing(this::buildMessageDefinition));
+        return list;
     }
 
     @Override

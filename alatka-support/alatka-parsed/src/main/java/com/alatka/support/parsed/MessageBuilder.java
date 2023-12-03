@@ -1,6 +1,9 @@
 package com.alatka.support.parsed;
 
-import com.alatka.support.parsed.context.*;
+import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.IsoFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.field.FieldBuilder;
 import com.alatka.support.parsed.field.FieldBuilderFactory;
 import com.alatka.support.parsed.holder.MessageHolderUtil;
@@ -20,7 +23,8 @@ import java.util.stream.Collectors;
 public class MessageBuilder {
 
     public static <T> byte[] pack(T instance, Class<T> clazz) {
-        return pack(instance, MessageDefinitionUtil.generateIdentity(clazz));
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        return pack(instance, context.messageDefinition(clazz));
     }
 
     public static byte[] pack(Object instance, String key) {
@@ -41,7 +45,8 @@ public class MessageBuilder {
     }
 
     public static <T> T unpack(byte[] bytes, Class<T> clazz) {
-        return unpack(bytes, MessageDefinitionUtil.generateIdentity(clazz));
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        return unpack(bytes, context.messageDefinition(clazz));
     }
 
     public static <T> T unpack(byte[] bytes, String key) {

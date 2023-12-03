@@ -9,7 +9,7 @@ import com.alatka.support.parsed.context.MessageDefinition;
         group = "cups",
         code = "test",
         kind = MessageDefinition.Kind.subPayload,
-        domain = "F63.TK",
+        domain = "F63.SM",
         remark = "银联8583 63域")
 public class F63SM implements F63 {
 

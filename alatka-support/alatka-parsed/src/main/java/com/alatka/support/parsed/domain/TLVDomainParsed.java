@@ -1,5 +1,6 @@
 package com.alatka.support.parsed.domain;
 
+import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.util.BytesUtil;
 
@@ -21,7 +22,7 @@ public class TLVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     }
 
     @Override
-    public boolean matched(IsoFieldDefinition fieldDefinition) {
+    public boolean matched(FieldDefinition fieldDefinition) {
         // TODO
         return false;
     }

@@ -44,6 +44,11 @@ public @interface MessageMeta {
     MessageDefinition.Kind kind() default MessageDefinition.Kind.none;
 
     /**
+     * 报文头解析模板
+     */
+    Class<?> header() default Class.class;
+
+    /**
      * true: 使用 {@link MessageHolder} 对象，作为报文解析后的容器<br>
      * false: 使用注解定义类的对象，作为报文解析后的容器
      */
@@ -53,11 +58,6 @@ public @interface MessageMeta {
      * 字符集
      */
     String charset() default "GBK";
-
-    /**
-     * 报文头解析模板
-     */
-    Class<?> header() default Class.class;
 
     /**
      * 备注

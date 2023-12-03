@@ -1,6 +1,9 @@
 package com.alatka.support.parsed.definition;
 
-import com.alatka.support.parsed.context.*;
+import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.FixedFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionContext;
 
 /**
  * 固定格式yaml文件报文定义解析器
@@ -23,13 +26,10 @@ public class FixedYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuil
     protected void postBuildFieldDefinition(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         FixedFieldDefinition definition = (FixedFieldDefinition) fieldDefinition;
         if (!fieldDefinition.getFixed()) {
-            MessageDefinition pageKey = new MessageDefinition();
-            pageKey.setType(messageDefinition.getType());
-            pageKey.setGroup(messageDefinition.getGroup());
-            pageKey.setCode(messageDefinition.getCode());
+            MessageDefinition pageKey = messageDefinition.copy();
             pageKey.setKind(MessageDefinition.Kind.page);
             MessageDefinition pageMessageDefinition = MessageDefinitionContext.getInstance()
-                    .messageDefinition(MessageDefinitionUtil.generateIdentity(pageKey));
+                    .messageDefinition(pageKey);
             definition.setPageMessageDefinition(pageMessageDefinition);
         }
     }

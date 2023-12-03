@@ -1,5 +1,6 @@
 package com.alatka.support.parsed.domain;
 
+import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.FixedFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.holder.MessageHolderAware;
@@ -26,7 +27,7 @@ public class PageDomainParsed extends AbstractDomainParsed<FixedFieldDefinition>
     }
 
     @Override
-    public boolean matched(FixedFieldDefinition fieldDefinition) {
+    public boolean matched(FieldDefinition fieldDefinition) {
         return !fieldDefinition.getFixed()
                 && MessageDefinition.Type.fixed == messageDefinition.getType()
                 && List.class.isAssignableFrom(fieldDefinition.getClazz());
