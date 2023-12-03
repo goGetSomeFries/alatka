@@ -23,6 +23,15 @@ alatka.parsed:
       - { "index": 6, "domainNo": 6, "name": "amtCdhldrBil", "fixed": true, "length": 12,  "remark": "持卡人扣账金额", "clazz": "java.lang.Long" }
       - { "index": 7, "domainNo": 7, "name": "transmsnDateTime", "fixed": true, "length": 10, "remark": "交易传输时间", "clazz": "java.time.LocalDateTime", "pattern": "MMddhhmmss" }
       - { "index": 8, "domainNo": 9, "name": "convRateSettlmt", "fixed": true, "length": 8,  "remark": "清算汇率", "clazz": "java.lang.Integer" }
+      - { "index": 9, "domainNo": 10, "name": "convRateCdhldrBil", "fixed": true, "length": 8,  "remark": "持卡人扣账汇率", clazz": "java.lang.Integer" }
+      - { "index": 10, "domainNo": 11, "name": "sysTraceAuditNum", "fixed": true, "length": 6,  "remark": "系统跟踪号", clazz": "java.lang.Integer" }
+      - { "index": 11, "domainNo": 12, "name": "timeLocalTrans", "fixed": true, "length": 6, "remark": "受卡方所在地时间", "clazz": "java.time.LocalTime", "pattern": "hhmmss" }
+      - { "index": 12, "domainNo": 13, "name": "dateLocalTrans", "fixed": true, "length": 4, "remark": "受卡方所在地日期", "clazz": "java.time.MonthDay", "pattern": "MMdd" }
+
+
+
+
+
       - { "index": 8, "domainNo": 55, "name": "convRateSettlmt", "fixed": false, "length": 3,  "maxLength": 255, "existSubdomain": true, "remark": "基于UICS借贷记标准的IC卡数据域", "clazz": "[B" }
     subPayload:
       F55:

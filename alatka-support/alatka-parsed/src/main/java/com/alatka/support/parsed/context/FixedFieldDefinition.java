@@ -51,14 +51,13 @@ public class FixedFieldDefinition extends FieldDefinition {
         }
         FixedFieldDefinition that = (FixedFieldDefinition) o;
         // TODO
-        return Objects.equals(offset, that.offset)
-                && Objects.equals(pageSizeName, that.pageSizeName)
+        return Objects.equals(pageSizeName, that.pageSizeName)
                 && Objects.equals(pageMessageDefinition, that.pageMessageDefinition);
     }
 
     @Override
     public int hashCode() {
         // TODO
-        return Objects.hash(offset, pageSizeName, pageMessageDefinition);
+        return Objects.hash(pageSizeName, pageMessageDefinition);
     }
 }
