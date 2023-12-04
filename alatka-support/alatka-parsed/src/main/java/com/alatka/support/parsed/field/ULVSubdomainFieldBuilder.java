@@ -18,24 +18,24 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class SubdomainType2FieldBuilder extends SubdomainFieldBuilder<Map<String, Object>> {
+public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, Object>> {
 
     private static final int USAGE_ID_LENGTH = 2;
     private static final int USAGE_LEN_LENGTH = 3;
 
     @Override
-    protected byte[] pack(Map<String, Object> value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> map) {
+    protected byte[] pack(Map<String, Object> value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
         return value.entrySet().stream()
                 .map(entry -> {
                     byte[] usageBytes = entry.getKey().getBytes();
-                    byte[] valueBytes = MessageBuilder.pack(entry.getValue(), map.get(entry.getKey()));
+                    byte[] valueBytes = MessageBuilder.pack(entry.getValue(), usageMap.get(entry.getKey()));
                     byte[] lenBytes = String.format("%" + USAGE_LEN_LENGTH + "0d", valueBytes.length).getBytes();
                     return BytesUtil.concat(usageBytes, lenBytes, valueBytes);
                 }).reduce(new byte[0], BytesUtil::concat);
     }
 
     @Override
-    protected Map<String, Object> unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> map) {
+    protected Map<String, Object> unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
         Map<String, Object> result = new HashMap<>();
         AtomicInteger counter = new AtomicInteger(0);
         while (counter.get() < bytes.length) {
@@ -44,7 +44,7 @@ public class SubdomainType2FieldBuilder extends SubdomainFieldBuilder<Map<String
             byte[] usageValueBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(Integer.parseInt(new String(usageLenBytes))));
 
             String usageId = new String(usageIdBytes);
-            MessageDefinition definition = map.get(usageId);
+            MessageDefinition definition = usageMap.get(usageId);
             // TODO TLV unpack
             Object value = MessageBuilder.unpack(usageValueBytes, definition);
             result.put(usageId, value);
@@ -59,7 +59,7 @@ public class SubdomainType2FieldBuilder extends SubdomainFieldBuilder<Map<String
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        // TODO
-        return super.matched(definition);
+        return super.matched(definition)
+                && ((IsoFieldDefinition) definition).getSubdomainType() == MessageDefinition.DomainType.ULV;
     }
 }

@@ -14,17 +14,17 @@ import java.util.Map;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class SubdomainType1FieldBuilder<T> extends SubdomainFieldBuilder<T> {
+public class DefaultSubdomainFieldBuilder<T> extends SubdomainFieldBuilder<T> {
 
     @Override
-    protected byte[] pack(T value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> map) {
-        MessageDefinition definition = map.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
+    protected byte[] pack(T value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        MessageDefinition definition = usageMap.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
         return MessageBuilder.pack(value, definition);
     }
 
     @Override
-    protected T unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> map) {
-        MessageDefinition definition = map.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
+    protected T unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        MessageDefinition definition = usageMap.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
         return MessageBuilder.unpack(bytes, definition);
     }
 
@@ -35,7 +35,7 @@ public class SubdomainType1FieldBuilder<T> extends SubdomainFieldBuilder<T> {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        // TODO
-        return super.matched(definition);
+        return super.matched(definition)
+                && ((IsoFieldDefinition) definition).getSubdomainType() == MessageDefinition.DomainType.DEFAULT;
     }
 }

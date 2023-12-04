@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.annotation;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.lang.annotation.*;
 
@@ -27,11 +28,11 @@ public @interface IsoFieldMeta {
 
     boolean existSubDomain() default false;
 
+    MessageDefinition.DomainType subdomainType() default MessageDefinition.DomainType.NONE;
+
     Class[] subDomain() default {};
 
     FieldDefinition.DomainType domainType() default FieldDefinition.DomainType.ASCII;
-
-    String tag() default "";
 
     String remark() default "";
 

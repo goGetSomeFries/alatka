@@ -68,7 +68,7 @@ public class FieldDefinition {
     }
 
     /**
-     * 域序号
+     * 域序号/8583子域tag
      */
     public Integer getDomainNo() {
         return domainNo;

@@ -16,7 +16,7 @@ public class FixedDomainParsed extends AbstractDomainParsed<FieldDefinition> {
 
     @Override
     public int getOrder() {
-        return 100;
+        return 0;
     }
 
     @Override

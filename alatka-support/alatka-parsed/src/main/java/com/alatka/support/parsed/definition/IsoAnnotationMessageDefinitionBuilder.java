@@ -48,11 +48,11 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
                     .map(MessageDefinitionContext.getInstance()::messageDefinition)
                     .collect(Collectors.toMap(definition -> {
                         String domain = definition.getDomain();
-                        return domain.contains(".") ? domain.substring(domain.indexOf(".")) : IsoFieldDefinition.SUBFIELD_KEY_DEFAULT;
+                        return domain.contains(".") ? domain.substring(domain.indexOf(".") + 1) : IsoFieldDefinition.SUBFIELD_KEY_DEFAULT;
                     }, Function.identity()));
-            fieldDefinition.setSubdomainMap(map);
+            fieldDefinition.setUsageMap(map);
         }
-        fieldDefinition.setTag(annotation.tag());
+        fieldDefinition.setSubdomainType(annotation.subdomainType());
         return fieldDefinition;
     }
 }

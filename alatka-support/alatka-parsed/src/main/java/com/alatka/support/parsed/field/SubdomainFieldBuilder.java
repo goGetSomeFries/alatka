@@ -15,20 +15,20 @@ import java.util.Map;
  */
 public abstract class SubdomainFieldBuilder<T> extends AbstractFieldBuilder<T> {
 
-    protected abstract byte[] pack(T value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> map);
+    protected abstract byte[] pack(T value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap);
 
-    protected abstract T unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> map);
+    protected abstract T unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap);
 
     @Override
     protected byte[] fromObjectToNone(T value, FieldDefinition fieldDefinition) {
         IsoFieldDefinition definition = (IsoFieldDefinition) fieldDefinition;
-        return this.pack(value, definition, definition.getSubdomainMap());
+        return this.pack(value, definition, definition.getUsageMap());
     }
 
     @Override
     protected T toObjectWithNone(byte[] bytes, FieldDefinition fieldDefinition) {
         IsoFieldDefinition definition = (IsoFieldDefinition) fieldDefinition;
-        return this.unpack(bytes, definition, definition.getSubdomainMap());
+        return this.unpack(bytes, definition, definition.getUsageMap());
     }
 
     @Override

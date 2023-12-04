@@ -19,7 +19,7 @@ public class LVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public int getOrder() {
-        return 90;
+        return 20;
     }
 
     @Override

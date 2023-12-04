@@ -17,6 +17,7 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
     private String code;
     private Kind kind;
     private String domain;
+    private DomainType domainType;
     private MessageDefinition header;
     private Class<?> holder;
     private String charset;
@@ -29,6 +30,10 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
     public enum Kind {
         header, subPayload, page,
         payload, request, response, none
+    }
+
+    public enum DomainType {
+        TLV, ULV, UV, DEFAULT, NONE
     }
 
     public Type getType() {
@@ -69,6 +74,14 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
 
     public void setKind(Kind kind) {
         this.kind = kind;
+    }
+
+    public DomainType getDomainType() {
+        return domainType;
+    }
+
+    public void setDomainType(DomainType domainType) {
+        this.domainType = domainType;
     }
 
     public MessageDefinition getHeader() {
@@ -115,10 +128,10 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
 
     public String identity() {
         return Stream.of(this.type.name(),
-                        this.group,
-                        this.code,
-                        this.kind.name(),
-                        this.domain)
+                this.group,
+                this.code,
+                this.kind.name(),
+                this.domain)
                 .filter(s -> s != null && !s.isEmpty())
                 .collect(Collectors.joining(":"));
     }

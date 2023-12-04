@@ -2,6 +2,7 @@ package com.alatka.support.parsed.domain;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -18,12 +19,14 @@ public class UnfixedDomainParsed extends AbstractDomainParsed<IsoFieldDefinition
 
     @Override
     public int getOrder() {
-        return 60;
+        return 30;
     }
 
     @Override
     public boolean matched(FieldDefinition fieldDefinition) {
-        return !fieldDefinition.getFixed() && fieldDefinition.getLength() == -1;
+        return !fieldDefinition.getFixed()
+                && MessageDefinition.Type.iso == messageDefinition.getType()
+                && fieldDefinition.getLength() == -1;
     }
 
     @Override

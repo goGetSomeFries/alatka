@@ -5,10 +5,7 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 
 import java.time.temporal.Temporal;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -26,30 +23,33 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
     public void build() {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
 
+        List<MessageDefinition> messageDefinitions = new ArrayList<>();
         // MessageDefinition -> source 映射
         Map<MessageDefinition, T> mapping = this.getSources().stream()
                 .flatMap(source -> this.buildMessageDefinitions(source).stream()
                         .peek(this::postBuildMessageDefinition)
                         .map(definition -> new Wrapper(definition, source)))
-//                .filter(wrapper -> !isTemplate(wrapper.definition))
-                .peek(wrapper ->
-                        // context 设置 MessageDefinition
-                        context.messageDefinition(wrapper.definition.identity(), wrapper.definition)
+                .peek(wrapper -> messageDefinitions.add(wrapper.definition))
+                .peek(wrapper -> {
+                            if (!this.isTemplate(wrapper.definition)) {
+                                // context 设置 MessageDefinition
+                                context.messageDefinition(wrapper.definition.identity(), wrapper.definition);
+                            }
+                        }
                 ).collect(Collectors.toMap(wrapper -> wrapper.definition, wrapper -> wrapper.source));
 
         // 模板对象，减少FieldDefinition对象创建，节省内存开销
-        Map<String, List<FieldDefinition>> fieldDefinitionsTemplate =
-                context.messageDefinitions().stream()
-                        .filter(this::isTemplate)
-                        .collect(Collectors.toMap(this::buildTemplateKey,
-                                definition -> {
-                                    List<FieldDefinition> list = this.buildFieldDefinitions(definition, mapping.get(definition));
-                                    list.forEach(this::postBuildFieldDefinition);
-                                    return list;
-                                }));
+        Map<String, List<FieldDefinition>> fieldDefinitionsTemplate = messageDefinitions.stream()
+                .filter(this::isTemplate)
+                .collect(Collectors.toMap(this::buildTemplateKey,
+                        definition -> {
+                            List<FieldDefinition> list = this.buildFieldDefinitions(definition, mapping.get(definition));
+                            list.forEach(this::postBuildFieldDefinition);
+                            return list;
+                        }));
 
         // context 设置 List<FieldDefinition>
-        context.messageDefinitions().stream()
+        messageDefinitions.stream()
                 .filter(definition -> !isTemplate(definition))
                 .forEach(definition ->
                         context.fieldDefinitions(definition,
@@ -110,9 +110,9 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      */
     private String buildTemplateKey(MessageDefinition definition) {
         return Stream.of(definition.getType().name(),
-                        definition.getGroup(),
-                        definition.getKind().name(),
-                        definition.getDomain())
+                definition.getGroup(),
+                definition.getKind().name(),
+                definition.getDomain())
                 .filter(s -> s != null && !s.isEmpty())
                 .collect(Collectors.joining(":"));
     }

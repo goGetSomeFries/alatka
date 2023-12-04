@@ -2,6 +2,7 @@ package com.alatka.support.parsed.domain;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.Arrays;
@@ -23,13 +24,13 @@ public class TLVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public boolean matched(FieldDefinition fieldDefinition) {
-        // TODO
-        return false;
+        return MessageDefinition.Type.iso == messageDefinition.getType() &&
+                messageDefinition.getDomainType() == MessageDefinition.DomainType.TLV;
     }
 
     @Override
     public byte[] pack(byte[] bytes, IsoFieldDefinition fieldDefinition) {
-        byte[] tagBytes = BytesUtil.toBytes(Integer.parseInt(fieldDefinition.getTag(), 16));
+        byte[] tagBytes = BytesUtil.toBytes(Integer.toBinaryString(fieldDefinition.getDomainNo()));
         int valueLength = bytes.length;
         byte[] tempLenBytes = BytesUtil.toBytes(valueLength);
         byte[] lenBytes = valueLength < 128 ? tempLenBytes :
@@ -41,8 +42,7 @@ public class TLVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     public byte[] unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
         // tag
         int tagLength = (bytes[counter.get()] & 0xF) == 0xF ? 2 : 1;
-        byte[] tagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(tagLength));
-        String tag = Integer.toHexString(Integer.parseInt(BytesUtil.toString(tagBytes), 2));
+        counter.addAndGet(tagLength);
 
         byte[] flagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.get() + 1);
         int lenLength = (flagBytes[0] & 128) == 0 ? 1 : (flagBytes[0] & 127) + 1;

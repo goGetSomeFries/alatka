@@ -23,7 +23,7 @@ public class PageDomainParsed extends AbstractDomainParsed<FixedFieldDefinition>
 
     @Override
     public int getOrder() {
-        return 110;
+        return 10;
     }
 
     @Override

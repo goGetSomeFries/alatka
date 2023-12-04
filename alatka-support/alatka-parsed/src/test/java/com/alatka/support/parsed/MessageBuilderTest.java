@@ -10,7 +10,10 @@ import com.alatka.support.parsed.template.CupsHeader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.time.YearMonth;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class MessageBuilderTest {
 
@@ -66,6 +69,39 @@ public class MessageBuilderTest {
         builder.build();
         byte[] bytes = {48, 49, 48, 48, -32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 54, 54, 50, 50, 53, 56, 56, 48, 49, 53, 53, 50, 51, 56, 55, 57, 56, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 48, 48, 48, 48, 48, 48, 48, 48};
         MessageHolder instance = MessageBuilder.unpack(bytes, "iso:cups:test:payload");
+    }
+
+    @Test
+    public void test05() {
+        MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder();
+        builder.build();
+
+        List<FieldDefinition> subList = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:subPayload:F63.TK");
+        MessageHolder subInstance = new MessageHolder();
+        subInstance.put(subList.get(0), "1");
+        subInstance.put(subList.get(1), "AB8C6DD");
+        subInstance.put(subList.get(2), YearMonth.now());
+        subInstance.put(subList.get(3), "87");
+        subInstance.put(subList.get(4), 2);
+        subInstance.put(subList.get(5), "qwerrr");
+        subInstance.put(subList.get(6), null);
+        subInstance.put(subList.get(7), "1ABC".getBytes());
+        List<FieldDefinition> list = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:payload");
+
+        MessageHolder instance = new MessageHolder();
+        instance.put(list.get(0), "0100");
+        instance.put(list.get(2), "6225880155238798");
+        instance.put(list.get(3), "000000");
+        Map<String, Object> map = new HashMap<>();
+        map.put("TK", subInstance);
+        instance.put(list.get(13), map);
+
+        byte[] bytes = MessageBuilder.pack(instance, "iso:cups:test:payload");
+    }
+
+    @Test
+    public void test06() {
+        System.out.println(0xA);
     }
 
 }

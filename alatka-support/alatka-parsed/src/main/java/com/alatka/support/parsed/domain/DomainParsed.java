@@ -17,8 +17,6 @@ public interface DomainParsed<T extends FieldDefinition> {
 
     /**
      * 报文域类型解析器优先级；数值越大，优先级越高<br>
-     * 0~100 -> 8583<br>
-     * 100~  -> fixed
      *
      * @return 优先级数值
      */

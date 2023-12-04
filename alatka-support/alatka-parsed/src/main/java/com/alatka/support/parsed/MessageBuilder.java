@@ -57,7 +57,6 @@ public class MessageBuilder {
 
     public static <T> T unpack(byte[] bytes, MessageDefinition definition) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        // TODO header payload request response subPayload... holder
         Object instance = ClassUtil.newInstance(definition.getHolder());
         AtomicInteger counter = new AtomicInteger(0);
 
@@ -74,9 +73,9 @@ public class MessageBuilder {
 
     public static <T> T unpackTVL(byte[] bytes, MessageDefinition definition) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        Map<String, IsoFieldDefinition> tagMap = context.fieldDefinitions(definition).stream()
+        Map<Integer, IsoFieldDefinition> tagMap = context.fieldDefinitions(definition).stream()
                 .map(s -> (IsoFieldDefinition) s)
-                .collect(Collectors.toMap(IsoFieldDefinition::getTag, Function.identity()));
+                .collect(Collectors.toMap(IsoFieldDefinition::getDomainNo, Function.identity()));
 
         Object instance = ClassUtil.newInstance(definition.getHolder());
         AtomicInteger counter = new AtomicInteger(0);
@@ -88,13 +87,13 @@ public class MessageBuilder {
         return (T) instance;
     }
 
-    private static List<IsoFieldDefinition> rebuildFieldDefinitions(byte[] bytes, Map<String, IsoFieldDefinition> tagMap) {
-        List<String> list = new ArrayList<>();
+    private static List<IsoFieldDefinition> rebuildFieldDefinitions(byte[] bytes, Map<Integer, IsoFieldDefinition> tagMap) {
+        List<Integer> list = new ArrayList<>();
         AtomicInteger counter = new AtomicInteger(0);
         while (counter.get() < bytes.length) {
             int tagLength = (bytes[counter.get()] & 0xF) == 0xF ? 2 : 1;
             byte[] tagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(tagLength));
-            String tag = Integer.toHexString(Integer.parseInt(BytesUtil.toString(tagBytes), 2));
+            int tag = Integer.parseInt(BytesUtil.toString(tagBytes), 2);
             list.add(tag);
 
             byte[] flagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.get() + 1);

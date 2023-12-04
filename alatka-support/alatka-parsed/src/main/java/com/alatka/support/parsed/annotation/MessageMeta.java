@@ -36,12 +36,15 @@ public @interface MessageMeta {
 
     String domain() default "";
 
-    String usageType() default "";
-
     /**
      * {@link MessageDefinition.Kind}
      */
     MessageDefinition.Kind kind() default MessageDefinition.Kind.none;
+
+    /**
+     * {@link MessageDefinition.DomainType}
+     */
+    MessageDefinition.DomainType domainType() default MessageDefinition.DomainType.NONE;
 
     /**
      * 报文头解析模板

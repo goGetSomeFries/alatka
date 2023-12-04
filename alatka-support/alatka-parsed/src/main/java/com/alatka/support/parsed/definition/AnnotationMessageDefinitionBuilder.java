@@ -9,7 +9,6 @@ import org.reflections.Reflections;
 
 import java.lang.reflect.Field;
 import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 /**
@@ -31,7 +30,6 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         List<Field> list = new ArrayList<>();
         this.buildDeclaredFields(source, list);
 
-        AtomicInteger counter = new AtomicInteger(0);
         return list.stream()
                 .map(this::buildFieldDefinition)
                 .map(obj -> (S) obj)
@@ -76,6 +74,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         definition.setCode(annotation.code());
         definition.setKind(annotation.kind());
         definition.setDomain(annotation.domain());
+        definition.setDomainType(annotation.domainType());
         definition.setHolder(annotation.customize() ? MessageHolder.class : clazz);
         definition.setCharset(annotation.charset().isEmpty() ? "GBK" : annotation.charset());
         definition.setRemark(annotation.remark().isEmpty() ? null : annotation.remark());

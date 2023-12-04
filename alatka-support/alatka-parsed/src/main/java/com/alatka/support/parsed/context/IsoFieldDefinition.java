@@ -14,8 +14,8 @@ public class IsoFieldDefinition extends FieldDefinition {
 
     private Integer maxLength;
     private Boolean existSubdomain = Boolean.FALSE;
-    private Map<String, MessageDefinition> subdomainMap;
-    private String tag;
+    private Map<String, MessageDefinition> usageMap;
+    private MessageDefinition.DomainType subdomainType;
 
     /**
      * {@link IsoFieldDefinition#getFixed()} = true：字段字节长度<br>
@@ -47,30 +47,28 @@ public class IsoFieldDefinition extends FieldDefinition {
         this.existSubdomain = existSubdomain;
     }
 
-    public Map<String, MessageDefinition> getSubdomainMap() {
-        return subdomainMap;
+    public Map<String, MessageDefinition> getUsageMap() {
+        return usageMap;
     }
 
-    public void setSubdomainMap(Map<String, MessageDefinition> subdomainMap) {
-        this.subdomainMap = subdomainMap;
+    public void setUsageMap(Map<String, MessageDefinition> usageMap) {
+        this.usageMap = usageMap;
     }
 
-    /**
-     * 标签
-     */
-    public String getTag() {
-        return tag;
+    public MessageDefinition.DomainType getSubdomainType() {
+        return subdomainType;
     }
 
-    public void setTag(String tag) {
-        this.tag = tag;
+    public void setSubdomainType(MessageDefinition.DomainType subdomainType) {
+        this.subdomainType = subdomainType;
     }
-
 
     @Override
     public String toString() {
-        return "IsoFieldDefinition{"
-                + String.join(":", getDomainNo().toString(), getName(), getLength().toString())
+        return "IsoFieldDefinition{" + String.join(":",
+                getDomainNo().toString(),
+                getName(),
+                getLength().toString())
                 + "}";
     }
 
@@ -91,6 +89,8 @@ public class IsoFieldDefinition extends FieldDefinition {
                 && Objects.equals(getFixed(), that.getFixed())
                 && Objects.equals(getLength(), that.getLength())
                 && Objects.equals(maxLength, that.maxLength)
+                && Objects.equals(existSubdomain, that.existSubdomain)
+                && Objects.equals(usageMap, that.usageMap)
                 && Objects.equals(getStatus(), that.getStatus());
 
     }
@@ -98,7 +98,7 @@ public class IsoFieldDefinition extends FieldDefinition {
     @Override
     public int hashCode() {
         // TODO
-        return Objects.hash(getDomainNo(), maxLength, getLength(),
+        return Objects.hash(getDomainNo(), maxLength, existSubdomain, usageMap, getLength(),
                 getClazz(), getPattern(), getFixed(), getStatus(), getName());
     }
 }

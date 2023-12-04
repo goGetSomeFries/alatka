@@ -4,6 +4,7 @@ import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.holder.MessageHolder;
 
 import java.util.List;
 import java.util.Map;
@@ -34,6 +35,9 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
             definition.setMaxLength(definition.getLength());
         }
         if (definition.getExistSubdomain()) {
+            if (definition.getClazz() == null) {
+                definition.setOriginClass(MessageHolder.class);
+            }
             MessageDefinition condition = messageDefinition.copy();
             condition.setKind(MessageDefinition.Kind.subPayload);
             condition.setDomain("F" + definition.getDomainNo());
@@ -41,9 +45,9 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
             Map<String, MessageDefinition> map =
                     list.stream().collect(Collectors.toMap(d -> {
                         String domain = d.getDomain();
-                        return domain.contains(".") ? domain.substring(domain.indexOf(".")) : IsoFieldDefinition.SUBFIELD_KEY_DEFAULT;
+                        return domain.contains(".") ? domain.substring(domain.indexOf(".") + 1) : IsoFieldDefinition.SUBFIELD_KEY_DEFAULT;
                     }, Function.identity()));
-            definition.setSubdomainMap(map);
+            definition.setUsageMap(map);
         }
     }
 

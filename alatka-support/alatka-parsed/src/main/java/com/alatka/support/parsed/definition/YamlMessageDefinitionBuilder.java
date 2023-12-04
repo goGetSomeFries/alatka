@@ -41,7 +41,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         List<Map<String, Object>> list;
         if (kind == MessageDefinition.Kind.subPayload) {
             Map<String, Object> subPayload = this.getValueWithMap(message, kind.name());
-            list = this.getValueWithMap(subPayload, definition.getDomain());
+            list = this.getValueWithMap(subPayload, definition.getDomain().concat("@").concat(definition.getDomainType().name()));
         } else {
             list = this.getValueWithMap(message, kind.name());
         }
@@ -69,7 +69,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
                     if (kind == MessageDefinition.Kind.subPayload) {
                         Map<String, Object> message = this.getValueWithMap(yaml, "message");
                         Map<String, Object> subPayload = this.getValueWithMap(message, kind.name());
-                        return subPayload.keySet().stream().map(domain -> buildMessageDefinition(array, kind, domain, yaml));
+                        return subPayload.keySet().stream().map(identity -> buildMessageDefinition(array, kind, identity, yaml));
                     }
                     return Stream.of(buildMessageDefinition(array, kind, null, yaml));
                 }).peek(definition -> {
@@ -86,19 +86,43 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
 
     private MessageDefinition buildMessageDefinition(String[] array,
                                                      MessageDefinition.Kind kind,
-                                                     String domain,
+                                                     String identity,
                                                      Map<String, Object> yaml) {
         MessageDefinition definition = new MessageDefinition();
         definition.setType(MessageDefinition.Type.valueOf(array[2]));
         definition.setGroup(array[0]);
         definition.setCode(array[1]);
         definition.setKind(kind);
-        definition.setDomain(domain);
-        Map<String, Object> holder = this.getValueWithMap(yaml, "holder");
-        definition.setHolder(holder == null || this.getValueWithMap(holder, kind.name()) == null ?
-                MessageHolder.class : ClassUtil.forName(this.getValueWithMap(holder, kind.name()).toString()));
         definition.setCharset(yaml.get("charset") == null ? "GBK" : yaml.get("charset").toString());
         definition.setRemark(yaml.get("remark") == null ? null : yaml.get("remark").toString());
+
+        if (identity != null) {
+            String[] arr = identity.split("@");
+            definition.setDomain(arr[0]);
+            definition.setDomainType(MessageDefinition.DomainType.valueOf(arr[1]));
+        } else {
+            definition.setDomain("");
+            definition.setDomainType(MessageDefinition.DomainType.NONE);
+        }
+
+        Map<String, Object> holder = this.getValueWithMap(yaml, "holder");
+        Class<?> clazz = null;
+        if (holder != null && holder.containsKey(kind.name())) {
+            if (kind == MessageDefinition.Kind.subPayload) {
+                Map<String, Object> subPayload = this.getValueWithMap(holder, kind.name());
+                if (subPayload != null && subPayload.containsKey(identity)) {
+                    clazz = ClassUtil.forName(this.getValueWithMap(subPayload, identity).toString());
+                } else {
+                    clazz = MessageHolder.class;
+                }
+            } else {
+                clazz = ClassUtil.forName(this.getValueWithMap(holder, kind.name()).toString());
+            }
+        } else {
+            clazz = MessageHolder.class;
+        }
+        definition.setHolder(clazz);
+
         return definition;
     }
 
