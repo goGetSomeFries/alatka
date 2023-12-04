@@ -30,7 +30,8 @@ public class TLVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public byte[] pack(byte[] bytes, IsoFieldDefinition fieldDefinition) {
-        byte[] tagBytes = BytesUtil.toBytes(Integer.toBinaryString(fieldDefinition.getDomainNo()));
+        // TODO
+        byte[] tagBytes = BytesUtil.toBytes(fieldDefinition.getDomainNo());
         int valueLength = bytes.length;
         byte[] tempLenBytes = BytesUtil.toBytes(valueLength);
         byte[] lenBytes = valueLength < 128 ? tempLenBytes :
@@ -41,13 +42,14 @@ public class TLVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     @Override
     public byte[] unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
         // tag
-        int tagLength = (bytes[counter.get()] & 0xF) == 0xF ? 2 : 1;
-        counter.addAndGet(tagLength);
+        int tagLength = (bytes[counter.get()] & 0x1F) == 0x1F ? 2 : 1;
 
-        byte[] flagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.get() + 1);
-        int lenLength = (flagBytes[0] & 128) == 0 ? 1 : (flagBytes[0] & 127) + 1;
+        byte flagByte = bytes[counter.addAndGet(tagLength)];
+        byte[] lenBytes = (flagByte & 128) == 0 ?
+                Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(1)) :
+                Arrays.copyOfRange(bytes, counter.addAndGet(1), counter.addAndGet(flagByte & 127));
 
-        int valueLength = BytesUtil.toInt(Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(lenLength)));
+        int valueLength = BytesUtil.toInt(lenBytes);
         return valueLength == 0 ? new byte[0] : Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(valueLength));
     }
 

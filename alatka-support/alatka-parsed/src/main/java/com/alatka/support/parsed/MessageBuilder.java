@@ -91,15 +91,17 @@ public class MessageBuilder {
         List<Integer> list = new ArrayList<>();
         AtomicInteger counter = new AtomicInteger(0);
         while (counter.get() < bytes.length) {
-            int tagLength = (bytes[counter.get()] & 0xF) == 0xF ? 2 : 1;
+            int tagLength = (bytes[counter.get()] & 0x1F) == 0x1F ? 2 : 1;
             byte[] tagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(tagLength));
-            int tag = Integer.parseInt(BytesUtil.toString(tagBytes), 2);
+            int tag = BytesUtil.toInt(tagBytes);
             list.add(tag);
 
-            byte[] flagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.get() + 1);
-            int lenLength = (flagBytes[0] & 128) == 0 ? 1 : (flagBytes[0] & 127) + 1;
+            byte flagByte = bytes[counter.get()];
+            byte[] lenBytes = (flagByte & 128) == 0 ?
+                    Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(1)) :
+                    Arrays.copyOfRange(bytes, counter.addAndGet(1), counter.addAndGet(flagByte & 127));
 
-            int valueLength = BytesUtil.toInt(Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(lenLength)));
+            int valueLength = BytesUtil.toInt(lenBytes);
             counter.addAndGet(valueLength);
         }
 
