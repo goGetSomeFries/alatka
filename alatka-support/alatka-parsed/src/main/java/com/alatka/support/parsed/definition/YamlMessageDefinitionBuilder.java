@@ -97,9 +97,10 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         definition.setRemark(yaml.get("remark") == null ? null : yaml.get("remark").toString());
 
         if (identity != null) {
-            String[] arr = identity.split("@");
-            definition.setDomain(arr[0]);
-            definition.setDomainType(MessageDefinition.DomainType.valueOf(arr[1]));
+            definition.setDomain(identity.contains("@") ? identity.split("@")[0] : identity);
+            definition.setDomainType(identity.contains("@") ?
+                    MessageDefinition.DomainType.valueOf(identity.split("@")[1]) :
+                    MessageDefinition.DomainType.NONE);
         } else {
             definition.setDomain("");
             definition.setDomainType(MessageDefinition.DomainType.NONE);

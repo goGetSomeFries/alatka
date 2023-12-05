@@ -45,7 +45,9 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
             Map<String, MessageDefinition> map =
                     list.stream().collect(Collectors.toMap(d -> {
                         String domain = d.getDomain();
-                        return domain.contains(".") ? domain.substring(domain.indexOf(".") + 1) : IsoFieldDefinition.SUBFIELD_KEY_DEFAULT;
+                        return domain.contains(".") ?
+                                domain.substring(domain.indexOf(".") + 1) :
+                                IsoFieldDefinition.SUBFIELD_KEY_DEFAULT;
                     }, Function.identity()));
             definition.setUsageMap(map);
         }

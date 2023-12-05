@@ -45,8 +45,9 @@ public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, 
 
             String usageId = new String(usageIdBytes);
             MessageDefinition definition = usageMap.get(usageId);
-            // TODO TLV unpack
-            Object value = MessageBuilder.unpack(usageValueBytes, definition);
+            Object value = definition.getDomainType() == MessageDefinition.DomainType.TLV ?
+                    MessageBuilder.unpackTVL(bytes, definition) :
+                    MessageBuilder.unpack(usageValueBytes, definition);
             result.put(usageId, value);
         }
         return result;
