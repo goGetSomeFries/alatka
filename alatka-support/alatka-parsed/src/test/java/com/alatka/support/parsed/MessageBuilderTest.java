@@ -7,7 +7,6 @@ import com.alatka.support.parsed.definition.IsoYamlMessageDefinitionBuilder;
 import com.alatka.support.parsed.definition.MessageDefinitionBuilder;
 import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.template.CupsHeader;
-import com.alatka.support.parsed.util.BytesUtil;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -90,7 +89,7 @@ public class MessageBuilderTest {
 
         List<FieldDefinition> subList2 = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:subPayload:F63.SM");
         MessageHolder subInstance2 = new MessageHolder();
-        subInstance1.put(subList2.get(0), new byte[16]);
+        subInstance2.put(subList2.get(0), new byte[16]);
 
 
         List<FieldDefinition> list = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:payload");
@@ -102,15 +101,38 @@ public class MessageBuilderTest {
         Map<String, Object> map = new HashMap<>();
         map.put("TK", subInstance1);
         map.put("SM", subInstance2);
-        instance.put(list.get(13), map);
+        instance.put(list.get(14), map);
 
         byte[] bytes = MessageBuilder.pack(instance, "iso:cups:test:payload");
     }
 
     @Test
     public void test06() {
-        System.out.println(Integer.toBinaryString(0x9F33));
-        System.out.println(Integer.toBinaryString(40755));
+        MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder();
+        builder.build();
+
+        List<FieldDefinition> subList1 = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:subPayload:F61");
+        MessageHolder subInstance1 = new MessageHolder();
+        subInstance1.put(subList1.get(0), "01");
+        subInstance1.put(subList1.get(1), "220881199710342398");
+        subInstance1.put(subList1.get(2), "1");
+        subInstance1.put(subList1.get(3), "2");
+        subInstance1.put(subList1.get(4), "3");
+        subInstance1.put(subList1.get(5), 3);
+        subInstance1.put(subList1.get(6), "298");
+        subInstance1.put(subList1.get(7), "1");
+        subInstance1.put(subList1.get(8), "1");
+        subInstance1.put(subList1.get(9), "djskafd");
+
+        List<FieldDefinition> list = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:payload");
+
+        MessageHolder instance = new MessageHolder();
+        instance.put(list.get(0), "0100");
+        instance.put(list.get(2), "6225880155238798");
+        instance.put(list.get(3), "000000");
+        instance.put(list.get(13), subInstance1);
+
+        byte[] bytes = MessageBuilder.pack(instance, "iso:cups:test:payload");
     }
 
 }
