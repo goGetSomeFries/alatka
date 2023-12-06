@@ -17,6 +17,7 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
     private String code;
     private Kind kind;
     private String domain;
+    private String usage;
     private DomainType domainType;
     private MessageDefinition header;
     private Class<?> holder;
@@ -78,6 +79,14 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
 
     public DomainType getDomainType() {
         return domainType;
+    }
+
+    public String getUsage() {
+        return usage;
+    }
+
+    public void setUsage(String usage) {
+        this.usage = usage;
     }
 
     public void setDomainType(DomainType domainType) {

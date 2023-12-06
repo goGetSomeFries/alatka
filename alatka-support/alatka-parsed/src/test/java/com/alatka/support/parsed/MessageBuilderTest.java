@@ -14,6 +14,8 @@ import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MessageBuilderTest {
 
@@ -133,6 +135,16 @@ public class MessageBuilderTest {
         instance.put(list.get(13), subInstance1);
 
         byte[] bytes = MessageBuilder.pack(instance, "iso:cups:test:payload");
+    }
+
+    @Test
+    public void test07() {
+        Matcher matcher = Pattern.compile("^(\\w+)(@\\w+)?(\\$\\w+)?$").matcher("F63@SM$TLV");
+        if (matcher.find()) {
+            String domain = matcher.group(1);
+            String usage = matcher.group(2);
+            String domainType = matcher.group(3);
+        }
     }
 
 }

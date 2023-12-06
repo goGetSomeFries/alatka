@@ -74,6 +74,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         definition.setCode(annotation.code());
         definition.setKind(annotation.kind());
         definition.setDomain(annotation.domain());
+        definition.setUsage(annotation.usage());
         definition.setDomainType(annotation.domainType());
         definition.setHolder(annotation.customize() ? MessageHolder.class : clazz);
         definition.setCharset(annotation.charset().isEmpty() ? "GBK" : annotation.charset());

@@ -32,7 +32,7 @@ alatka.parsed:
       - { "index": 49, "domainNo": 61, "name": "chAuthInfo", "fixed": false, "length": 3, "maxLength": 200, "existSubdomain": true, "subdomainType": "DEFAULT", "remark": "持卡人身份认证信息" }
       - { "index": 50, "domainNo": 63, "name": "finaclNetData", "fixed": false, "length": 3, "maxLength": 512, "existSubdomain": true, "subdomainType": "ULV", "remark": "金融网络数据" }
     subPayload:
-      F56.PR@TLV:
+      F56@PR$TLV:
         - { "index": 0, "domainNo": 0x01, "name": "tag01", "fixed": true, "length": 29, "remark": "PAR", "clazz": "java.lang.String" }
       F61:
         - { "index": 0, "domainNo": 1, "name": "f61s01", "fixed": true, "length": 2, "remark": "证件类别", "clazz": "java.lang.String" }
@@ -45,13 +45,13 @@ alatka.parsed:
         - { "index": 7, "domainNo": 8, "name": "f61s08", "fixed": true, "length": 1, "remark": "ARQC认证结果值", "clazz": "java.lang.String" }
         - { "index": 8, "domainNo": 9, "name": "f61s09", "fixed": true, "length": 3, "remark": "安全信息校验值-处理中心标志", "clazz": "java.lang.String" }
         - { "index": 9, "domainNo": 10, "name": "f61s10", "fixed": true, "length": 165, "remark": "安全信息校验值-安全认证信息", "existSubdomain": true, "subdomainType": "UV" }
-      F61_F10.AR:
+      F61_F10@AR:
         - { "index": 0, "domainNo": 1, "name": "f61s10S1", "fixed": true, "length": 6, "remark": "SR 流水号", "clazz": "java.lang.Integer" }
         - { "index": 0, "domainNo": 1, "name": "f61s10S2", "fixed": true, "length": 19, "remark": "验证服务时间", "clazz": "java.time.LocalDateTime", "pattern": "yyyy-MM-dd hh:mm:ss" }
         - { "index": 0, "domainNo": 1, "name": "f61s10S3", "fixed": true, "length": 1, "remark": "发卡机构认证结果", "clazz": "java.lang.Integer" }
-      F63.SM:
+      F63@SM:
         - { "index": 0, "domainNo": 1, "name": "pin", "fixed": true, "length": 16, "remark": "SM4算法加密的PIN数据", "clazz": "[B" }
-      F63.TK@TLV:
+      F63@TK$TLV:
         - { "index": 0, "domainNo": 0x01, "name": "tag01", "fixed": true, "length": 1, "remark": "是否验证过Token相关信息", "clazz": "java.lang.String" }
         - { "index": 1, "domainNo": 0x02, "name": "tag02", "fixed": false, "length": 2, "maxLength": 19, "remark": "Token", "clazz": "java.lang.String" }
         - { "index": 2, "domainNo": 0x03, "name": "tag03", "fixed": true, "length": 4, "remark": "Token有效期", "clazz": "java.time.YearMonth", "pattern": "yyMM" }

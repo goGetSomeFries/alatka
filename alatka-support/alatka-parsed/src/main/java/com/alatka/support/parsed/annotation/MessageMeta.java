@@ -36,6 +36,8 @@ public @interface MessageMeta {
 
     String domain() default "";
 
+    String usage() default "";
+
     /**
      * {@link MessageDefinition.Kind}
      */

@@ -13,6 +13,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -28,6 +30,8 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
 
     private final String classpath;
 
+    private static final Pattern PATTERN = Pattern.compile("^(\\w+)(@\\w+)?(\\$\\w+)?$");
+
     public YamlMessageDefinitionBuilder(String classpath) {
         this.classpath = classpath;
     }
@@ -41,7 +45,10 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         List<Map<String, Object>> list;
         if (kind == MessageDefinition.Kind.subPayload) {
             Map<String, Object> subPayload = this.getValueWithMap(message, kind.name());
-            list = this.getValueWithMap(subPayload, definition.getDomain().concat("@").concat(definition.getDomainType().name()));
+            String key = definition.getDomainType() == MessageDefinition.DomainType.NONE ?
+                    definition.getDomain() :
+                    definition.getDomain().concat("$").concat(definition.getDomainType().name());
+            list = this.getValueWithMap(subPayload, key);
         } else {
             list = this.getValueWithMap(message, kind.name());
         }
@@ -97,12 +104,16 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         definition.setRemark(yaml.get("remark") == null ? null : yaml.get("remark").toString());
 
         if (identity != null) {
-            definition.setDomain(identity.contains("@") ? identity.split("@")[0] : identity);
-            definition.setDomainType(identity.contains("@") ?
-                    MessageDefinition.DomainType.valueOf(identity.split("@")[1]) :
-                    MessageDefinition.DomainType.NONE);
+            Matcher matcher = PATTERN.matcher(identity);
+            if (matcher.find()) {
+                definition.setDomain(matcher.group(1) == null ? "" : matcher.group(1));
+                definition.setUsage(matcher.group(2) == null ? "" : matcher.group(2));
+                definition.setDomainType(matcher.group(3) == null ?
+                        MessageDefinition.DomainType.NONE : MessageDefinition.DomainType.valueOf(matcher.group(3)));
+            }
         } else {
             definition.setDomain("");
+            definition.setUsage("");
             definition.setDomainType(MessageDefinition.DomainType.NONE);
         }
 

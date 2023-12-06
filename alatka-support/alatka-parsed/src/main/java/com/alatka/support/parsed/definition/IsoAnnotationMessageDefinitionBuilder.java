@@ -46,10 +46,8 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
             Class<?>[] classes = annotation.subDomain();
             Map<String, MessageDefinition> map = Stream.of(classes)
                     .map(MessageDefinitionContext.getInstance()::messageDefinition)
-                    .collect(Collectors.toMap(definition -> {
-                        String domain = definition.getDomain();
-                        return domain.contains(".") ? domain.substring(domain.indexOf(".") + 1) : IsoFieldDefinition.SUBFIELD_KEY_DEFAULT;
-                    }, Function.identity()));
+                    .collect(Collectors.toMap(definition ->
+                            definition.getUsage().isEmpty() ? IsoFieldDefinition.SUBFIELD_KEY_DEFAULT : definition.getUsage(), Function.identity()));
             fieldDefinition.setUsageMap(map);
         }
         fieldDefinition.setSubdomainType(annotation.subdomainType());

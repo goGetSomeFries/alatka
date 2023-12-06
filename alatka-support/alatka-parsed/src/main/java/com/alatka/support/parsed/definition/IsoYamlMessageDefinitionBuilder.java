@@ -40,15 +40,14 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
             }
             MessageDefinition condition = messageDefinition.copy();
             condition.setKind(MessageDefinition.Kind.subPayload);
-            condition.setDomain("F" + definition.getDomainNo());
+            String domain = messageDefinition.getKind() == MessageDefinition.Kind.subPayload ?
+                    messageDefinition.getDomain().concat("_F").concat(definition.getDomainNo().toString()) :
+                    "F".concat(definition.getDomainNo().toString());
+            condition.setDomain(domain);
             List<MessageDefinition> list = MessageDefinitionContext.getInstance().messageDefinitionByFuzzy(condition);
             Map<String, MessageDefinition> map =
-                    list.stream().collect(Collectors.toMap(d -> {
-                        String domain = d.getDomain();
-                        return domain.contains(".") ?
-                                domain.substring(domain.indexOf(".") + 1) :
-                                IsoFieldDefinition.SUBFIELD_KEY_DEFAULT;
-                    }, Function.identity()));
+                    list.stream().collect(Collectors.toMap(d ->
+                            d.getUsage().isEmpty() ? IsoFieldDefinition.SUBFIELD_KEY_DEFAULT : d.getUsage(), Function.identity()));
             definition.setUsageMap(map);
         }
     }
