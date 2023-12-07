@@ -6,22 +6,61 @@ import com.alatka.support.parsed.util.ClassUtil;
  * 报文域定义类
  *
  * @author ybliu
+ * @see IsoFieldDefinition
+ * @see FixedFieldDefinition
  */
 public class FieldDefinition {
 
+    /**
+     * 域索引
+     */
     private Integer index;
+    /**
+     * 域序号/TLV子域tag
+     */
     private Integer domainNo;
+    /**
+     * 域名称
+     */
     private String name;
+    /**
+     * 域java类型
+     */
     private Class<?> clazz;
+    /**
+     * 域值格式
+     */
     private String pattern;
+    /**
+     * 是否定长
+     */
     private Boolean fixed;
+    /**
+     * 长度<br>
+     * {@link IsoFieldDefinition#getFixed()} = true：字段字节长度<br>
+     * {@link IsoFieldDefinition#getFixed()} = false：数据元字节长度
+     */
     private Integer length;
+    /**
+     * 备注
+     */
     private String remark;
+    /**
+     * 状态
+     */
     private Integer status;
-    private DomainType domainType;
+    /**
+     * 字段域解析类型
+     */
+    private ParseType parseType;
+    /**
+     * 域类型
+     *
+     * @see FieldType
+     */
     private FieldType fieldType;
 
-    public enum DomainType {
+    public enum ParseType {
         ASCII, BCD, BINARY, NONE
     }
 
@@ -56,9 +95,6 @@ public class FieldDefinition {
         }
     }
 
-    /**
-     * 字段索引
-     */
     public Integer getIndex() {
         return index;
     }
@@ -67,9 +103,6 @@ public class FieldDefinition {
         this.index = index;
     }
 
-    /**
-     * 域序号/8583子域tag
-     */
     public Integer getDomainNo() {
         return domainNo;
     }
@@ -78,9 +111,6 @@ public class FieldDefinition {
         this.domainNo = domainNo;
     }
 
-    /**
-     * 字段名称
-     */
     public String getName() {
         return name;
     }
@@ -89,9 +119,6 @@ public class FieldDefinition {
         this.name = name;
     }
 
-    /**
-     * 字段java类型
-     */
     public Class<?> getClazz() {
         return clazz;
     }
@@ -104,9 +131,6 @@ public class FieldDefinition {
         this.clazz = clazz;
     }
 
-    /**
-     * 字段值格式
-     */
     public String getPattern() {
         return pattern;
     }
@@ -115,9 +139,6 @@ public class FieldDefinition {
         this.pattern = pattern;
     }
 
-    /**
-     * 是否定长
-     */
     public Boolean getFixed() {
         return fixed;
     }
@@ -126,9 +147,6 @@ public class FieldDefinition {
         this.fixed = fixed;
     }
 
-    /**
-     * 长度
-     */
     public Integer getLength() {
         return length;
     }
@@ -137,9 +155,6 @@ public class FieldDefinition {
         this.length = length;
     }
 
-    /**
-     * 备注
-     */
     public String getRemark() {
         return remark;
     }
@@ -148,20 +163,14 @@ public class FieldDefinition {
         this.remark = remark;
     }
 
-    /**
-     * 字段域解析类型
-     */
-    public DomainType getDomainType() {
-        return domainType;
+    public ParseType getDomainType() {
+        return parseType;
     }
 
-    public void setDomainType(DomainType domainType) {
-        this.domainType = domainType;
+    public void setDomainType(ParseType parseType) {
+        this.parseType = parseType;
     }
 
-    /**
-     * 状态
-     */
     public Integer getStatus() {
         return status;
     }
@@ -170,11 +179,6 @@ public class FieldDefinition {
         this.status = status;
     }
 
-    /**
-     * 字段类型
-     *
-     * @see FieldType
-     */
     public FieldType getFieldType() {
         return fieldType;
     }

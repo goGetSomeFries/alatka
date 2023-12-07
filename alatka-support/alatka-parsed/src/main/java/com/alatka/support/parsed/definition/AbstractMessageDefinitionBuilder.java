@@ -58,6 +58,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
 
     @Override
     public void refresh() {
+        // TODO
         this.build();
     }
 
@@ -112,7 +113,8 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         return Stream.of(definition.getType().name(),
                 definition.getGroup(),
                 definition.getKind().name(),
-                definition.getDomain())
+                definition.getDomain(),
+                definition.getUsage())
                 .filter(s -> s != null && !s.isEmpty())
                 .collect(Collectors.joining(":"));
     }
@@ -143,10 +145,10 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
             definition.setFieldType(fieldType);
         }
         if (definition.getDomainType() == null) {
-            FieldDefinition.DomainType domainType = definition.getFieldType() == FieldDefinition.FieldType.NUMBER
+            FieldDefinition.ParseType parseType = definition.getFieldType() == FieldDefinition.FieldType.NUMBER
                     || definition.getFieldType() == FieldDefinition.FieldType.STRING ?
-                    FieldDefinition.DomainType.ASCII : FieldDefinition.DomainType.NONE;
-            definition.setDomainType(domainType);
+                    FieldDefinition.ParseType.ASCII : FieldDefinition.ParseType.NONE;
+            definition.setDomainType(parseType);
         }
     }
 

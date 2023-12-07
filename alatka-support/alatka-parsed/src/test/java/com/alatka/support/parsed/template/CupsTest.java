@@ -19,7 +19,7 @@ public class CupsTest {
     @IsoFieldMeta(index = 0, domainNo = 0, fixed = true, length = 4, remark = "报文类型")
     private String messageType;
 
-    @IsoFieldMeta(index = 0, domainNo = 1, fixed = true, length = 16, remark = "位图", domainType = FieldDefinition.DomainType.BINARY)
+    @IsoFieldMeta(index = 0, domainNo = 1, fixed = true, length = 16, remark = "位图", domainType = FieldDefinition.ParseType.BINARY)
     private Map<Integer, Boolean> bitmap;
 
     @IsoFieldMeta(index = 0, domainNo = 55, fixed = true, length = 16, remark = "位图", existSubDomain = true, subDomain = {F63TK.class, F63SM.class})

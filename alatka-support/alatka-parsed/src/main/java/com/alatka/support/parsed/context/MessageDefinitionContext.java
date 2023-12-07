@@ -2,7 +2,9 @@ package com.alatka.support.parsed.context;
 
 import com.alatka.support.parsed.annotation.MessageMeta;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -21,10 +23,6 @@ public class MessageDefinitionContext {
 
     public void messageDefinition(String key, MessageDefinition definition) {
         this.messageDefinitionMap.put(key, definition);
-    }
-
-    public Set<MessageDefinition> messageDefinitions() {
-        return new HashSet<>(messageDefinitionMap.values());
     }
 
     public MessageDefinition messageDefinition(Class<?> clazz) {

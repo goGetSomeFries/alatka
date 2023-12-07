@@ -9,12 +9,15 @@ import java.util.Objects;
  */
 public class FixedFieldDefinition extends FieldDefinition {
 
-    private String pageSizeName;
-    private MessageDefinition pageMessageDefinition;
-
     /**
      * 分页记录数字段名称
      */
+    private String pageSizeName;
+    /**
+     * 分页集合
+     */
+    private MessageDefinition pageMessageDefinition;
+
     public String getPageSizeName() {
         return pageSizeName;
     }
@@ -23,9 +26,6 @@ public class FixedFieldDefinition extends FieldDefinition {
         this.pageSizeName = pageSizeName;
     }
 
-    /**
-     * 分页集合
-     */
     public MessageDefinition getPageMessageDefinition() {
         return pageMessageDefinition;
     }
@@ -36,8 +36,11 @@ public class FixedFieldDefinition extends FieldDefinition {
 
     @Override
     public String toString() {
-        return "FixedFieldDefinition{"
-                + String.join(":", getDomainNo().toString(), getName(), getLength().toString())
+        return "FixedFieldDefinition{" + String.join(":",
+                "F" + getDomainNo(),
+                getName(),
+                getLength().toString(),
+                getRemark())
                 + "}";
     }
 
@@ -50,14 +53,20 @@ public class FixedFieldDefinition extends FieldDefinition {
             return false;
         }
         FixedFieldDefinition that = (FixedFieldDefinition) o;
-        // TODO
-        return Objects.equals(pageSizeName, that.pageSizeName)
+        return Objects.equals(getDomainNo(), that.getDomainNo())
+                && Objects.equals(getName(), that.getName())
+                && Objects.equals(getClazz(), that.getClazz())
+                && Objects.equals(getPattern(), that.getPattern())
+                && Objects.equals(getFixed(), that.getFixed())
+                && Objects.equals(getLength(), that.getLength())
+                && Objects.equals(getStatus(), that.getStatus())
+                && Objects.equals(pageSizeName, that.pageSizeName)
                 && Objects.equals(pageMessageDefinition, that.pageMessageDefinition);
     }
 
     @Override
     public int hashCode() {
-        // TODO
-        return Objects.hash(pageSizeName, pageMessageDefinition);
+        return Objects.hash(getDomainNo(), pageSizeName, pageMessageDefinition, getLength(),
+                getClazz(), getPattern(), getFixed(), getStatus(), getName());
     }
 }

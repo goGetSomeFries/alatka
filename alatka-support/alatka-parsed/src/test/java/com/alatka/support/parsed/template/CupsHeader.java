@@ -13,9 +13,9 @@ import com.alatka.support.parsed.context.MessageDefinition;
         remark = "银联8583报文头")
 public class CupsHeader {
 
-    @IsoFieldMeta(index = 0, domainNo = 1, fixed = true, length = 1, remark = "头长度", domainType = FieldDefinition.DomainType.BINARY)
+    @IsoFieldMeta(index = 0, domainNo = 1, fixed = true, length = 1, remark = "头长度", domainType = FieldDefinition.ParseType.BINARY)
     private Integer headerLength;
-    @IsoFieldMeta(index = 1, domainNo = 2, fixed = true, length = 1, remark = "头标识和版本号", domainType = FieldDefinition.DomainType.BINARY)
+    @IsoFieldMeta(index = 1, domainNo = 2, fixed = true, length = 1, remark = "头标识和版本号", domainType = FieldDefinition.ParseType.BINARY)
     private String version;
     @IsoFieldMeta(index = 2, domainNo = 3, fixed = true, length = 4, remark = "报文长度")
     private Integer messageLength;
@@ -25,11 +25,11 @@ public class CupsHeader {
     private String sourceId;
     @IsoFieldMeta(index = 5, domainNo = 6, fixed = true, length = 3, remark = "保留使用")
     private byte[] reserved;
-    @IsoFieldMeta(index = 6, domainNo = 7, fixed = true, length = 1, remark = "批次号", domainType = FieldDefinition.DomainType.BINARY)
+    @IsoFieldMeta(index = 6, domainNo = 7, fixed = true, length = 1, remark = "批次号", domainType = FieldDefinition.ParseType.BINARY)
     private String batchNum;
     @IsoFieldMeta(index = 7, domainNo = 8, fixed = true, length = 8, remark = "交易信息")
     private String transInfo;
-    @IsoFieldMeta(index = 8, domainNo = 9, fixed = true, length = 1, remark = "用户信息", domainType = FieldDefinition.DomainType.BINARY)
+    @IsoFieldMeta(index = 8, domainNo = 9, fixed = true, length = 1, remark = "用户信息", domainType = FieldDefinition.ParseType.BINARY)
     private String userInfo;
     @IsoFieldMeta(index = 9, domainNo = 10, fixed = true, length = 5, remark = "拒绝码")
     private String rejectCode;

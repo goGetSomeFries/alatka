@@ -12,25 +12,89 @@ import java.util.stream.Stream;
  */
 public class MessageDefinition implements Comparable<MessageDefinition> {
 
+    /**
+     * 报文类型<br>
+     * {@link Type#iso}
+     * {@link Type#fixed}
+     */
     private Type type;
+    /**
+     * 报文分组
+     */
     private String group;
+    /**
+     * 报文交易码
+     */
     private String code;
+    /**
+     * 报文种类<br>
+     * {@link Kind#header} {@link Kind#subPayload} ...
+     */
     private Kind kind;
+    /**
+     * 子域名称
+     */
     private String domain;
+    /**
+     * 8583使用标识
+     */
     private String usage;
+    /**
+     * 8583子域类型
+     */
     private DomainType domainType;
+    /**
+     * 报文头{@link MessageDefinition}
+     */
     private MessageDefinition header;
+    /**
+     * 报文实体类<br>
+     * {@link com.alatka.support.parsed.holder.MessageHolder}/POJO
+     */
     private Class<?> holder;
+    /**
+     * 报文编码
+     */
     private String charset;
+    /**
+     * 报文描述
+     */
     private String remark;
 
     public enum Type {
         iso, fixed
     }
 
+    // enum顺序不可更改
     public enum Kind {
-        header, subPayload, page,
-        payload, request, response, none
+        /**
+         * 报文头
+         */
+        header,
+        /**
+         * 子域
+         */
+        subPayload,
+        /**
+         * 分页
+         */
+        page,
+        /**
+         * 报文体（8583）
+         */
+        payload,
+        /**
+         * 报文请求体
+         */
+        request,
+        /**
+         * 报文应答体
+         */
+        response,
+        /**
+         * 其他
+         */
+        none
     }
 
     public enum DomainType {
@@ -132,6 +196,7 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
         definition.setCode(this.code);
         definition.setKind(this.kind);
         definition.setDomain(this.domain);
+        definition.setUsage(this.usage);
         return definition;
     }
 
@@ -140,7 +205,8 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
                 this.group,
                 this.code,
                 this.kind.name(),
-                this.domain)
+                this.domain,
+                this.usage)
                 .filter(s -> s != null && !s.isEmpty())
                 .collect(Collectors.joining(":"));
     }
@@ -152,15 +218,17 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
         int codeOrder = this.code.compareTo(definition.code);
         int kindOrder = this.kind.compareTo(definition.kind);
         int domainOrder = this.domain.compareTo(definition.domain);
+        int usageOrder = this.usage.compareTo(definition.usage);
         return typeOrder != 0 ? typeOrder
                 : groupOrder != 0 ? groupOrder
                 : codeOrder != 0 ? codeOrder
-                : kindOrder != 0 ? kindOrder : domainOrder;
+                : kindOrder != 0 ? kindOrder
+                : domainOrder != 0 ? domainOrder : usageOrder;
     }
 
     @Override
     public String toString() {
-        return "MessageDefinition{" + this.identity() + ":" + this.remark + "}";
+        return "MessageDefinition{" + this.identity() + ":" + this.domainType + ":" + this.remark + "}";
     }
 
     @Override
@@ -176,11 +244,12 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
                 && Objects.equals(group, that.group)
                 && Objects.equals(code, that.code)
                 && Objects.equals(kind, that.kind)
-                && Objects.equals(domain, that.domain);
+                && Objects.equals(domain, that.domain)
+                && Objects.equals(usage, that.usage);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, group, code, kind, domain);
+        return Objects.hash(type, group, code, kind, domain, usage);
     }
 }

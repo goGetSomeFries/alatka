@@ -10,6 +10,7 @@ import com.alatka.support.parsed.template.CupsHeader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
@@ -113,6 +114,12 @@ public class MessageBuilderTest {
         MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder();
         builder.build();
 
+        List<FieldDefinition> subList11 = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:subPayload:F61_F10:AR");
+        MessageHolder subInstance11 = new MessageHolder();
+        subInstance11.put(subList11.get(0), 3498);
+        subInstance11.put(subList11.get(1), LocalDateTime.now());
+        subInstance11.put(subList11.get(2), 2);
+
         List<FieldDefinition> subList1 = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:subPayload:F61");
         MessageHolder subInstance1 = new MessageHolder();
         subInstance1.put(subList1.get(0), "01");
@@ -124,7 +131,9 @@ public class MessageBuilderTest {
         subInstance1.put(subList1.get(6), "298");
         subInstance1.put(subList1.get(7), "1");
         subInstance1.put(subList1.get(8), "1");
-        subInstance1.put(subList1.get(9), "djskafd");
+        Map<String, Object> usage1 = new HashMap<>();
+        usage1.put("AR", subInstance11);
+        subInstance1.put(subList1.get(9), usage1);
 
         List<FieldDefinition> list = MessageDefinitionContext.getInstance().fieldDefinitions("iso:cups:test:payload");
 

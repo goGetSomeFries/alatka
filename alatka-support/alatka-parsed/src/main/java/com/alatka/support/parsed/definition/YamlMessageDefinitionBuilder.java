@@ -26,11 +26,18 @@ import java.util.stream.Stream;
  */
 public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefinitionBuilder<Path> {
 
+    /**
+     * yaml root element
+     */
     private static final String YAML_ROOT_NAME = "alatka.parsed";
 
-    private final String classpath;
-
+    /**
+     * 子域key Pattern<br>
+     * e.g. F61@SM$TLV
+     */
     private static final Pattern PATTERN = Pattern.compile("^(\\w+)(@\\w+)?(\\$\\w+)?$");
+
+    private final String classpath;
 
     public YamlMessageDefinitionBuilder(String classpath) {
         this.classpath = classpath;
@@ -44,11 +51,13 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
 
         List<Map<String, Object>> list;
         if (kind == MessageDefinition.Kind.subPayload) {
+            String domain = definition.getDomain();
+            String usage = definition.getUsage().isEmpty() ? "" : "@".concat(definition.getUsage());
+            String domainType = definition.getDomainType() == MessageDefinition.DomainType.NONE ?
+                    "" : "$".concat(definition.getDomainType().name());
+
             Map<String, Object> subPayload = this.getValueWithMap(message, kind.name());
-            String key = definition.getDomainType() == MessageDefinition.DomainType.NONE ?
-                    definition.getDomain() :
-                    definition.getDomain().concat("$").concat(definition.getDomainType().name());
-            list = this.getValueWithMap(subPayload, key);
+            list = this.getValueWithMap(subPayload, domain.concat(usage).concat(domainType));
         } else {
             list = this.getValueWithMap(message, kind.name());
         }
@@ -107,9 +116,10 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
             Matcher matcher = PATTERN.matcher(identity);
             if (matcher.find()) {
                 definition.setDomain(matcher.group(1) == null ? "" : matcher.group(1));
-                definition.setUsage(matcher.group(2) == null ? "" : matcher.group(2));
+                definition.setUsage(matcher.group(2) == null ? "" : matcher.group(2).substring(1));
                 definition.setDomainType(matcher.group(3) == null ?
-                        MessageDefinition.DomainType.NONE : MessageDefinition.DomainType.valueOf(matcher.group(3)));
+                        MessageDefinition.DomainType.NONE :
+                        MessageDefinition.DomainType.valueOf(matcher.group(3).substring(1)));
             }
         } else {
             definition.setDomain("");

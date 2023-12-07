@@ -20,12 +20,14 @@ public @interface MessageMeta {
 
     /**
      * 8583/fixed
+     * {@link MessageDefinition#setType(MessageDefinition.Type)}
      */
     MessageDefinition.Type type();
 
     /**
      * 8583: visa/jcb/master/cups...<br>
      * fixed: 0305...
+     * {@link MessageDefinition#setGroup(String)}
      */
     String group();
 

@@ -25,7 +25,7 @@ public @interface FixedFieldMeta {
 
     int length();
 
-    FieldDefinition.DomainType domainType() default FieldDefinition.DomainType.ASCII;
+    FieldDefinition.ParseType domainType() default FieldDefinition.ParseType.ASCII;
 
     int offset() default -1;
 

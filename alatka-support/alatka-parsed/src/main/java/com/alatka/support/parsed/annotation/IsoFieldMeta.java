@@ -32,7 +32,7 @@ public @interface IsoFieldMeta {
 
     Class[] subDomain() default {};
 
-    FieldDefinition.DomainType domainType() default FieldDefinition.DomainType.ASCII;
+    FieldDefinition.ParseType domainType() default FieldDefinition.ParseType.ASCII;
 
     String remark() default "";
 
