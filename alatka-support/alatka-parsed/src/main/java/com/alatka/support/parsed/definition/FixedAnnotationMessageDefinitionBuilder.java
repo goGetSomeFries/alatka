@@ -27,14 +27,14 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
         FixedFieldMeta annotation = field.getAnnotation(FixedFieldMeta.class);
         fieldDefinition.setIndex(annotation.index());
         fieldDefinition.setDomainNo(annotation.index());
-        fieldDefinition.setName(annotation.name());
+        fieldDefinition.setName(field.getName());
         fieldDefinition.setOriginClass(field.getType());
         fieldDefinition.setPattern(annotation.pattern());
         fieldDefinition.setFixed(annotation.fixed());
         fieldDefinition.setLength(annotation.length());
         fieldDefinition.setRemark(annotation.remark());
         fieldDefinition.setStatus(annotation.status());
-        fieldDefinition.setDomainType(annotation.domainType());
+        fieldDefinition.setParseType(annotation.parseType());
 
         fieldDefinition.setPageSizeName(annotation.pageSizeName());
 

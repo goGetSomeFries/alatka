@@ -163,11 +163,11 @@ public class FieldDefinition {
         this.remark = remark;
     }
 
-    public ParseType getDomainType() {
+    public ParseType getParseType() {
         return parseType;
     }
 
-    public void setDomainType(ParseType parseType) {
+    public void setParseType(ParseType parseType) {
         this.parseType = parseType;
     }
 

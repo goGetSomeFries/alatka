@@ -21,7 +21,7 @@ public class CupsPayload {
 
     @IsoFieldMeta(index = 0, domainNo = 0, fixed = true, length = 4, remark = "报文类型")
     private String messageType;
-    @IsoFieldMeta(index = 1, domainNo = 1, fixed = true, length = 16, remark = "位图", domainType = FieldDefinition.ParseType.BINARY)
+    @IsoFieldMeta(index = 1, domainNo = 1, fixed = true, length = 16, remark = "位图", parseType = FieldDefinition.ParseType.BINARY)
     private Map<Integer, Boolean> bitmap;
     @IsoFieldMeta(index = 2, domainNo = 2, fixed = false, length = 2, maxLength = 19, remark = "主账号")
     private String primaryAcctNum;

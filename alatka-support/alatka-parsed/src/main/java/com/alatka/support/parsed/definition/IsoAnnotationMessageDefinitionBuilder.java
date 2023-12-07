@@ -37,7 +37,7 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
         fieldDefinition.setLength(annotation.length());
         fieldDefinition.setRemark(annotation.remark());
         fieldDefinition.setStatus(annotation.status());
-        fieldDefinition.setDomainType(annotation.domainType());
+        fieldDefinition.setParseType(annotation.parseType());
 
         fieldDefinition.setMaxLength(fieldDefinition.getFixed() && annotation.maxLength() == -1 ?
                 fieldDefinition.getLength() : annotation.maxLength());

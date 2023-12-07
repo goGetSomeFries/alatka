@@ -144,11 +144,11 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
             }
             definition.setFieldType(fieldType);
         }
-        if (definition.getDomainType() == null) {
+        if (definition.getParseType() == null) {
             FieldDefinition.ParseType parseType = definition.getFieldType() == FieldDefinition.FieldType.NUMBER
                     || definition.getFieldType() == FieldDefinition.FieldType.STRING ?
                     FieldDefinition.ParseType.ASCII : FieldDefinition.ParseType.NONE;
-            definition.setDomainType(parseType);
+            definition.setParseType(parseType);
         }
     }
 

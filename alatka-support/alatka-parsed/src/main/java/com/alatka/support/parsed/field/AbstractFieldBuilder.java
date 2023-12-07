@@ -93,7 +93,7 @@ public abstract class AbstractFieldBuilder<T> implements FieldBuilder {
         if (value == null && returnIfNull()) {
             return bytes;
         }
-        switch (fieldDefinition.getDomainType()) {
+        switch (fieldDefinition.getParseType()) {
             case ASCII:
                 bytes = this.fromObjectToAscii(value, fieldDefinition);
                 break;
@@ -124,7 +124,7 @@ public abstract class AbstractFieldBuilder<T> implements FieldBuilder {
             return null;
         }
         T instance = null;
-        switch (fieldDefinition.getDomainType()) {
+        switch (fieldDefinition.getParseType()) {
             case ASCII:
                 instance = this.toObjectWithAscii(bytes, fieldDefinition);
                 break;
@@ -187,7 +187,7 @@ public abstract class AbstractFieldBuilder<T> implements FieldBuilder {
     }
 
     protected void throwException(FieldDefinition definition) {
-        throw new IllegalArgumentException("illegal domainType: " + definition.getDomainType()
+        throw new IllegalArgumentException("illegal domainType: " + definition.getParseType()
                 + " with class " + definition.getClazz());
     }
 

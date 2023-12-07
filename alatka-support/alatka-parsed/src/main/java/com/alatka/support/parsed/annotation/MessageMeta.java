@@ -33,11 +33,18 @@ public @interface MessageMeta {
 
     /**
      * 报文标识
+     * {@link MessageDefinition#setCode(String)}
      */
     String code();
 
+    /**
+     * {@link MessageDefinition#setDomain(String)}
+     */
     String domain() default "";
 
+    /**
+     * {@link MessageDefinition#setUsage(String)}
+     */
     String usage() default "";
 
     /**
@@ -52,22 +59,26 @@ public @interface MessageMeta {
 
     /**
      * 报文头解析模板
+     * {@link MessageDefinition#setHeader(MessageDefinition)}
      */
     Class<?> header() default Class.class;
 
     /**
      * true: 使用 {@link MessageHolder} 对象，作为报文解析后的容器<br>
      * false: 使用注解定义类的对象，作为报文解析后的容器
+     * {@link MessageDefinition#setHolder(Class)}
      */
     boolean customize() default false;
 
     /**
      * 字符集
+     * {@link MessageDefinition#setCharset(String)}
      */
     String charset() default "GBK";
 
     /**
      * 备注
+     * {@link MessageDefinition#setRemark(String)}
      */
     String remark() default "";
 }

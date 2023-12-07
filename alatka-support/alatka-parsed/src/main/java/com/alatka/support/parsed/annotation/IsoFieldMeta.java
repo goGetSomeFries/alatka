@@ -8,33 +8,71 @@ import java.lang.annotation.*;
 /**
  * @author ybliu
  * @see MessageMeta
+ * @see com.alatka.support.parsed.context.IsoFieldDefinition
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.FIELD, ElementType.METHOD})
 public @interface IsoFieldMeta {
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setIndex(Integer)}
+     */
     int index();
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setDomainNo(Integer)}
+     */
     int domainNo();
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setPattern(String)}
+     */
     String pattern() default "";
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setFixed(Boolean)}
+     */
     boolean fixed();
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setLength(Integer)}
+     */
     int length();
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setMaxLength(Integer)}
+     */
     int maxLength() default -1;
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setExistSubdomain(Boolean)}
+     */
     boolean existSubDomain() default false;
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setSubdomainType(MessageDefinition.DomainType)}
+     * {@link MessageDefinition.DomainType}
+     */
     MessageDefinition.DomainType subdomainType() default MessageDefinition.DomainType.NONE;
 
+    /**
+     * TODO
+     */
     Class[] subDomain() default {};
 
-    FieldDefinition.ParseType domainType() default FieldDefinition.ParseType.ASCII;
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setParseType(FieldDefinition.ParseType)}
+     */
+    FieldDefinition.ParseType parseType() default FieldDefinition.ParseType.ASCII;
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setRemark(String)}
+     */
     String remark() default "";
 
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setStatus(Integer)}
+     */
     int status() default 1;
 }

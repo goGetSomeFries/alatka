@@ -13,23 +13,43 @@ import java.lang.annotation.*;
 @Target({ElementType.FIELD, ElementType.METHOD})
 public @interface FixedFieldMeta {
 
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setIndex(Integer)}
+     */
     int index();
 
-    String name();
-
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setPattern(String)}
+     */
     String pattern() default "";
 
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setFixed(Boolean)}
+     */
     boolean fixed() default true;
 
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setPageSizeName(String)}
+     */
     String pageSizeName() default "";
 
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setLength(Integer)}
+     */
     int length();
 
-    FieldDefinition.ParseType domainType() default FieldDefinition.ParseType.ASCII;
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setParseType(FieldDefinition.ParseType)}
+     */
+    FieldDefinition.ParseType parseType() default FieldDefinition.ParseType.ASCII;
 
-    int offset() default -1;
-
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setRemark(String)}
+     */
     String remark() default "";
 
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setStatus(Integer)}
+     */
     int status() default 1;
 }
