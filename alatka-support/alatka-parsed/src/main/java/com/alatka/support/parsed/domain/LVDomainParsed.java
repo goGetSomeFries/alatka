@@ -29,8 +29,11 @@ public class LVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
 
     @Override
     public byte[] pack(byte[] bytes, IsoFieldDefinition fieldDefinition) {
-        byte[] lengthBytes =
-                this.padding(String.valueOf(bytes.length).getBytes(), fieldDefinition.getLength(), FieldDefinition.FieldType.NUMBER);
+        byte[] lengthBytes = this.padding(
+                String.valueOf(bytes.length).getBytes(),
+                fieldDefinition.getLength(),
+                FieldDefinition.FieldType.NUMBER,
+                fieldDefinition);
         return BytesUtil.concat(lengthBytes, bytes);
     }
 

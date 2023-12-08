@@ -26,7 +26,7 @@ public class FixedDomainParsed extends AbstractDomainParsed<FieldDefinition> {
 
     @Override
     public byte[] pack(byte[] bytes, FieldDefinition fieldDefinition) {
-        return this.padding(bytes, fieldDefinition.getLength(), fieldDefinition.getFieldType());
+        return this.padding(bytes, fieldDefinition.getLength(), fieldDefinition.getFieldType(), fieldDefinition);
     }
 
     @Override

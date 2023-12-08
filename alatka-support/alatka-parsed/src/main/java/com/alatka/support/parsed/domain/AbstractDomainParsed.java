@@ -27,15 +27,16 @@ public abstract class AbstractDomainParsed<T extends FieldDefinition> implements
     /**
      * 报文域补字符
      *
-     * @param bytes     报文域字节数组
-     * @param length    报文域长度
-     * @param fieldType {@link FieldDefinition.FieldType}
+     * @param bytes      报文域字节数组
+     * @param length     报文域长度
+     * @param fieldType  {@link FieldDefinition.FieldType}
+     * @param definition
      * @return 结果字节数组
      */
-    protected byte[] padding(byte[] bytes, int length, FieldDefinition.FieldType fieldType) {
+    protected byte[] padding(byte[] bytes, int length, FieldDefinition.FieldType fieldType, FieldDefinition definition) {
         int paddingLength = length - bytes.length;
         if (paddingLength < 0) {
-            throw new RuntimeException("actual length: " + bytes.length + ", expected length: " + length);
+            throw new RuntimeException(messageDefinition + " -> " + definition + " actual length: " + bytes.length + ", expected length: " + length);
         }
         if (paddingLength == 0) {
             return bytes;

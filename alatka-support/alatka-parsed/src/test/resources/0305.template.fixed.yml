@@ -1,0 +1,19 @@
+alatka.parsed:
+  remark: 0305固定格式模板
+  message:
+    request:
+      - { "index": 1, "name": "trxType", "length": 4, "remark": "交易代码", "clazz": "java.lang.String" }
+      - { "index": 2, "name": "retCode", "length": 6, "remark": "响应码", "clazz": "java.lang.String" }
+      - { "index": 3, "name": "bnkNbr", "length": 4, "remark": "银行代号", "clazz": "java.lang.String" }
+      - { "index": 4, "name": "source", "length": 2, "remark": "交易来源", "clazz": "java.lang.String" }
+      - { "index": 5, "name": "brnNo", "length": 6, "remark": "网点代号", "clazz": "java.lang.String" }
+      - { "index": 6, "name": "opeNo", "length": 6, "remark": "操作员号", "clazz": "java.lang.String" }
+      - { "index": 7, "name": "seqNo", "length": 6, "remark": "流水号", "clazz": "java.lang.Integer" }
+    response:
+      - { "index": 1, "name": "trxType", "length": 4, "remark": "交易代码", "clazz": "java.lang.String" }
+      - { "index": 2, "name": "retCode", "length": 6, "remark": "响应码", "clazz": "java.lang.String" }
+      - { "index": 3, "name": "bnkNbr", "length": 4, "remark": "银行代号", "clazz": "java.lang.String" }
+      - { "index": 4, "name": "source", "length": 2, "remark": "交易来源", "clazz": "java.lang.String" }
+      - { "index": 5, "name": "brnNo", "length": 6, "remark": "网点代号", "clazz": "java.lang.String" }
+      - { "index": 6, "name": "opeNo", "length": 6, "remark": "操作员号", "clazz": "java.lang.String" }
+      - { "index": 7, "name": "seqNo", "length": 6, "remark": "流水号", "clazz": "java.lang.Integer" }

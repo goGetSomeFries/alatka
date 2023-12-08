@@ -1,9 +1,9 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.util.BytesUtil;
 
 import java.time.MonthDay;
+import java.time.format.DateTimeFormatter;
 
 /**
  * {@link MonthDay}类型报文域解析器
@@ -16,15 +16,8 @@ import java.time.MonthDay;
 public class MonthDayFieldBuilder extends TimeFieldBuilder<MonthDay> {
 
     @Override
-    protected MonthDay toObjectWithAscii(byte[] bytes, FieldDefinition fieldDefinition) {
-        String datetime = new String(bytes);
-        return MonthDay.parse(datetime, this.formatter(fieldDefinition));
-    }
-
-    @Override
-    protected MonthDay toObjectWithBcd(byte[] bytes, FieldDefinition fieldDefinition) {
-        String datetime = BytesUtil.fromBCD(bytes);
-        return MonthDay.parse(datetime, this.formatter(fieldDefinition));
+    protected MonthDay parse(String datetime, DateTimeFormatter formatter) {
+        return MonthDay.parse(datetime, formatter);
     }
 
     @Override

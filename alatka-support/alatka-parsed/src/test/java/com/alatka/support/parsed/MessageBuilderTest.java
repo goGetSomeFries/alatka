@@ -2,6 +2,7 @@ package com.alatka.support.parsed;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.definition.FixedYamlMessageDefinitionBuilder;
 import com.alatka.support.parsed.definition.IsoAnnotationMessageDefinitionBuilder;
 import com.alatka.support.parsed.definition.IsoYamlMessageDefinitionBuilder;
 import com.alatka.support.parsed.definition.MessageDefinitionBuilder;
@@ -10,13 +11,15 @@ import com.alatka.support.parsed.template.CupsHeader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class MessageBuilderTest {
 
@@ -148,12 +151,80 @@ public class MessageBuilderTest {
 
     @Test
     public void test07() {
-        Matcher matcher = Pattern.compile("^(\\w+)(@\\w+)?(\\$\\w+)?$").matcher("F63@SM$TLV");
-        if (matcher.find()) {
-            String domain = matcher.group(1);
-            String usage = matcher.group(2);
-            String domainType = matcher.group(3);
-        }
+        MessageDefinitionBuilder builder = new FixedYamlMessageDefinitionBuilder();
+        builder.build();
+
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        List<FieldDefinition> list = context.fieldDefinitions("fixed:0305:4118:request");
+        MessageHolder instance = new MessageHolder();
+        instance.put(list.get(0), "4118");
+        instance.put(list.get(1), null);
+        instance.put(list.get(2), "0305");
+        instance.put(list.get(3), "PR");
+        instance.put(list.get(4), "999990");
+        instance.put(list.get(5), "000000");
+        instance.put(list.get(6), 423817);
+        instance.put(list.get(7), "C1");
+        instance.put(list.get(8), "220881199438273288");
+        instance.put(list.get(9), null);
+        instance.put(list.get(10), "CUTAG");
+        instance.put(list.get(11), "");
+        instance.put(list.get(12), null);
+        instance.put(list.get(13), null);
+
+        byte[] bytes = MessageBuilder.pack(instance, "fixed:0305:4118:request");
+        MessageHolder object = MessageBuilder.unpack(bytes, "fixed:0305:4118:request");
+    }
+
+    @Test
+    public void test08() {
+        MessageDefinitionBuilder builder = new FixedYamlMessageDefinitionBuilder();
+        builder.build();
+
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        List<FieldDefinition> list1 = context.fieldDefinitions("fixed:0305:3006:page");
+        List<MessageHolder> elements = new ArrayList<>();
+        MessageHolder instance1 = new MessageHolder();
+        instance1.put(list1.get(0), 1);
+        instance1.put(list1.get(1), LocalDate.now());
+        instance1.put(list1.get(2), LocalDate.now());
+        instance1.put(list1.get(3), LocalTime.now());
+        instance1.put(list1.get(4), 39392);
+        instance1.put(list1.get(5), "DDAC");
+        MessageHolder instance2 = new MessageHolder();
+        instance2.put(list1.get(0), 2);
+        instance2.put(list1.get(1), LocalDate.now());
+        instance2.put(list1.get(2), LocalDate.now());
+        instance2.put(list1.get(3), LocalTime.now());
+        instance2.put(list1.get(4), 39392);
+        instance2.put(list1.get(5), "DDAC");
+        elements.add(instance1);
+        elements.add(instance2);
+
+        List<FieldDefinition> list = context.fieldDefinitions("fixed:0305:3006:response");
+        MessageHolder instance = new MessageHolder();
+        instance.put(list.get(0), "3006");
+        instance.put(list.get(1), null);
+        instance.put(list.get(2), "0305");
+        instance.put(list.get(3), "PR");
+        instance.put(list.get(4), "999990");
+        instance.put(list.get(5), "000000");
+        instance.put(list.get(6), 423817);
+        instance.put(list.get(7), "622544495959234");
+        instance.put(list.get(8), YearMonth.now());
+        instance.put(list.get(9), "1");
+        instance.put(list.get(10), 2);
+        instance.put(list.get(11), "1");
+        instance.put(list.get(12), elements);
+
+        byte[] bytes = MessageBuilder.pack(instance, "fixed:0305:3006:response");
+        MessageHolder object = MessageBuilder.unpack(bytes, "fixed:0305:3006:response");
+    }
+
+    @Test
+    public void test09() {
+        System.out.println("MMdd".matches("^[y|u]{1,4}\\w+"));
+        System.out.println(LocalDate.now().getYear());
     }
 
 }

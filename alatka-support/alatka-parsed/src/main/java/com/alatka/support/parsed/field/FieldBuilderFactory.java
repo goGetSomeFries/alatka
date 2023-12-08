@@ -28,6 +28,7 @@ public class FieldBuilderFactory {
                 new TLVSubdomainFieldBuilder(),
                 // datetime
                 new LocalDateTimeFieldBuilder(),
+                new CustomDateTimeFieldBuilder(),
                 new LocalDateFieldBuilder(),
                 new LocalTimeFieldBuilder(),
                 new DateFieldBuilder(),

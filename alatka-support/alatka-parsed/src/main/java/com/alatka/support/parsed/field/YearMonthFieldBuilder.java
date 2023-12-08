@@ -1,9 +1,9 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.util.BytesUtil;
 
 import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 
 /**
  * {@link YearMonth}类型报文域解析器
@@ -16,15 +16,8 @@ import java.time.YearMonth;
 public class YearMonthFieldBuilder extends TimeFieldBuilder<YearMonth> {
 
     @Override
-    protected YearMonth toObjectWithAscii(byte[] bytes, FieldDefinition fieldDefinition) {
-        String datetime = new String(bytes);
-        return YearMonth.parse(datetime, this.formatter(fieldDefinition));
-    }
-
-    @Override
-    protected YearMonth toObjectWithBcd(byte[] bytes, FieldDefinition fieldDefinition) {
-        String datetime = BytesUtil.fromBCD(bytes);
-        return YearMonth.parse(datetime, this.formatter(fieldDefinition));
+    protected YearMonth parse(String datetime, DateTimeFormatter formatter) {
+        return YearMonth.parse(datetime, formatter);
     }
 
     @Override

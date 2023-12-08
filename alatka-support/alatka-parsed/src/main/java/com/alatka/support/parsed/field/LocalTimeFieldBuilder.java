@@ -1,9 +1,9 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.util.BytesUtil;
 
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * {@link LocalTime}类型报文域解析器
@@ -16,15 +16,8 @@ import java.time.LocalTime;
 public class LocalTimeFieldBuilder extends TimeFieldBuilder<LocalTime> {
 
     @Override
-    protected LocalTime toObjectWithAscii(byte[] bytes, FieldDefinition fieldDefinition) {
-        String datetime = new String(bytes);
-        return LocalTime.parse(datetime, this.formatter(fieldDefinition));
-    }
-
-    @Override
-    protected LocalTime toObjectWithBcd(byte[] bytes, FieldDefinition fieldDefinition) {
-        String datetime = BytesUtil.fromBCD(bytes);
-        return LocalTime.parse(datetime, this.formatter(fieldDefinition));
+    protected LocalTime parse(String datetime, DateTimeFormatter formatter) {
+        return LocalTime.parse(datetime, formatter);
     }
 
     @Override

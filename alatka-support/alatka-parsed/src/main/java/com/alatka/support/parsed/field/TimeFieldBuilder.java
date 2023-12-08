@@ -17,22 +17,45 @@ import java.time.temporal.Temporal;
  */
 public abstract class TimeFieldBuilder<T> extends AbstractFieldBuilder<T> {
 
+    protected abstract T parse(String datetime, DateTimeFormatter formatter);
+
+    @Override
+    protected T toObjectWithAscii(byte[] bytes, FieldDefinition fieldDefinition) {
+        String datetime = new String(bytes);
+        if (!validate(datetime)) {
+            return null;
+        }
+        return this.parse(datetime, this.formatter(fieldDefinition.getPattern()));
+    }
+
+    @Override
+    protected T toObjectWithBcd(byte[] bytes, FieldDefinition fieldDefinition) {
+        String datetime = BytesUtil.fromBCD(bytes);
+        if (!validate(datetime)) {
+            return null;
+        }
+        return this.parse(datetime, this.formatter(fieldDefinition.getPattern()));
+    }
+
     @Override
     protected byte[] fromObjectToAscii(T value, FieldDefinition fieldDefinition) {
-        String datetime = this.formatter(fieldDefinition).format((Temporal) value);
+        String datetime = this.formatter(fieldDefinition.getPattern()).format((Temporal) value);
         return datetime.getBytes();
     }
 
     @Override
     protected byte[] fromObjectToBcd(T value, FieldDefinition fieldDefinition) {
-        String datetime = this.formatter(fieldDefinition).format((Temporal) value);
+        String datetime = this.formatter(fieldDefinition.getPattern()).format((Temporal) value);
         return BytesUtil.toBCD(datetime.getBytes());
     }
 
-    protected final DateTimeFormatter formatter(FieldDefinition fieldDefinition) {
-        String pattern = fieldDefinition.getPattern();
+    protected DateTimeFormatter formatter(String pattern) {
         return "yyyyMMddHHmmssSSS".equals(pattern) ?
                 new DateTimeFormatterBuilder().appendPattern("yyyyMMddHHmmss").appendValue(ChronoField.MILLI_OF_SECOND, 3).toFormatter() :
                 DateTimeFormatter.ofPattern(pattern);
+    }
+
+    private boolean validate(String datetime) {
+        return !datetime.matches("^0+$");
     }
 }

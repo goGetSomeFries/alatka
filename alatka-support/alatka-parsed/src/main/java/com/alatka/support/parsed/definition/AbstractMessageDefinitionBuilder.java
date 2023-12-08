@@ -4,7 +4,7 @@ import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 
-import java.time.temporal.Temporal;
+import java.time.temporal.TemporalAccessor;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -161,7 +161,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
     private boolean isNumberType(Class<?> clazz) {
         return Number.class.isAssignableFrom(clazz)
                 || Date.class.isAssignableFrom(clazz)
-                || Temporal.class.isAssignableFrom(clazz);
+                || TemporalAccessor.class.isAssignableFrom(clazz);
     }
 
     /**
