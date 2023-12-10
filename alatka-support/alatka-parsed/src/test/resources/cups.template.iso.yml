@@ -20,11 +20,11 @@ alatka.parsed:
       - { "domainNo": 4, "name": "amtTrans", "fixed": true, "length": 12, "remark": "交易金额", "clazz": "java.lang.Long" }
       - { "domainNo": 5, "name": "amtSettlmt", "fixed": true, "length": 12, "remark": "清算金额", "clazz": "java.lang.Long" }
       - { "domainNo": 6, "name": "amtCdhldrBil", "fixed": true, "length": 12,  "remark": "持卡人扣账金额", "clazz": "java.lang.Long" }
-      - { "domainNo": 7, "name": "transmsnDateTime", "fixed": true, "length": 10, "remark": "交易传输时间", "clazz": "java.time.LocalDateTime", "pattern": "MMddhhmmss" }
+      - { "domainNo": 7, "name": "transmsnDateTime", "fixed": true, "length": 10, "remark": "交易传输时间", "clazz": "java.time.LocalDateTime", "pattern": "MMddHHmmss" }
       - { "domainNo": 9, "name": "convRateSettlmt", "fixed": true, "length": 8, "remark": "清算汇率", "clazz": "java.lang.Integer" }
       - { "domainNo": 10, "name": "convRateCdhldrBil", "fixed": true, "length": 8, "remark": "持卡人扣账汇率", "clazz": "java.lang.Integer" }
       - { "domainNo": 11, "name": "sysTraceAuditNum", "fixed": true, "length": 6, "remark": "系统跟踪号", "clazz": "java.lang.Integer" }
-      - { "domainNo": 12, "name": "timeLocalTrans", "fixed": true, "length": 6, "remark": "受卡方所在地时间", "clazz": "java.time.LocalTime", "pattern": "hhmmss" }
+      - { "domainNo": 12, "name": "timeLocalTrans", "fixed": true, "length": 6, "remark": "受卡方所在地时间", "clazz": "java.time.LocalTime", "pattern": "HHmmss" }
       - { "domainNo": 13, "name": "dateLocalTrans", "fixed": true, "length": 4, "remark": "受卡方所在地日期", "clazz": "java.time.MonthDay", "pattern": "MMdd" }
       - { "domainNo": 14, "name": "dateExpr", "fixed": true, "length": 4, "remark": "卡有效期", "clazz": "java.time.YearMonth", "pattern": "yyMM" }
       - { "domainNo": 15, "name": "dateSettlmt", "fixed": true, "length": 4, "remark": "清算日期", "clazz": "java.time.MonthDay", "pattern": "MMdd" }
@@ -35,7 +35,7 @@ alatka.parsed:
       - { "domainNo": 23, "name": "cardSeqId", "fixed": true, "length": 3, "remark": "卡序列号", "clazz": "java.lang.String" }
       - { "domainNo": 25, "name": "posCondCode", "fixed": true, "length": 2, "remark": "服务点条件码", "clazz": "java.lang.String" }
       - { "domainNo": 26, "name": "posPinCaptrCode", "fixed": true, "length": 2, "remark": "服务点PIN获取码", "clazz": "java.lang.String" }
-      # - { "domainNo": 28, "name": "amtTransFee", "fixed": true, "length": 9, "remark": "交易费", "clazz": "java.lang.String" }
+      - { "domainNo": 28, "name": "amtTransFee", "fixed": true, "length": 9, "remark": "交易费", "clazz": "java.lang.String" }
       - { "domainNo": 32, "name": "acqInstIdCode", "fixed": false, "length": 2, "maxLength": 11, "remark": "代理机构标识码", "clazz": "java.lang.String" }
       - { "domainNo": 33, "name": "fwdInstIdCode", "fixed": false, "length": 2, "maxLength": 11, "remark": "发送机构标识码", "clazz": "java.lang.String" }
       - { "domainNo": 35, "name": "tracK2Data", "fixed": false, "length": 2, "maxLength": 37, "remark": "第二磁道数据", "clazz": "java.lang.String" }
@@ -95,7 +95,7 @@ alatka.parsed:
         - { "domainNo": 10, "name": "f61f10", "fixed": true, "length": 165, "remark": "安全信息校验值-安全认证信息", "existSubdomain": true, "subdomainType": "UV" }
       F61_F10@AR:
         - { "domainNo": 1, "name": "f61f10f1", "fixed": true, "length": 6, "remark": "SR流水号", "clazz": "java.lang.Integer" }
-        - { "domainNo": 2, "name": "f61f10f2", "fixed": true, "length": 19, "remark": "验证服务时间", "clazz": "java.time.LocalDateTime", "pattern": "yyyy-MM-dd hh:mm:ss" }
+        - { "domainNo": 2, "name": "f61f10f2", "fixed": true, "length": 19, "remark": "验证服务时间", "clazz": "java.time.LocalDateTime", "pattern": "yyyy-MM-dd HH:mm:ss" }
         - { "domainNo": 3, "name": "f61f10f3", "fixed": true, "length": 1, "remark": "发卡机构认证结果", "clazz": "java.lang.Integer" }
       F61_F10@CR:
         - { "domainNo": 1, "name": "f61f10f1", "fixed": true, "length": 1, "remark": "CAVV校验结果代码", "clazz": "java.lang.String" }

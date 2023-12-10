@@ -15,6 +15,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -294,5 +295,10 @@ public class MessageBuilderTest {
         res.setElements(elements);
         byte[] bytes = MessageBuilder.pack(res, Fixed3006Res.class);
         Fixed3006Res instance = MessageBuilder.unpack(bytes, Fixed3006Res.class);
+    }
+
+    @Test
+    public void test12() {
+        System.out.println(LocalTime.now().format(DateTimeFormatter.ofPattern("h")));
     }
 }
