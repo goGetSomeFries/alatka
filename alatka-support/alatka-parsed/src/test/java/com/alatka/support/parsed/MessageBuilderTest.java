@@ -2,12 +2,12 @@ package com.alatka.support.parsed;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
-import com.alatka.support.parsed.definition.FixedYamlMessageDefinitionBuilder;
-import com.alatka.support.parsed.definition.IsoAnnotationMessageDefinitionBuilder;
-import com.alatka.support.parsed.definition.IsoYamlMessageDefinitionBuilder;
-import com.alatka.support.parsed.definition.MessageDefinitionBuilder;
+import com.alatka.support.parsed.definition.*;
 import com.alatka.support.parsed.holder.MessageHolder;
-import com.alatka.support.parsed.template.CupsHeader;
+import com.alatka.support.parsed.template.IsoCupsHeader;
+import com.alatka.support.parsed.template.Fixed3006Page;
+import com.alatka.support.parsed.template.Fixed3006Res;
+import com.alatka.support.parsed.template.Fixed4118Req;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +15,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.YearMonth;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,7 +26,7 @@ public class MessageBuilderTest {
     public void test01() {
         MessageDefinitionBuilder builder = new IsoAnnotationMessageDefinitionBuilder("com.alatka.support");
         builder.build();
-        CupsHeader header = new CupsHeader();
+        IsoCupsHeader header = new IsoCupsHeader();
         header.setHeaderLength(46);
         header.setVersion("10000001");
         header.setMessageLength(1024);
@@ -39,8 +38,8 @@ public class MessageBuilderTest {
         header.setUserInfo("00000000");
         header.setRejectCode("00000");
 
-        byte[] bytes = MessageBuilder.pack(header, CupsHeader.class);
-        CupsHeader instance = MessageBuilder.unpack(bytes, CupsHeader.class);
+        byte[] bytes = MessageBuilder.pack(header, IsoCupsHeader.class);
+        IsoCupsHeader instance = MessageBuilder.unpack(bytes, IsoCupsHeader.class);
     }
 
     @Test
@@ -223,8 +222,77 @@ public class MessageBuilderTest {
 
     @Test
     public void test09() {
-        System.out.println("MMdd".matches("^[y|u]{1,4}\\w+"));
-        System.out.println(LocalDate.now().getYear());
+        MessageDefinitionBuilder builder = new FixedAnnotationMessageDefinitionBuilder("com.alatka.support.parsed.template");
+        builder.build();
+
+        Fixed4118Req req = new Fixed4118Req();
+        req.setTrxType("3006");
+        req.setRetCode(null);
+        req.setBnkNbr("0305");
+        req.setSource("PR");
+        req.setBrnNo("999990");
+        req.setOpeNo("000000");
+        req.setSeqNo(324321);
+        byte[] bytes = MessageBuilder.pack(req, Fixed4118Req.class);
+        Fixed4118Req instance = MessageBuilder.unpack(bytes, Fixed4118Req.class);
     }
 
+    @Test
+    public void test10() {
+        MessageDefinitionBuilder builder = new FixedAnnotationMessageDefinitionBuilder("com.alatka.support.parsed.template");
+        builder.build();
+
+        Fixed4118Req req = new Fixed4118Req();
+        req.setTrxType("3006");
+        req.setRetCode(null);
+        req.setBnkNbr("0305");
+        req.setSource("PR");
+        req.setBrnNo("999990");
+        req.setOpeNo("000000");
+        req.setSeqNo(324321);
+        byte[] bytes = MessageBuilder.pack(req, Fixed4118Req.class);
+        Fixed4118Req instance = MessageBuilder.unpack(bytes, Fixed4118Req.class);
+    }
+
+
+    @Test
+    public void test11() {
+        MessageDefinitionBuilder builder = new FixedAnnotationMessageDefinitionBuilder("com.alatka.support.parsed.template");
+        builder.build();
+
+        List<Fixed3006Page> elements = new ArrayList<>();
+        Fixed3006Page instance1 = new Fixed3006Page();
+        instance1.setMonthNbr(1);
+        instance1.setValDate(LocalDate.now());
+        instance1.setPurDate(LocalDate.now());
+        instance1.setPurTime(LocalTime.now());
+        instance1.setTranNo(39392);
+        instance1.setTranType("DDAC");
+        Fixed3006Page instance2 = new Fixed3006Page();
+        instance2.setMonthNbr(1);
+        instance2.setValDate(LocalDate.now());
+        instance2.setPurDate(LocalDate.now());
+        instance2.setPurTime(LocalTime.now());
+        instance2.setTranNo(39392);
+        instance2.setTranType("DDAC");
+        elements.add(instance1);
+        elements.add(instance2);
+
+        Fixed3006Res res = new Fixed3006Res();
+        res.setTrxType("3006");
+        res.setRetCode(null);
+        res.setBnkNbr("0305");
+        res.setSource("PR");
+        res.setBrnNo("999990");
+        res.setOpeNo("000000");
+        res.setSeqNo(324321);
+        res.setCardNbr("622544495959234");
+        res.setTranYM(YearMonth.now());
+        res.setOption("1");
+        res.setCounts(2);
+        res.setRtnInd("1");
+        res.setElements(elements);
+        byte[] bytes = MessageBuilder.pack(res, Fixed3006Res.class);
+        Fixed3006Res instance = MessageBuilder.unpack(bytes, Fixed3006Res.class);
+    }
 }

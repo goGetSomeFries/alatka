@@ -111,10 +111,10 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      */
     private String buildTemplateKey(MessageDefinition definition) {
         return Stream.of(definition.getType().name(),
-                definition.getGroup(),
-                definition.getKind().name(),
-                definition.getDomain(),
-                definition.getUsage())
+                        definition.getGroup(),
+                        definition.getKind().name(),
+                        definition.getDomain(),
+                        definition.getUsage())
                 .filter(s -> s != null && !s.isEmpty())
                 .collect(Collectors.joining(":"));
     }
@@ -134,7 +134,6 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
         }
         if (definition.getFieldType() == null) {
             FieldDefinition.FieldType fieldType = null;
-            // TODO
             if (this.isNumberType(definition.getClazz())) {
                 fieldType = FieldDefinition.FieldType.NUMBER;
             } else if (String.class == definition.getClazz()) {
@@ -189,6 +188,11 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * @return 配置源集合
      */
     protected abstract List<T> getSources();
+
+    /**
+     * @return {@link MessageDefinition.Type}
+     */
+    protected abstract MessageDefinition.Type type();
 
     /**
      * source & {@link MessageDefinition} container

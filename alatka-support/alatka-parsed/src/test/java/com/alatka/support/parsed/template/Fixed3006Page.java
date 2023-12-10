@@ -1,0 +1,199 @@
+package com.alatka.support.parsed.template;
+
+import com.alatka.support.parsed.annotation.FixedFieldMeta;
+import com.alatka.support.parsed.annotation.MessageMeta;
+import com.alatka.support.parsed.context.MessageDefinition;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.MonthDay;
+
+@MessageMeta(
+        type = MessageDefinition.Type.fixed,
+        group = "0305",
+        code = "3006",
+        kind = MessageDefinition.Kind.page,
+        remark = "信用卡账单明细查询")
+public class Fixed3006Page {
+    @FixedFieldMeta(index = 1, length = 3, remark = "月份序号")
+    private Integer monthNbr;
+    @FixedFieldMeta(index = 2, length = 8, remark = "入账日期", pattern = "yyyyMMdd")
+    private LocalDate valDate;
+    @FixedFieldMeta(index = 3, length = 8, remark = "记录日期", pattern = "yyyyMMdd")
+    private LocalDate purDate;
+    @FixedFieldMeta(index = 4, length = 8, remark = "消费时间", pattern = "HHmmssSS")
+    private LocalTime purTime;
+    @FixedFieldMeta(index = 5, length = 6, remark = "交易流水号")
+    private Integer tranNo;
+    @FixedFieldMeta(index = 6, length = 4, remark = "交易类型")
+    private String tranType;
+    @FixedFieldMeta(index = 7, length = 12, remark = "交易金额")
+    private BigDecimal amount;
+    @FixedFieldMeta(index = 8, length = 1, remark = "交易金额符号")
+    private String amountFl;
+    @FixedFieldMeta(index = 9, length = 6, remark = "授权代码")
+    private String authCode;
+    @FixedFieldMeta(index = 10, length = 42, remark = "交易描述1")
+    private String desline1;
+    @FixedFieldMeta(index = 11, length = 25, remark = "交易描述2")
+    private String desline2;
+    @FixedFieldMeta(index = 12, length = 4, remark = "卡号后四位")
+    private String cardEnd;
+    @FixedFieldMeta(index = 13, length = 3, remark = "货币代码")
+    private String currNum;
+    @FixedFieldMeta(index = 14, length = 1, remark = "保留字段1")
+    private String mpFlag;
+    @FixedFieldMeta(index = 15, length = 4, remark = "消费日期", pattern = "MMdd")
+    private MonthDay purDate1;
+    @FixedFieldMeta(index = 16, length = 1, remark = "撤销冲正标志")
+    private Integer revInd;
+    @FixedFieldMeta(index = 17, length = 4, remark = "商户类别")
+    private String mcc;
+    @FixedFieldMeta(index = 18, length = 1, remark = "人脸支付标志")
+    private Integer facePayFlag;
+
+    public Integer getMonthNbr() {
+        return monthNbr;
+    }
+
+    public void setMonthNbr(Integer monthNbr) {
+        this.monthNbr = monthNbr;
+    }
+
+    public LocalDate getValDate() {
+        return valDate;
+    }
+
+    public void setValDate(LocalDate valDate) {
+        this.valDate = valDate;
+    }
+
+    public LocalDate getPurDate() {
+        return purDate;
+    }
+
+    public void setPurDate(LocalDate purDate) {
+        this.purDate = purDate;
+    }
+
+    public LocalTime getPurTime() {
+        return purTime;
+    }
+
+    public void setPurTime(LocalTime purTime) {
+        this.purTime = purTime;
+    }
+
+    public Integer getTranNo() {
+        return tranNo;
+    }
+
+    public void setTranNo(Integer tranNo) {
+        this.tranNo = tranNo;
+    }
+
+    public String getTranType() {
+        return tranType;
+    }
+
+    public void setTranType(String tranType) {
+        this.tranType = tranType;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public String getAmountFl() {
+        return amountFl;
+    }
+
+    public void setAmountFl(String amountFl) {
+        this.amountFl = amountFl;
+    }
+
+    public String getAuthCode() {
+        return authCode;
+    }
+
+    public void setAuthCode(String authCode) {
+        this.authCode = authCode;
+    }
+
+    public String getDesline1() {
+        return desline1;
+    }
+
+    public void setDesline1(String desline1) {
+        this.desline1 = desline1;
+    }
+
+    public String getDesline2() {
+        return desline2;
+    }
+
+    public void setDesline2(String desline2) {
+        this.desline2 = desline2;
+    }
+
+    public String getCardEnd() {
+        return cardEnd;
+    }
+
+    public void setCardEnd(String cardEnd) {
+        this.cardEnd = cardEnd;
+    }
+
+    public String getCurrNum() {
+        return currNum;
+    }
+
+    public void setCurrNum(String currNum) {
+        this.currNum = currNum;
+    }
+
+    public String getMpFlag() {
+        return mpFlag;
+    }
+
+    public void setMpFlag(String mpFlag) {
+        this.mpFlag = mpFlag;
+    }
+
+    public MonthDay getPurDate1() {
+        return purDate1;
+    }
+
+    public void setPurDate1(MonthDay purDate1) {
+        this.purDate1 = purDate1;
+    }
+
+    public Integer getRevInd() {
+        return revInd;
+    }
+
+    public void setRevInd(Integer revInd) {
+        this.revInd = revInd;
+    }
+
+    public String getMcc() {
+        return mcc;
+    }
+
+    public void setMcc(String mcc) {
+        this.mcc = mcc;
+    }
+
+    public Integer getFacePayFlag() {
+        return facePayFlag;
+    }
+
+    public void setFacePayFlag(Integer facePayFlag) {
+        this.facePayFlag = facePayFlag;
+    }
+}

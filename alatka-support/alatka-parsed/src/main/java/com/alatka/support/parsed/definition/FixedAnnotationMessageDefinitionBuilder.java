@@ -22,6 +22,11 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
     }
 
     @Override
+    protected MessageDefinition.Type type() {
+        return MessageDefinition.Type.fixed;
+    }
+
+    @Override
     protected FixedFieldDefinition buildFieldDefinition(Field field) {
         FixedFieldDefinition fieldDefinition = new FixedFieldDefinition();
         FixedFieldMeta annotation = field.getAnnotation(FixedFieldMeta.class);

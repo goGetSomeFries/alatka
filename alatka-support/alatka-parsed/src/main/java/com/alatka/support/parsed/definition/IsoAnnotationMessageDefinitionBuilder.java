@@ -25,10 +25,15 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
     }
 
     @Override
+    protected MessageDefinition.Type type() {
+        return MessageDefinition.Type.iso;
+    }
+
+    @Override
     protected IsoFieldDefinition buildFieldDefinition(Field field) {
         IsoFieldDefinition fieldDefinition = new IsoFieldDefinition();
         IsoFieldMeta annotation = field.getAnnotation(IsoFieldMeta.class);
-        fieldDefinition.setIndex(annotation.index());
+        fieldDefinition.setIndex(annotation.index() == -1 ? annotation.domainNo() : annotation.index());
         fieldDefinition.setDomainNo(annotation.domainNo());
         fieldDefinition.setName(field.getName());
         fieldDefinition.setOriginClass(field.getType());
@@ -41,7 +46,7 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
 
         fieldDefinition.setMaxLength(fieldDefinition.getFixed() && annotation.maxLength() == -1 ?
                 fieldDefinition.getLength() : annotation.maxLength());
-        fieldDefinition.setExistSubdomain(annotation.existSubDomain());
+        fieldDefinition.setExistSubdomain(annotation.existSubdomain());
         if (fieldDefinition.getExistSubdomain()) {
             Class<?>[] classes = annotation.subDomain();
             Map<String, MessageDefinition> map = Stream.of(classes)

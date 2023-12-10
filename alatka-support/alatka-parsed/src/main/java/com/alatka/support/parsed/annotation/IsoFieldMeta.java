@@ -18,7 +18,7 @@ public @interface IsoFieldMeta {
     /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setIndex(Integer)}
      */
-    int index();
+    int index() default -1;
 
     /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setDomainNo(Integer)}
@@ -48,7 +48,7 @@ public @interface IsoFieldMeta {
     /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setExistSubdomain(Boolean)}
      */
-    boolean existSubDomain() default false;
+    boolean existSubdomain() default false;
 
     /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setSubdomainType(MessageDefinition.DomainType)}

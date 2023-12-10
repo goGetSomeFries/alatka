@@ -5,6 +5,7 @@ import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.holder.MessageHolder;
+import com.alatka.support.parsed.util.ClassUtil;
 import org.reflections.Reflections;
 
 import java.lang.reflect.Field;
@@ -28,7 +29,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
     @Override
     protected <S extends FieldDefinition> List<S> buildFieldDefinitions(MessageDefinition definition, Class<?> source) {
         List<Field> list = new ArrayList<>();
-        this.buildDeclaredFields(source, list);
+        ClassUtil.buildDeclaredFields(source, list);
 
         return list.stream()
                 .map(this::buildFieldDefinition)
@@ -36,29 +37,6 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
                 .sorted(Comparator.comparing(FieldDefinition::getIndex))
                 .collect(Collectors.toList());
     }
-
-    /**
-     * 获取（父）类字段
-     *
-     * @param clazz 配置类
-     * @param list  {@link Field}集合
-     */
-    private void buildDeclaredFields(Class<?> clazz, List<Field> list) {
-        list.addAll(Arrays.asList(clazz.getDeclaredFields()));
-        Class<?> superclass = clazz.getSuperclass();
-        if (superclass != null && superclass.isAnnotationPresent(MessageMeta.class)) {
-            this.buildDeclaredFields(superclass, list);
-        }
-    }
-
-    /**
-     * 构建{@link FieldDefinition}对象
-     *
-     * @param <S>   {@link FieldDefinition}
-     * @param field {@link Field}
-     * @return {@link FieldDefinition}
-     */
-    protected abstract <S extends FieldDefinition> S buildFieldDefinition(Field field);
 
     @Override
     protected List<MessageDefinition> buildMessageDefinitions(Class<?> source) {
@@ -91,12 +69,24 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         Reflections reflections = new Reflections(this.packageName);
         Set<Class<?>> set = reflections.getTypesAnnotatedWith(MessageMeta.class, true);
         ArrayList<Class<?>> list = new ArrayList<>(set);
-        list.sort(Comparator.comparing(this::buildMessageDefinition));
-        return list;
+        return list.stream()
+                .filter(clazz -> clazz.getAnnotation(MessageMeta.class).type() == this.type())
+                .sorted(Comparator.comparing(this::buildMessageDefinition))
+                .collect(Collectors.toList());
     }
 
     @Override
     public void refresh() {
         throw new UnsupportedOperationException("注解不支持动态加载");
     }
+
+    /**
+     * 构建{@link FieldDefinition}对象
+     *
+     * @param <S>   {@link FieldDefinition}
+     * @param field {@link Field}
+     * @return {@link FieldDefinition}
+     */
+    protected abstract <S extends FieldDefinition> S buildFieldDefinition(Field field);
+
 }

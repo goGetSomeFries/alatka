@@ -11,27 +11,27 @@ import com.alatka.support.parsed.context.MessageDefinition;
         code = "test",
         kind = MessageDefinition.Kind.header,
         remark = "银联8583报文头")
-public class CupsHeader {
+public class IsoCupsHeader {
 
-    @IsoFieldMeta(index = 0, domainNo = 1, fixed = true, length = 1, remark = "头长度", parseType = FieldDefinition.ParseType.BINARY)
+    @IsoFieldMeta(domainNo = 1, fixed = true, length = 1, remark = "头长度", parseType = FieldDefinition.ParseType.BINARY)
     private Integer headerLength;
-    @IsoFieldMeta(index = 1, domainNo = 2, fixed = true, length = 1, remark = "头标识和版本号", parseType = FieldDefinition.ParseType.BINARY)
+    @IsoFieldMeta(domainNo = 2, fixed = true, length = 1, remark = "头标识和版本号", parseType = FieldDefinition.ParseType.BINARY)
     private String version;
-    @IsoFieldMeta(index = 2, domainNo = 3, fixed = true, length = 4, remark = "报文长度")
+    @IsoFieldMeta(domainNo = 3, fixed = true, length = 4, remark = "报文长度")
     private Integer messageLength;
-    @IsoFieldMeta(index = 3, domainNo = 4, fixed = true, length = 11, remark = "目的ID")
+    @IsoFieldMeta(domainNo = 4, fixed = true, length = 11, remark = "目的ID")
     private String destinationId;
-    @IsoFieldMeta(index = 4, domainNo = 5, fixed = true, length = 11, remark = "源ID")
+    @IsoFieldMeta(domainNo = 5, fixed = true, length = 11, remark = "源ID")
     private String sourceId;
-    @IsoFieldMeta(index = 5, domainNo = 6, fixed = true, length = 3, remark = "保留使用")
+    @IsoFieldMeta(domainNo = 6, fixed = true, length = 3, remark = "保留使用")
     private byte[] reserved;
-    @IsoFieldMeta(index = 6, domainNo = 7, fixed = true, length = 1, remark = "批次号", parseType = FieldDefinition.ParseType.BINARY)
+    @IsoFieldMeta(domainNo = 7, fixed = true, length = 1, remark = "批次号", parseType = FieldDefinition.ParseType.BINARY)
     private String batchNum;
-    @IsoFieldMeta(index = 7, domainNo = 8, fixed = true, length = 8, remark = "交易信息")
+    @IsoFieldMeta(domainNo = 8, fixed = true, length = 8, remark = "交易信息")
     private String transInfo;
-    @IsoFieldMeta(index = 8, domainNo = 9, fixed = true, length = 1, remark = "用户信息", parseType = FieldDefinition.ParseType.BINARY)
+    @IsoFieldMeta(domainNo = 9, fixed = true, length = 1, remark = "用户信息", parseType = FieldDefinition.ParseType.BINARY)
     private String userInfo;
-    @IsoFieldMeta(index = 9, domainNo = 10, fixed = true, length = 5, remark = "拒绝码")
+    @IsoFieldMeta(domainNo = 10, fixed = true, length = 5, remark = "拒绝码")
     private String rejectCode;
 
     public Integer getHeaderLength() {

@@ -1,5 +1,5 @@
 alatka.parsed:
-  remark: 客户以及账户标签内容交易接口
+  remark: 客户以及账户标签内容交易
   message:
     request:
       - { "index": 1, "name": "trxType", "length": 4, "remark": "交易代码", "clazz": "java.lang.String" }

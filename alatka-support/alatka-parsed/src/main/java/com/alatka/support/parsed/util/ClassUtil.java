@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * @author ybliu
@@ -44,31 +46,38 @@ public class ClassUtil {
         }
     }
 
-    private static void buildDeclaredFields(Class<?> clazz, List<Field> list) {
+    public static void buildDeclaredFields(Class<?> clazz, List<Field> list) {
         list.addAll(Arrays.asList(clazz.getDeclaredFields()));
         Class<?> superclass = clazz.getSuperclass();
-        if (superclass != null) {
+        if (superclass != null && superclass != Object.class) {
             buildDeclaredFields(superclass, list);
         }
     }
 
     public static void setFieldValue(Object instance, String fieldName, Object value) {
         try {
-            Field field = instance.getClass().getDeclaredField(fieldName);
+            List<Field> list = new ArrayList<>();
+            buildDeclaredFields(instance.getClass(), list);
+            Map<String, Field> map = list.stream().collect(Collectors.toMap(Field::getName, Function.identity()));
+            Field field = map.get(fieldName);
             field.setAccessible(true);
             field.set(instance, value);
-        } catch (NoSuchFieldException | IllegalAccessException e) {
+        } catch (IllegalAccessException e) {
             throw new RuntimeException(e);
         }
     }
 
     public static Object getFieldValue(Object instance, String fieldName) {
         try {
-            Field field = instance.getClass().getDeclaredField(fieldName);
+            List<Field> list = new ArrayList<>();
+            buildDeclaredFields(instance.getClass(), list);
+            Map<String, Field> map = list.stream().collect(Collectors.toMap(Field::getName, Function.identity()));
+            Field field = map.get(fieldName);
             field.setAccessible(true);
             return field.get(instance);
-        } catch (NoSuchFieldException | IllegalAccessException e) {
+        } catch (IllegalAccessException e) {
             throw new RuntimeException(e);
         }
     }
+
 }

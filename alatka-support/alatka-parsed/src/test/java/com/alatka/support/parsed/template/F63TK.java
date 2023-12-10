@@ -13,7 +13,7 @@ import com.alatka.support.parsed.context.MessageDefinition;
         remark = "银联8583 63域")
 public class F63TK implements F63 {
 
-    @IsoFieldMeta(index = 0, domainNo = 0, fixed = true, length = 4, remark = "报文类型")
+    @IsoFieldMeta(domainNo = 0, fixed = true, length = 4, remark = "报文类型")
     private String messageType;
 
 }

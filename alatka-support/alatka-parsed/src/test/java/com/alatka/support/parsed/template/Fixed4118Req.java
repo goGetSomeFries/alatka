@@ -1,0 +1,85 @@
+package com.alatka.support.parsed.template;
+
+import com.alatka.support.parsed.annotation.FixedFieldMeta;
+import com.alatka.support.parsed.annotation.MessageMeta;
+import com.alatka.support.parsed.context.MessageDefinition;
+
+@MessageMeta(
+        type = MessageDefinition.Type.fixed,
+        group = "0305",
+        code = "4118",
+        kind = MessageDefinition.Kind.request,
+        remark = "客户以及账户标签内容交易")
+public class Fixed4118Req extends FixedHeader {
+
+    @FixedFieldMeta(index = 8, length = 8, remark = "标志位")
+    private String option;
+    @FixedFieldMeta(index = 9, length = 19, remark = "证件号码")
+    private String custNbr;
+    @FixedFieldMeta(index = 10, length = 19, remark = "卡号")
+    private String cardNbr;
+    @FixedFieldMeta(index = 11, length = 5, remark = "标签类型")
+    private String tagType;
+    @FixedFieldMeta(index = 12, length = 4, remark = "标签代码")
+    private String tagCode;
+    @FixedFieldMeta(index = 13, length = 20, remark = "标签内容")
+    private String tagInfo;
+    @FixedFieldMeta(index = 14, length = 500, remark = "保留域")
+    private String resvd;
+
+    public String getOption() {
+        return option;
+    }
+
+    public String getCustNbr() {
+        return custNbr;
+    }
+
+    public void setCustNbr(String custNbr) {
+        this.custNbr = custNbr;
+    }
+
+    public String getCardNbr() {
+        return cardNbr;
+    }
+
+    public void setCardNbr(String cardNbr) {
+        this.cardNbr = cardNbr;
+    }
+
+    public String getTagType() {
+        return tagType;
+    }
+
+    public void setTagType(String tagType) {
+        this.tagType = tagType;
+    }
+
+    public String getTagCode() {
+        return tagCode;
+    }
+
+    public void setTagCode(String tagCode) {
+        this.tagCode = tagCode;
+    }
+
+    public String getTagInfo() {
+        return tagInfo;
+    }
+
+    public void setTagInfo(String tagInfo) {
+        this.tagInfo = tagInfo;
+    }
+
+    public String getResvd() {
+        return resvd;
+    }
+
+    public void setResvd(String resvd) {
+        this.resvd = resvd;
+    }
+
+    public void setOption(String option) {
+        this.option = option;
+    }
+}

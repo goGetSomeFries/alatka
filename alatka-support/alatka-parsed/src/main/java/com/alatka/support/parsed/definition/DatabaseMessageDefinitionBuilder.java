@@ -26,4 +26,9 @@ public abstract class DatabaseMessageDefinitionBuilder extends AbstractMessageDe
     protected List<Object> getSources() {
         return null;
     }
+
+    @Override
+    protected MessageDefinition.Type type() {
+        return null;
+    }
 }

@@ -34,6 +34,9 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
         if (definition.getFixed() && definition.getMaxLength() == null) {
             definition.setMaxLength(definition.getLength());
         }
+        if (definition.getIndex() == null) {
+            definition.setIndex(definition.getDomainNo());
+        }
         if (definition.getExistSubdomain()) {
             if (definition.getClazz() == null) {
                 definition.setOriginClass(MessageHolder.class);
@@ -58,8 +61,7 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
     }
 
     @Override
-    protected String fileSuffix() {
-        return ".iso.yml";
+    protected MessageDefinition.Type type() {
+        return MessageDefinition.Type.iso;
     }
-
 }

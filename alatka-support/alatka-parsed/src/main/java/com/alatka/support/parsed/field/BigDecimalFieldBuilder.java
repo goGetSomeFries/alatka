@@ -33,7 +33,7 @@ public class BigDecimalFieldBuilder extends NumberFieldBuilder<BigDecimal> {
 
     @Override
     protected BigDecimal toObjectWithAscii(byte[] bytes, FieldDefinition fieldDefinition) {
-        return null;
+        return new BigDecimal(new String(bytes));
     }
 
     @Override

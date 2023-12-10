@@ -154,7 +154,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
 
     @Override
     protected List<Path> getSources() {
-        return FileUtil.getClasspathFiles(this.classpath, "*" + this.fileSuffix());
+        return FileUtil.getClasspathFiles(this.classpath, "*." + this.type() + ".yml");
     }
 
     /**
@@ -172,12 +172,5 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
      * @return {@link FieldDefinition} type
      */
     protected abstract <S extends FieldDefinition> Class<S> fieldDefinitionClass();
-
-    /**
-     * yaml配置文件后缀
-     *
-     * @return yaml配置文件后缀
-     */
-    protected abstract String fileSuffix();
 
 }

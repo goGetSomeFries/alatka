@@ -46,7 +46,7 @@ public class FixedYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuil
     }
 
     @Override
-    protected String fileSuffix() {
-        return ".fixed.yml";
+    protected MessageDefinition.Type type() {
+        return MessageDefinition.Type.fixed;
     }
 }
