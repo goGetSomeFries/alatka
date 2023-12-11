@@ -16,41 +16,41 @@ import java.time.MonthDay;
         kind = MessageDefinition.Kind.page,
         remark = "信用卡账单明细查询")
 public class Fixed3006Page {
-    @FixedFieldMeta(index = 1, length = 3, remark = "月份序号")
+    @FixedFieldMeta(domainNo = 1, length = 3, remark = "月份序号")
     private Integer monthNbr;
-    @FixedFieldMeta(index = 2, length = 8, remark = "入账日期", pattern = "yyyyMMdd")
+    @FixedFieldMeta(domainNo = 2, length = 8, remark = "入账日期", pattern = "yyyyMMdd")
     private LocalDate valDate;
-    @FixedFieldMeta(index = 3, length = 8, remark = "记录日期", pattern = "yyyyMMdd")
+    @FixedFieldMeta(domainNo = 3, length = 8, remark = "记录日期", pattern = "yyyyMMdd")
     private LocalDate purDate;
-    @FixedFieldMeta(index = 4, length = 8, remark = "消费时间", pattern = "HHmmssSS")
+    @FixedFieldMeta(domainNo = 4, length = 8, remark = "消费时间", pattern = "HHmmssSS")
     private LocalTime purTime;
-    @FixedFieldMeta(index = 5, length = 6, remark = "交易流水号")
+    @FixedFieldMeta(domainNo = 5, length = 6, remark = "交易流水号")
     private Integer tranNo;
-    @FixedFieldMeta(index = 6, length = 4, remark = "交易类型")
+    @FixedFieldMeta(domainNo = 6, length = 4, remark = "交易类型")
     private String tranType;
-    @FixedFieldMeta(index = 7, length = 12, remark = "交易金额")
+    @FixedFieldMeta(domainNo = 7, length = 12, remark = "交易金额")
     private BigDecimal amount;
-    @FixedFieldMeta(index = 8, length = 1, remark = "交易金额符号")
+    @FixedFieldMeta(domainNo = 8, length = 1, remark = "交易金额符号")
     private String amountFl;
-    @FixedFieldMeta(index = 9, length = 6, remark = "授权代码")
+    @FixedFieldMeta(domainNo = 9, length = 6, remark = "授权代码")
     private String authCode;
-    @FixedFieldMeta(index = 10, length = 42, remark = "交易描述1")
+    @FixedFieldMeta(domainNo = 10, length = 42, remark = "交易描述1")
     private String desline1;
-    @FixedFieldMeta(index = 11, length = 25, remark = "交易描述2")
+    @FixedFieldMeta(domainNo = 11, length = 25, remark = "交易描述2")
     private String desline2;
-    @FixedFieldMeta(index = 12, length = 4, remark = "卡号后四位")
+    @FixedFieldMeta(domainNo = 12, length = 4, remark = "卡号后四位")
     private String cardEnd;
-    @FixedFieldMeta(index = 13, length = 3, remark = "货币代码")
+    @FixedFieldMeta(domainNo = 13, length = 3, remark = "货币代码")
     private String currNum;
-    @FixedFieldMeta(index = 14, length = 1, remark = "保留字段1")
+    @FixedFieldMeta(domainNo = 14, length = 1, remark = "保留字段1")
     private String mpFlag;
-    @FixedFieldMeta(index = 15, length = 4, remark = "消费日期", pattern = "MMdd")
+    @FixedFieldMeta(domainNo = 15, length = 4, remark = "消费日期", pattern = "MMdd")
     private MonthDay purDate1;
-    @FixedFieldMeta(index = 16, length = 1, remark = "撤销冲正标志")
+    @FixedFieldMeta(domainNo = 16, length = 1, remark = "撤销冲正标志")
     private Integer revInd;
-    @FixedFieldMeta(index = 17, length = 4, remark = "商户类别")
+    @FixedFieldMeta(domainNo = 17, length = 4, remark = "商户类别")
     private String mcc;
-    @FixedFieldMeta(index = 18, length = 1, remark = "人脸支付标志")
+    @FixedFieldMeta(domainNo = 18, length = 1, remark = "人脸支付标志")
     private Integer facePayFlag;
 
     public Integer getMonthNbr() {

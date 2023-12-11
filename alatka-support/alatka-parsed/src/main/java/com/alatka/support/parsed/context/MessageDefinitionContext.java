@@ -40,11 +40,11 @@ public class MessageDefinitionContext {
     }
 
     public MessageDefinition messageDefinition(MessageDefinition condition) {
-        return messageDefinition(condition.identity());
+        return this.messageDefinition(condition.identity());
     }
 
     public MessageDefinition messageDefinition(String key) {
-        return messageDefinitionMap.get(key);
+        return this.messageDefinitionMap.get(key);
     }
 
     public List<MessageDefinition> messageDefinitionByFuzzy(MessageDefinition condition) {
@@ -52,7 +52,7 @@ public class MessageDefinitionContext {
     }
 
     public List<MessageDefinition> messageDefinitionByFuzzy(String condition) {
-        return messageDefinitionMap.entrySet().stream()
+        return this.messageDefinitionMap.entrySet().stream()
                 .filter(entry -> entry.getKey().startsWith(condition))
                 .map(Map.Entry::getValue)
                 .collect(Collectors.toList());
@@ -62,13 +62,37 @@ public class MessageDefinitionContext {
         this.fieldDefinitionsMap.put(definition, list);
     }
 
+    public List<FieldDefinition> fieldDefinitions(String key) {
+        MessageDefinition definition = this.messageDefinition(key);
+        return this.fieldDefinitions(definition);
+    }
+
     public List<FieldDefinition> fieldDefinitions(MessageDefinition definition) {
         return this.fieldDefinitionsMap.get(definition);
     }
 
-    public List<FieldDefinition> fieldDefinitions(String key) {
-        MessageDefinition definition = this.messageDefinition(key);
-        return fieldDefinitionsMap.get(definition);
+    public FieldDefinition fieldDefinition(MessageDefinition messageDefinition, Integer domainNo) {
+        return this.fieldDefinitions(messageDefinition).stream()
+                .filter(definition -> domainNo.compareTo(definition.getDomainNo()) == 0)
+                .findFirst().orElse(null);
+    }
+
+    public FieldDefinition fieldDefinition(MessageDefinition messageDefinition, String fieldName) {
+        return this.fieldDefinitions(messageDefinition).stream()
+                .filter(definition -> fieldName.equals(definition.getName()))
+                .findFirst().orElse(null);
+    }
+
+    public FieldDefinition fieldDefinition(String key, Integer domainNo) {
+        return this.fieldDefinitions(key).stream()
+                .filter(definition -> domainNo.compareTo(definition.getDomainNo()) == 0)
+                .findFirst().orElse(null);
+    }
+
+    public FieldDefinition fieldDefinition(String key, String fieldName) {
+        return this.fieldDefinitions(key).stream()
+                .filter(definition -> fieldName.equals(definition.getName()))
+                .findFirst().orElse(null);
     }
 
     public static MessageDefinitionContext getInstance() {

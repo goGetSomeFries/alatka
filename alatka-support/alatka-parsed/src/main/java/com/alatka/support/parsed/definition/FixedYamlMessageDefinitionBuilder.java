@@ -25,8 +25,8 @@ public class FixedYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuil
     @Override
     protected void postBuildFieldDefinition(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         FixedFieldDefinition definition = (FixedFieldDefinition) fieldDefinition;
-        if (definition.getDomainNo() == null) {
-            definition.setDomainNo(definition.getIndex());
+        if (definition.getIndex() == null) {
+            definition.setIndex(definition.getDomainNo());
         }
         if (definition.getFixed() == null) {
             definition.setFixed(Boolean.TRUE);

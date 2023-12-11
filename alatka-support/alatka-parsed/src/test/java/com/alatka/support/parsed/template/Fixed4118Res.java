@@ -12,19 +12,19 @@ import com.alatka.support.parsed.context.MessageDefinition;
         remark = "客户以及账户标签内容交易")
 public class Fixed4118Res extends FixedHeader {
 
-    @FixedFieldMeta(index = 8, length = 8, remark = "标志位")
+    @FixedFieldMeta(domainNo = 8, length = 8, remark = "标志位")
     private String option;
-    @FixedFieldMeta(index = 9, length = 19, remark = "证件号码")
+    @FixedFieldMeta(domainNo = 9, length = 19, remark = "证件号码")
     private String custNbr;
-    @FixedFieldMeta(index = 10, length = 19, remark = "卡号")
+    @FixedFieldMeta(domainNo = 10, length = 19, remark = "卡号")
     private String cardNbr;
-    @FixedFieldMeta(index = 11, length = 5, remark = "标签类型")
+    @FixedFieldMeta(domainNo = 11, length = 5, remark = "标签类型")
     private String tagType;
-    @FixedFieldMeta(index = 12, length = 4, remark = "标签代码")
+    @FixedFieldMeta(domainNo = 12, length = 4, remark = "标签代码")
     private String tagCode;
-    @FixedFieldMeta(index = 13, length = 20, remark = "标签内容")
+    @FixedFieldMeta(domainNo = 13, length = 20, remark = "标签内容")
     private String tagInfo;
-    @FixedFieldMeta(index = 14, length = 500, remark = "保留域")
+    @FixedFieldMeta(domainNo = 14, length = 500, remark = "保留域")
     private String resvd;
 
     public String getOption() {

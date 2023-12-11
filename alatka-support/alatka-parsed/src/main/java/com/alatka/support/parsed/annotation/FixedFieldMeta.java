@@ -16,7 +16,7 @@ public @interface FixedFieldMeta {
     /**
      * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setIndex(Integer)}
      */
-    int index();
+    int domainNo();
 
     /**
      * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setPattern(String)}

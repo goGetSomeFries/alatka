@@ -29,7 +29,7 @@ public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, 
                 .map(entry -> {
                     byte[] usageBytes = entry.getKey().getBytes();
                     byte[] valueBytes = MessageBuilder.pack(entry.getValue(), usageMap.get(entry.getKey()));
-                    byte[] lenBytes = String.format("%" + USAGE_LEN_LENGTH + "0d", valueBytes.length).getBytes();
+                    byte[] lenBytes = String.format("%0" + USAGE_LEN_LENGTH + "d", valueBytes.length).getBytes();
                     return BytesUtil.concat(usageBytes, lenBytes, valueBytes);
                 }).reduce(new byte[0], BytesUtil::concat);
     }

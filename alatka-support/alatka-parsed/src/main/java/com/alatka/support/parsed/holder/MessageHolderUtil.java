@@ -18,12 +18,10 @@ public class MessageHolderUtil {
         if (instance instanceof MessageHolder) {
             return ((MessageHolder) instance).getByDomainNo(domainNo);
         }
-        String fieldName = MessageDefinitionContext.getInstance().fieldDefinitions(messageDefinition)
-                .stream()
-                .filter(definition -> definition.getDomainNo().equals(domainNo))
-                .map(FieldDefinition::getName)
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(""));
-        return (T) ClassUtil.getFieldValue(instance, fieldName);
+        FieldDefinition definition = MessageDefinitionContext.getInstance().fieldDefinition(messageDefinition, domainNo);
+        if (definition == null) {
+            throw new IllegalArgumentException(messageDefinition + ", domainNo: " + domainNo);
+        }
+        return (T) ClassUtil.getFieldValue(instance, definition.getName());
     }
 }

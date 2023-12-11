@@ -4,24 +4,24 @@ import com.alatka.support.parsed.annotation.FixedFieldMeta;
 
 public class FixedHeader {
 
-    @FixedFieldMeta(index = 1, length = 4, remark = "交易代码")
+    @FixedFieldMeta(domainNo = 1, length = 4, remark = "交易代码")
     private String trxType;
 
-    @FixedFieldMeta(index = 2, length = 6, remark = "响应码")
+    @FixedFieldMeta(domainNo = 2, length = 6, remark = "响应码")
     private String retCode;
 
-    @FixedFieldMeta(index = 3, length = 4, remark = "银行代号")
+    @FixedFieldMeta(domainNo = 3, length = 4, remark = "银行代号")
     private String bnkNbr;
 
-    @FixedFieldMeta(index = 5, length = 2, remark = "网点代号")
+    @FixedFieldMeta(domainNo = 5, length = 2, remark = "网点代号")
     private String source;
 
-    @FixedFieldMeta(index = 4, length = 6, remark = "交易来源")
+    @FixedFieldMeta(domainNo = 4, length = 6, remark = "交易来源")
     private String brnNo;
-    @FixedFieldMeta(index = 6, length = 6, remark = "操作员号")
+    @FixedFieldMeta(domainNo = 6, length = 6, remark = "操作员号")
     private String opeNo;
 
-    @FixedFieldMeta(index = 7, length = 6, remark = "流水号")
+    @FixedFieldMeta(domainNo = 7, length = 6, remark = "流水号")
     private Integer seqNo;
 
     public String getTrxType() {

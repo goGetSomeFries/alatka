@@ -12,6 +12,7 @@ import com.alatka.support.parsed.util.ClassUtil;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -37,11 +38,15 @@ public class MessageBuilder {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
         List<FieldDefinition> fieldDefinitions = context.fieldDefinitions(definition);
 
+        AtomicReference<Map<Integer, Boolean>> bitmap = new AtomicReference<>(new HashMap<>(0));
         return fieldDefinitions.stream()
+//                .filter(fieldDefinition -> filter(bitmap, definition, fieldDefinition, instance))
                 .map(fieldDefinition -> {
                     FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, definition, fieldDefinition);
-                    return fieldBuilder.serialize(instance, fieldDefinition);
-                }).reduce(new byte[0], BytesUtil::concat);
+                    byte[] bytes = fieldBuilder.serialize(instance, fieldDefinition);
+                    return bytes;
+                })
+                .reduce(new byte[0], BytesUtil::concat);
     }
 
     public static <T> T unpack(byte[] bytes, Class<T> clazz) {
@@ -60,7 +65,7 @@ public class MessageBuilder {
         Object instance = ClassUtil.newInstance(definition.getHolder());
         AtomicInteger counter = new AtomicInteger(0);
 
-        Map<Integer, Boolean> bitmap = new HashMap<>(0);
+        AtomicReference<Map<Integer, Boolean>> bitmap = new AtomicReference<>(new HashMap<>(0));
         List<FieldDefinition> fieldDefinitions = context.fieldDefinitions(definition);
         fieldDefinitions.stream()
                 .filter(fieldDefinition -> filter(bitmap, definition, fieldDefinition, instance))
@@ -108,19 +113,31 @@ public class MessageBuilder {
         return list.stream().filter(tagMap::containsKey).map(tagMap::get).collect(Collectors.toList());
     }
 
-    private static boolean filter(Map<Integer, Boolean> bitmap,
+    private static boolean filter(AtomicReference<Map<Integer, Boolean>> bitmap,
                                   MessageDefinition messageDefinition,
                                   FieldDefinition fieldDefinition,
                                   Object instance) {
         if (MessageDefinition.Type.iso == messageDefinition.getType()
                 && MessageDefinition.Kind.payload == messageDefinition.getKind()
                 && fieldDefinition.getDomainNo() > 1) {
-            if (bitmap.isEmpty()) {
-                bitmap = MessageHolderUtil.getByDomainNo(messageDefinition, instance, 1);
+            if (bitmap.get().isEmpty()) {
+                bitmap.set(MessageHolderUtil.getByDomainNo(messageDefinition, instance, 1));
             }
-            return bitmap.get(fieldDefinition.getDomainNo());
+            return bitmap.get().get(fieldDefinition.getDomainNo());
         }
         return true;
+    }
+
+    private static void setBitmap(AtomicReference<Map<Integer, Boolean>> bitmap,
+                                  MessageDefinition messageDefinition,
+                                  FieldDefinition fieldDefinition,
+                                  byte[] bytes) {
+        if (MessageDefinition.Type.iso == messageDefinition.getType()
+                && MessageDefinition.Kind.payload == messageDefinition.getKind()
+                && fieldDefinition.getDomainNo() == 1) {
+            Map<Integer, Boolean> result = null;
+            bitmap.set(result);
+        }
     }
 
 }

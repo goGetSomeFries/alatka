@@ -16,17 +16,17 @@ import java.util.List;
         remark = "信用卡账单明细查询")
 public class Fixed3006Res extends FixedHeader {
 
-    @FixedFieldMeta(index = 8, length = 19, remark = "卡号")
+    @FixedFieldMeta(domainNo = 8, length = 19, remark = "卡号")
     private String cardNbr;
-    @FixedFieldMeta(index = 9, length = 4, remark = "证件号码")
+    @FixedFieldMeta(domainNo = 9, length = 4, remark = "证件号码")
     private YearMonth tranYM;
-    @FixedFieldMeta(index = 10, length = 1, remark = "币种选项")
+    @FixedFieldMeta(domainNo = 10, length = 1, remark = "币种选项")
     private String option;
-    @FixedFieldMeta(index = 11, length = 2, remark = "本次返回交易条数")
+    @FixedFieldMeta(domainNo = 11, length = 2, remark = "本次返回交易条数")
     private Integer counts;
-    @FixedFieldMeta(index = 12, length = 1, remark = "翻页标志")
+    @FixedFieldMeta(domainNo = 12, length = 1, remark = "翻页标志")
     private String rtnInd;
-    @FixedFieldMeta(index = 13, fixed = false, length = 141, remark = "集合", pageSizeName = "counts", parseType = FieldDefinition.ParseType.NONE)
+    @FixedFieldMeta(domainNo = 13, fixed = false, length = 141, remark = "集合", pageSizeName = "counts", parseType = FieldDefinition.ParseType.NONE)
     private List<Fixed3006Page> elements;
 
     public String getCardNbr() {
