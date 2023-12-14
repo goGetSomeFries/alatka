@@ -308,4 +308,8 @@ public class MessageBuilderTest {
         byte[] bytes = MessageBuilder.pack(instance, "iso:cups:test:payload");
         MessageHolder result = MessageBuilder.unpack(bytes, "iso:cups:test:payload");
     }
+
+    @Test
+    public void test13() {
+    }
 }

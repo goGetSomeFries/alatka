@@ -24,6 +24,14 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder<Map<Integer, Boolea
 
     private Object messageHolder;
 
+    public static Map<Integer, Boolean> generate(byte[] bytes) {
+        int length = bytes.length * 8;
+        String bitmapStr = BytesUtil.toString(bytes);
+        Map<Integer, Boolean> bitmap = new HashMap<>(length);
+        IntStream.range(0, length).forEach(i -> bitmap.put(i + 1, bitmapStr.charAt(i) == '1'));
+        return bitmap;
+    }
+
     @Override
     protected boolean returnIfNull() {
         return false;
@@ -31,11 +39,7 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder<Map<Integer, Boolea
 
     @Override
     protected Map<Integer, Boolean> toObjectWithBinary(byte[] bytes, FieldDefinition fieldDefinition) {
-        int length = bytes.length * 8;
-        String bitmapStr = BytesUtil.toString(bytes);
-        Map<Integer, Boolean> bitmap = new HashMap<>(length);
-        IntStream.range(0, length).forEach(i -> bitmap.put(i + 1, bitmapStr.charAt(i) == '1'));
-        return bitmap;
+        return generate(bytes);
     }
 
     @Override

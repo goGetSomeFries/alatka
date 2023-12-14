@@ -71,7 +71,7 @@ public abstract class AbstractFieldBuilder<T> implements FieldBuilder {
     }
 
     @Override
-    public void deserialize(byte[] bytes, FieldDefinition fieldDefinition, Object instance, AtomicInteger counter) {
+    public Object deserialize(byte[] bytes, FieldDefinition fieldDefinition, Object instance, AtomicInteger counter) {
         // 1.解析报文域字节数组
         byte[] valueBytes = DomainParsedFactory.getInstance(instance, this.messageDefinition, fieldDefinition)
                 .unpack(bytes, fieldDefinition, counter);
@@ -79,6 +79,8 @@ public abstract class AbstractFieldBuilder<T> implements FieldBuilder {
         T value = this.toObject(valueBytes, fieldDefinition);
         // 3.属性赋值
         this.setValue(instance, fieldDefinition, value);
+
+        return value;
     }
 
     /**

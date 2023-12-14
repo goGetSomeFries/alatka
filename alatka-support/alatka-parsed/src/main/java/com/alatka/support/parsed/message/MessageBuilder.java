@@ -1,0 +1,106 @@
+package com.alatka.support.parsed.message;
+
+import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.field.FieldBuilder;
+import com.alatka.support.parsed.field.FieldBuilderFactory;
+import com.alatka.support.parsed.util.BytesUtil;
+import com.alatka.support.parsed.util.ClassUtil;
+
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/**
+ * 报文打包/解包器
+ *
+ * @author ybliu
+ * @see IsoMessageBuilder
+ * @see FixedMessageBuilder
+ */
+public abstract class MessageBuilder {
+
+    protected MessageDefinition definition;
+
+    protected MessageBuilder() {
+    }
+
+    public static <T> MessageBuilder init(Class<T> clazz) {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        MessageDefinition definition = context.messageDefinition(clazz);
+        return init(definition);
+    }
+
+    public static MessageBuilder init(String key) {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        MessageDefinition definition = context.messageDefinition(key);
+        return init(definition);
+    }
+
+    public static MessageBuilder init(MessageDefinition definition) {
+        MessageBuilder messageBuilder = definition.getType() == MessageDefinition.Type.fixed ?
+                new FixedMessageBuilder() : new IsoMessageBuilder();
+        messageBuilder.definition = definition;
+        return messageBuilder;
+    }
+
+    public <T> byte[] pack(T instance) {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        List<FieldDefinition> fieldDefinitions = context.fieldDefinitions(this.definition);
+
+        return fieldDefinitions.stream()
+                .filter(this::filter)
+                .map(fieldDefinition -> {
+                    FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, this.definition, fieldDefinition);
+                    byte[] bytes = fieldBuilder.serialize(instance, fieldDefinition);
+                    return new Wrapper(bytes, fieldDefinition);
+                })
+                .peek(wrapper -> this.postProcess(wrapper.fieldDefinition, instance, wrapper.value))
+                .map(wrapper -> (byte[]) wrapper.value)
+                .reduce(new byte[0], BytesUtil::concat);
+    }
+
+    public <T> T unpack(byte[] bytes) {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        Object instance = ClassUtil.newInstance(this.definition.getHolder());
+        AtomicInteger counter = new AtomicInteger(0);
+
+        List<FieldDefinition> fieldDefinitions = context.fieldDefinitions(definition);
+        fieldDefinitions.stream()
+                .filter(this::filter)
+                .map(fieldDefinition -> {
+                    FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, definition, fieldDefinition);
+                    Object value = fieldBuilder.deserialize(bytes, fieldDefinition, instance, counter);
+                    return new Wrapper(value, fieldDefinition);
+                })
+                .forEach(wrapper -> this.postProcess(wrapper.fieldDefinition, instance, wrapper.value));
+        return (T) instance;
+    }
+
+    /**
+     * TODO
+     *
+     * @param fieldDefinition {@link FieldDefinition}
+     * @return
+     */
+    protected abstract boolean filter(FieldDefinition fieldDefinition);
+
+    /**
+     * 后处理
+     *
+     * @param fieldDefinition {@link FieldDefinition}
+     * @param instance
+     * @param value
+     */
+    protected abstract void postProcess(FieldDefinition fieldDefinition, Object instance, Object value);
+
+    private class Wrapper {
+        private Object value;
+        private FieldDefinition fieldDefinition;
+
+        public Wrapper(Object value, FieldDefinition fieldDefinition) {
+            this.value = value;
+            this.fieldDefinition = fieldDefinition;
+        }
+    }
+}

@@ -45,8 +45,7 @@ public class MessageBuilder {
                     FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, definition, fieldDefinition);
                     byte[] bytes = fieldBuilder.serialize(instance, fieldDefinition);
                     return bytes;
-                })
-                .reduce(new byte[0], BytesUtil::concat);
+                }).reduce(new byte[0], BytesUtil::concat);
     }
 
     public static <T> T unpack(byte[] bytes, Class<T> clazz) {

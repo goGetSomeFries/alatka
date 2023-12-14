@@ -29,7 +29,7 @@ public interface FieldBuilder {
      * @param instance        反序列化结果对象
      * @param counter         计数器，计算字节位置
      */
-    void deserialize(byte[] bytes, FieldDefinition fieldDefinition, Object instance, AtomicInteger counter);
+    Object deserialize(byte[] bytes, FieldDefinition fieldDefinition, Object instance, AtomicInteger counter);
 
     /**
      * 报文域解析器优先级；数值越大，优先级越高
