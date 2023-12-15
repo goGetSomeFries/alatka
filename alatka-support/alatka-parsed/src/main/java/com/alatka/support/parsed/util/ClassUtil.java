@@ -3,6 +3,7 @@ package com.alatka.support.parsed.util;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -82,6 +83,17 @@ public class ClassUtil {
         } catch (IllegalAccessException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    /**
+     * 获取集合泛型类型
+     *
+     * @param field {@link Field}
+     * @return 集合泛型类型
+     */
+    public static Class<?> getGenericType(Field field) {
+        ParameterizedType type = (ParameterizedType) field.getGenericType();
+        return (Class<?>) type.getActualTypeArguments()[0];
     }
 
 }

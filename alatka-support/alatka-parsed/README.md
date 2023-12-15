@@ -33,14 +33,13 @@
 
 ## 五、TODO
 
-- MessageBuilder实现
 - header处理
 - ascii bcd binary
     - date number 关系
 - bitmap 长度确定
-- MessageHolder实现
 - pom 优化
 - 单元测试
+- 8583 page
 - 字段域
   - 金额字段类型
   - F9 F10汇率字段类型

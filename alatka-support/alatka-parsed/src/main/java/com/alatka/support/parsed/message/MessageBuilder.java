@@ -25,23 +25,26 @@ public abstract class MessageBuilder {
     protected MessageBuilder() {
     }
 
-    public static <T> MessageBuilder init(Class<T> clazz) {
+    public static <T, S extends MessageBuilder> S init(Class<T> clazz) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
         MessageDefinition definition = context.messageDefinition(clazz);
         return init(definition);
     }
 
-    public static MessageBuilder init(String key) {
+    public static <S extends MessageBuilder> S init(String key) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
         MessageDefinition definition = context.messageDefinition(key);
         return init(definition);
     }
 
-    public static MessageBuilder init(MessageDefinition definition) {
-        MessageBuilder messageBuilder = definition.getType() == MessageDefinition.Type.fixed ?
-                new FixedMessageBuilder() : new IsoMessageBuilder();
+    public static <S extends MessageBuilder> S init(MessageDefinition definition) {
+        MessageBuilder messageBuilder =
+                definition.getType() == MessageDefinition.Type.fixed ?
+                        new FixedMessageBuilder() :
+                        definition.getDomainType() == MessageDefinition.DomainType.TLV ?
+                                new IsoMessageBuilder() : new IsoTLVMessageBuilder();
         messageBuilder.definition = definition;
-        return messageBuilder;
+        return (S) messageBuilder;
     }
 
     public <T> byte[] pack(T instance) {
@@ -61,11 +64,10 @@ public abstract class MessageBuilder {
     }
 
     public <T> T unpack(byte[] bytes) {
-        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
         Object instance = ClassUtil.newInstance(this.definition.getHolder());
         AtomicInteger counter = new AtomicInteger(0);
 
-        List<FieldDefinition> fieldDefinitions = context.fieldDefinitions(definition);
+        List<FieldDefinition> fieldDefinitions = this.buildFieldDefinitions(bytes);
         fieldDefinitions.stream()
                 .filter(this::filter)
                 .map(fieldDefinition -> {
@@ -75,6 +77,11 @@ public abstract class MessageBuilder {
                 })
                 .forEach(wrapper -> this.postProcess(wrapper.fieldDefinition, instance, wrapper.value));
         return (T) instance;
+    }
+
+    protected List<FieldDefinition> buildFieldDefinitions(byte[] bytes) {
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        return context.fieldDefinitions(this.definition);
     }
 
     /**

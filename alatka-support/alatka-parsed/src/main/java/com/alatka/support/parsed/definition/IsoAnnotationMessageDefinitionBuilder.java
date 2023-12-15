@@ -4,8 +4,10 @@ import com.alatka.support.parsed.annotation.IsoFieldMeta;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
+import com.alatka.support.parsed.util.ClassUtil;
 
 import java.lang.reflect.Field;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -56,6 +58,13 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
             fieldDefinition.setUsageMap(map);
         }
         fieldDefinition.setSubdomainType(annotation.subdomainType());
+
+        fieldDefinition.setPageSizeName(annotation.pageSizeName());
+        if (!fieldDefinition.getPageSizeName().isEmpty() && List.class.isAssignableFrom(fieldDefinition.getClazz())) {
+            Class<?> pageClass = ClassUtil.getGenericType(field);
+            MessageDefinition definition = MessageDefinitionContext.getInstance().messageDefinition(pageClass);
+            fieldDefinition.setPageMessageDefinition(definition);
+        }
         return fieldDefinition;
     }
 }

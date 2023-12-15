@@ -1,9 +1,9 @@
 package com.alatka.support.parsed.field;
 
-import com.alatka.support.parsed.MessageBuilder;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.message.MessageBuilder;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.Arrays;
@@ -30,7 +30,7 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, O
             return value.entrySet().stream()
                     .map(entry -> {
                         byte[] usageBytes = entry.getKey().getBytes();
-                        byte[] valueBytes = MessageBuilder.pack(entry.getValue(), usageMap.get(entry.getKey()));
+                        byte[] valueBytes = MessageBuilder.init(usageMap.get(entry.getKey())).pack(entry.getValue());
                         return BytesUtil.concat(usageBytes, valueBytes);
                     }).reduce(new byte[0], BytesUtil::concat);
         }
@@ -49,7 +49,7 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, O
         } else {
             Map<String, Object> result = new HashMap<>();
             MessageDefinition definition = usageMap.get(usageId);
-            Object value = MessageBuilder.unpack(usageValueBytes, definition);
+            Object value = MessageBuilder.init(definition).unpack(usageValueBytes);
             result.put(usageId, value);
             return result;
         }

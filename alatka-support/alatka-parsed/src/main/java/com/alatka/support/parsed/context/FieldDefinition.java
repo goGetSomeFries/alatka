@@ -50,6 +50,14 @@ public class FieldDefinition {
      */
     private Integer status;
     /**
+     * 分页记录数字段名称
+     */
+    private String pageSizeName;
+    /**
+     * 分页集合
+     */
+    private MessageDefinition pageMessageDefinition;
+    /**
      * 字段域解析类型
      */
     private ParseType parseType;
@@ -185,5 +193,21 @@ public class FieldDefinition {
 
     public void setFieldType(FieldType fieldType) {
         this.fieldType = fieldType;
+    }
+
+    public String getPageSizeName() {
+        return pageSizeName;
+    }
+
+    public void setPageSizeName(String pageSizeName) {
+        this.pageSizeName = pageSizeName;
+    }
+
+    public MessageDefinition getPageMessageDefinition() {
+        return pageMessageDefinition;
+    }
+
+    public void setPageMessageDefinition(MessageDefinition pageMessageDefinition) {
+        this.pageMessageDefinition = pageMessageDefinition;
     }
 }

@@ -1,9 +1,8 @@
 package com.alatka.support.parsed.field;
 
-import com.alatka.support.parsed.MessageBuilder;
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.context.FixedFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.message.MessageBuilder;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.Arrays;
@@ -28,15 +27,18 @@ public class ListFieldBuilder extends AbstractFieldBuilder<List<?>> {
                 .mapToObj(i -> {
                     byte[] elementBytes =
                             Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(fieldDefinition.getLength()));
-                    return MessageBuilder.unpack(elementBytes, ((FixedFieldDefinition) fieldDefinition).getPageMessageDefinition());
+                    MessageDefinition definition = fieldDefinition.getPageMessageDefinition();
+                    return MessageBuilder.init(definition).unpack(elementBytes);
                 }).collect(Collectors.toList());
     }
 
     @Override
     protected byte[] fromObjectToNone(List<?> value, FieldDefinition fieldDefinition) {
         return value.stream()
-                .map(instance -> MessageBuilder.pack(instance, ((FixedFieldDefinition) fieldDefinition).getPageMessageDefinition()))
-                .reduce(new byte[0], BytesUtil::concat);
+                .map(instance -> {
+                    MessageDefinition definition = fieldDefinition.getPageMessageDefinition();
+                    return MessageBuilder.init(definition).pack(instance);
+                }).reduce(new byte[0], BytesUtil::concat);
     }
 
     @Override
@@ -46,7 +48,6 @@ public class ListFieldBuilder extends AbstractFieldBuilder<List<?>> {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return MessageDefinition.Type.fixed == messageDefinition.getType()
-                && List.class.isAssignableFrom(definition.getClazz());
+        return List.class.isAssignableFrom(definition.getClazz());
     }
 }

@@ -67,6 +67,11 @@ public @interface IsoFieldMeta {
     FieldDefinition.ParseType parseType() default FieldDefinition.ParseType.ASCII;
 
     /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setPageSizeName(String)}
+     */
+    String pageSizeName() default "";
+
+    /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setRemark(String)}
      */
     String remark() default "";

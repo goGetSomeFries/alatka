@@ -16,6 +16,9 @@ public class IsoMessageBuilder extends MessageBuilder {
 
     private Map<Integer, Boolean> bitmap;
 
+    protected IsoMessageBuilder() {
+    }
+
     @Override
     protected boolean filter(FieldDefinition fieldDefinition) {
         return MessageDefinition.Kind.payload == definition.getKind() && fieldDefinition.getDomainNo() > 1 ?
@@ -24,11 +27,14 @@ public class IsoMessageBuilder extends MessageBuilder {
 
     @Override
     protected void postProcess(FieldDefinition fieldDefinition, Object instance, Object value) {
-        if (value instanceof Map) {
-            this.bitmap = MessageHolderUtil.getByDomainNo(definition, instance, 1);
-        } else if (value instanceof byte[]) {
-            this.bitmap = BitmapFieldBuilder.generate((byte[]) value);
+        if (MessageDefinition.Kind.payload == definition.getKind() && fieldDefinition.getDomainNo() == 1) {
+            if (value instanceof Map) {
+                this.bitmap = MessageHolderUtil.getByDomainNo(definition, instance, 1);
+            } else if (value instanceof byte[]) {
+                this.bitmap = BitmapFieldBuilder.generate((byte[]) value);
+            } else {
+                throw new IllegalArgumentException("error type: " + value.getClass());
+            }
         }
-        throw new IllegalArgumentException("error type: " + value.getClass());
     }
 }

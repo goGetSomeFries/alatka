@@ -1,9 +1,9 @@
 package com.alatka.support.parsed.field;
 
-import com.alatka.support.parsed.MessageBuilder;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.message.MessageBuilder;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.Arrays;
@@ -28,7 +28,7 @@ public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, 
         return value.entrySet().stream()
                 .map(entry -> {
                     byte[] usageBytes = entry.getKey().getBytes();
-                    byte[] valueBytes = MessageBuilder.pack(entry.getValue(), usageMap.get(entry.getKey()));
+                    byte[] valueBytes = MessageBuilder.init(usageMap.get(entry.getKey())).pack(entry.getValue());
                     byte[] lenBytes = String.format("%0" + USAGE_LEN_LENGTH + "d", valueBytes.length).getBytes();
                     return BytesUtil.concat(usageBytes, lenBytes, valueBytes);
                 }).reduce(new byte[0], BytesUtil::concat);
@@ -45,9 +45,7 @@ public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, 
 
             String usageId = new String(usageIdBytes);
             MessageDefinition definition = usageMap.get(usageId);
-            Object value = definition.getDomainType() == MessageDefinition.DomainType.TLV ?
-                    MessageBuilder.unpackTVL(bytes, definition) :
-                    MessageBuilder.unpack(usageValueBytes, definition);
+            Object value = MessageBuilder.init(definition).unpack(usageValueBytes);
             result.put(usageId, value);
         }
         return result;

@@ -5,7 +5,7 @@ package com.alatka.support.parsed.definition;
  * 解析报文/报文域配置信息<br>
  *
  * @author ybliu
- * @see com.alatka.support.parsed.MessageBuilder
+ * @see com.alatka.support.parsed.message.MessageBuilder
  */
 public interface MessageDefinitionBuilder {
 

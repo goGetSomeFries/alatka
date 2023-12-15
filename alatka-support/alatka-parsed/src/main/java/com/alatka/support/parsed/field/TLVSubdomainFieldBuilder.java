@@ -1,9 +1,9 @@
 package com.alatka.support.parsed.field;
 
-import com.alatka.support.parsed.MessageBuilder;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.message.MessageBuilder;
 
 import java.util.Map;
 
@@ -20,13 +20,13 @@ public class TLVSubdomainFieldBuilder extends SubdomainFieldBuilder<Object> {
     @Override
     protected byte[] pack(Object value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
         MessageDefinition definition = usageMap.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
-        return MessageBuilder.pack(value, definition);
+        return MessageBuilder.init(definition).pack(value);
     }
 
     @Override
     protected Object unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
         MessageDefinition definition = usageMap.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
-        return MessageBuilder.unpackTVL(bytes, definition);
+        return MessageBuilder.init(definition).unpack(bytes);
     }
 
     @Override

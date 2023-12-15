@@ -9,31 +9,6 @@ import java.util.Objects;
  */
 public class FixedFieldDefinition extends FieldDefinition {
 
-    /**
-     * 分页记录数字段名称
-     */
-    private String pageSizeName;
-    /**
-     * 分页集合
-     */
-    private MessageDefinition pageMessageDefinition;
-
-    public String getPageSizeName() {
-        return pageSizeName;
-    }
-
-    public void setPageSizeName(String pageSizeName) {
-        this.pageSizeName = pageSizeName;
-    }
-
-    public MessageDefinition getPageMessageDefinition() {
-        return pageMessageDefinition;
-    }
-
-    public void setPageMessageDefinition(MessageDefinition pageMessageDefinition) {
-        this.pageMessageDefinition = pageMessageDefinition;
-    }
-
     @Override
     public String toString() {
         return "FixedFieldDefinition{" + String.join(":",
@@ -60,13 +35,13 @@ public class FixedFieldDefinition extends FieldDefinition {
                 && Objects.equals(getFixed(), that.getFixed())
                 && Objects.equals(getLength(), that.getLength())
                 && Objects.equals(getStatus(), that.getStatus())
-                && Objects.equals(pageSizeName, that.pageSizeName)
-                && Objects.equals(pageMessageDefinition, that.pageMessageDefinition);
+                && Objects.equals(getPageSizeName(), that.getPageSizeName())
+                && Objects.equals(getPageMessageDefinition(), that.getPageMessageDefinition());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getDomainNo(), pageSizeName, pageMessageDefinition, getLength(),
+        return Objects.hash(getDomainNo(), getPageSizeName(), getPageMessageDefinition(), getLength(),
                 getClazz(), getPattern(), getFixed(), getStatus(), getName());
     }
 }
