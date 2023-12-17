@@ -34,9 +34,6 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
         if (definition.getFixed() && definition.getMaxLength() == null) {
             definition.setMaxLength(definition.getLength());
         }
-        if (definition.getIndex() == null) {
-            definition.setIndex(definition.getDomainNo());
-        }
         if (definition.getExistSubdomain()) {
             if (definition.getClazz() == null) {
                 definition.setOriginClass(MessageHolder.class);
