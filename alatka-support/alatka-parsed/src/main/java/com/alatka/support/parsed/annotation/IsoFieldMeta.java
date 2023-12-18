@@ -57,11 +57,6 @@ public @interface IsoFieldMeta {
     MessageDefinition.DomainType subdomainType() default MessageDefinition.DomainType.NONE;
 
     /**
-     * TODO
-     */
-    Class[] subDomain() default {};
-
-    /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setParseType(FieldDefinition.ParseType)}
      */
     FieldDefinition.ParseType parseType() default FieldDefinition.ParseType.ASCII;
@@ -70,6 +65,16 @@ public @interface IsoFieldMeta {
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setPageSizeName(String)}
      */
     String pageSizeName() default "";
+
+    /**
+     * TODO
+     */
+    Class[] subDomain() default {};
+
+    /**
+     * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setAliasName(String)}
+     */
+    String aliasName() default "";
 
     /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setRemark(String)}

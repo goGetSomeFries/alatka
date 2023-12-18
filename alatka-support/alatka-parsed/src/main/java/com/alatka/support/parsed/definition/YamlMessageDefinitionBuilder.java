@@ -2,6 +2,7 @@ package com.alatka.support.parsed.definition;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.util.ClassUtil;
 import com.alatka.support.parsed.util.FileUtil;
@@ -13,6 +14,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -50,7 +52,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         MessageDefinition.Kind kind = definition.getKind();
 
         List<Map<String, Object>> list;
-        if (kind == MessageDefinition.Kind.subPayload || kind == MessageDefinition.Kind.page) {
+        if (kind == MessageDefinition.Kind.subPayload) {
             String domain = definition.getDomain();
             String usage = definition.getUsage().isEmpty() ? "" : "@".concat(definition.getUsage());
             String domainType = definition.getDomainType() == MessageDefinition.DomainType.NONE ?
@@ -65,16 +67,28 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         return list.stream()
                 .map(map -> JsonUtil.mapToObject(map, fieldDefinitionClass()))
                 .map(entity -> (S) entity)
-                .peek(this::buildFieldDefinition)
+                .peek(fieldDefinition -> this.buildFieldDefinition(definition, fieldDefinition))
                 .peek(fieldDefinition -> this.postBuildFieldDefinition(definition, fieldDefinition))
                 .collect(Collectors.toList());
     }
 
-    private void buildFieldDefinition(FieldDefinition fieldDefinition) {
+    private void buildFieldDefinition(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         if (fieldDefinition.getIndex() == null) {
             fieldDefinition.setIndex(fieldDefinition.getDomainNo());
         }
-
+        if (fieldDefinition.getExistSubdomain()) {
+            MessageDefinition condition = messageDefinition.copy();
+            condition.setKind(MessageDefinition.Kind.subPayload);
+            String domain = messageDefinition.getKind() == MessageDefinition.Kind.subPayload ?
+                    messageDefinition.getDomain().concat("_F").concat(fieldDefinition.getDomainNo().toString()) :
+                    "F".concat(fieldDefinition.getDomainNo().toString());
+            condition.setDomain(domain);
+            List<MessageDefinition> list = MessageDefinitionContext.getInstance().messageDefinitionByFuzzy(condition);
+            Map<String, MessageDefinition> messageDefinitionMap =
+                    list.stream().collect(Collectors.toMap(d ->
+                            d.getUsage().isEmpty() ? FieldDefinition.SUBFIELD_KEY_DEFAULT : d.getUsage(), Function.identity()));
+            fieldDefinition.setMessageDefinitionMap(messageDefinitionMap);
+        }
     }
 
     @Override
@@ -90,7 +104,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
                     Map<String, Object> message = this.getValueWithMap(yaml, "message");
                     return message.containsKey(kind.name());
                 }).flatMap(kind -> {
-                    if (kind == MessageDefinition.Kind.subPayload || kind == MessageDefinition.Kind.page) {
+                    if (kind == MessageDefinition.Kind.subPayload) {
                         Map<String, Object> message = this.getValueWithMap(yaml, "message");
                         Map<String, Object> map = this.getValueWithMap(message, kind.name());
                         return map.keySet().stream().map(identity -> buildMessageDefinition(array, kind, identity, yaml));
@@ -138,7 +152,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         Map<String, Object> holder = this.getValueWithMap(yaml, "holder");
         Class<?> clazz = null;
         if (holder != null && holder.containsKey(kind.name())) {
-            if (kind == MessageDefinition.Kind.subPayload || kind == MessageDefinition.Kind.page) {
+            if (kind == MessageDefinition.Kind.subPayload) {
                 Map<String, Object> subPayload = this.getValueWithMap(holder, kind.name());
                 if (subPayload != null && subPayload.containsKey(identity)) {
                     clazz = ClassUtil.forName(this.getValueWithMap(subPayload, identity).toString());

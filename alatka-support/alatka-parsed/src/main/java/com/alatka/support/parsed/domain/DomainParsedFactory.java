@@ -22,6 +22,7 @@ public class DomainParsedFactory {
                 new UnfixedDomainParsed(),
                 new LVDomainParsed(),
                 new TLVDomainParsed(),
+                new TVDomainParsed(),
                 new FixedDomainParsed(),
                 new PageDomainParsed()
         );

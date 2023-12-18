@@ -2,6 +2,8 @@ package com.alatka.support.parsed.context;
 
 import com.alatka.support.parsed.util.ClassUtil;
 
+import java.util.Map;
+
 /**
  * 报文域定义类
  *
@@ -10,6 +12,8 @@ import com.alatka.support.parsed.util.ClassUtil;
  * @see FixedFieldDefinition
  */
 public class FieldDefinition {
+
+    public static final String SUBFIELD_KEY_DEFAULT = "default";
 
     /**
      * 域索引
@@ -67,6 +71,19 @@ public class FieldDefinition {
      * @see FieldType
      */
     private FieldType fieldType;
+    /**
+     * 是否是子域
+     */
+    private Boolean existSubdomain = Boolean.FALSE;
+    /**
+     * 子域类型
+     * {@link com.alatka.support.parsed.context.MessageDefinition.DomainType}
+     */
+    private MessageDefinition.DomainType subdomainType;
+    /**
+     * 使用标识映射{@link MessageDefinition}
+     */
+    private Map<String, MessageDefinition> messageDefinitionMap;
 
     public enum ParseType {
         ASCII, BCD, BINARY, NONE
@@ -209,5 +226,29 @@ public class FieldDefinition {
 
     public void setPageMessageDefinition(MessageDefinition pageMessageDefinition) {
         this.pageMessageDefinition = pageMessageDefinition;
+    }
+
+    public Boolean getExistSubdomain() {
+        return existSubdomain;
+    }
+
+    public void setExistSubdomain(Boolean existSubdomain) {
+        this.existSubdomain = existSubdomain;
+    }
+
+    public MessageDefinition.DomainType getSubdomainType() {
+        return subdomainType;
+    }
+
+    public void setSubdomainType(MessageDefinition.DomainType subdomainType) {
+        this.subdomainType = subdomainType;
+    }
+
+    public Map<String, MessageDefinition> getMessageDefinitionMap() {
+        return messageDefinitionMap;
+    }
+
+    public void setMessageDefinitionMap(Map<String, MessageDefinition> messageDefinitionMap) {
+        this.messageDefinitionMap = messageDefinitionMap;
     }
 }

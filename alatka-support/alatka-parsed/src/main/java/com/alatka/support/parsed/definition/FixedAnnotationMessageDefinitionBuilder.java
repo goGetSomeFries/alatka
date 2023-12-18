@@ -3,11 +3,8 @@ package com.alatka.support.parsed.definition;
 import com.alatka.support.parsed.annotation.FixedFieldMeta;
 import com.alatka.support.parsed.context.FixedFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
-import com.alatka.support.parsed.context.MessageDefinitionContext;
-import com.alatka.support.parsed.util.ClassUtil;
 
 import java.lang.reflect.Field;
-import java.util.List;
 
 /**
  * 固定格式注解报文定义解析器
@@ -41,16 +38,9 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
         fieldDefinition.setRemark(annotation.remark());
         fieldDefinition.setStatus(annotation.status());
         fieldDefinition.setParseType(annotation.parseType());
-
+        fieldDefinition.setExistSubdomain(annotation.existSubdomain());
+        fieldDefinition.setSubdomainType(annotation.subdomainType());
         fieldDefinition.setPageSizeName(annotation.pageSizeName());
-
-        if (!fieldDefinition.getFixed() &&
-                !fieldDefinition.getPageSizeName().isEmpty() &&
-                List.class.isAssignableFrom(fieldDefinition.getClazz())) {
-            Class<?> pageClass = ClassUtil.getGenericType(field);
-            MessageDefinition definition = MessageDefinitionContext.getInstance().messageDefinition(pageClass);
-            fieldDefinition.setPageMessageDefinition(definition);
-        }
         return fieldDefinition;
     }
 }

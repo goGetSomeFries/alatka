@@ -48,7 +48,7 @@ public class MessageDefinitionContext {
     }
 
     public List<MessageDefinition> messageDefinitionByFuzzy(MessageDefinition condition) {
-        return messageDefinitionByFuzzy(condition.identity());
+        return this.messageDefinitionByFuzzy(condition.identity());
     }
 
     public List<MessageDefinition> messageDefinitionByFuzzy(String condition) {

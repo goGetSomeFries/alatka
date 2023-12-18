@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.annotation;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.lang.annotation.*;
 
@@ -29,19 +30,30 @@ public @interface FixedFieldMeta {
     boolean fixed() default true;
 
     /**
-     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setPageSizeName(String)}
-     */
-    String pageSizeName() default "";
-
-    /**
      * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setLength(Integer)}
      */
     int length();
 
     /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setExistSubdomain(Boolean)}
+     */
+    boolean existSubdomain() default false;
+
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setSubdomainType(MessageDefinition.DomainType)}
+     * {@link MessageDefinition.DomainType}
+     */
+    MessageDefinition.DomainType subdomainType() default MessageDefinition.DomainType.NONE;
+
+    /**
      * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setParseType(FieldDefinition.ParseType)}
      */
     FieldDefinition.ParseType parseType() default FieldDefinition.ParseType.ASCII;
+
+    /**
+     * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setPageSizeName(String)}
+     */
+    String pageSizeName() default "";
 
     /**
      * {@link com.alatka.support.parsed.context.FixedFieldDefinition#setRemark(String)}

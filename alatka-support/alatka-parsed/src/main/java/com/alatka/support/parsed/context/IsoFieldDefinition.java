@@ -1,6 +1,5 @@
 package com.alatka.support.parsed.context;
 
-import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -10,27 +9,24 @@ import java.util.Objects;
  */
 public class IsoFieldDefinition extends FieldDefinition {
 
-    public static final String SUBFIELD_KEY_DEFAULT = "default";
-
+    /**
+     * TODO
+     */
+    private String aliasName;
     /**
      * 最大长度<br>
      * {@link IsoFieldDefinition#getFixed()} = true：{@link IsoFieldDefinition#getLength()} = {@link IsoFieldDefinition#maxLength}<br>
      * {@link IsoFieldDefinition#getFixed()} = false：数据最大长度
      */
     private Integer maxLength;
-    /**
-     * 是否是子域
-     */
-    private Boolean existSubdomain = Boolean.FALSE;
-    /**
-     * 使用标识映射{@link MessageDefinition}
-     */
-    private Map<String, MessageDefinition> usageMap;
-    /**
-     * 子域类型
-     * {@link com.alatka.support.parsed.context.MessageDefinition.DomainType}
-     */
-    private MessageDefinition.DomainType subdomainType;
+
+    public String getAliasName() {
+        return aliasName;
+    }
+
+    public void setAliasName(String aliasName) {
+        this.aliasName = aliasName;
+    }
 
     public Integer getMaxLength() {
         return maxLength;
@@ -38,30 +34,6 @@ public class IsoFieldDefinition extends FieldDefinition {
 
     public void setMaxLength(Integer maxLength) {
         this.maxLength = maxLength;
-    }
-
-    public Boolean getExistSubdomain() {
-        return existSubdomain;
-    }
-
-    public void setExistSubdomain(Boolean existSubdomain) {
-        this.existSubdomain = existSubdomain;
-    }
-
-    public Map<String, MessageDefinition> getUsageMap() {
-        return usageMap;
-    }
-
-    public void setUsageMap(Map<String, MessageDefinition> usageMap) {
-        this.usageMap = usageMap;
-    }
-
-    public MessageDefinition.DomainType getSubdomainType() {
-        return subdomainType;
-    }
-
-    public void setSubdomainType(MessageDefinition.DomainType subdomainType) {
-        this.subdomainType = subdomainType;
     }
 
     @Override
@@ -92,14 +64,15 @@ public class IsoFieldDefinition extends FieldDefinition {
                 && Objects.equals(getPageMessageDefinition(), that.getPageMessageDefinition())
                 && Objects.equals(getPageSizeName(), that.getPageSizeName())
                 && Objects.equals(maxLength, that.maxLength)
-                && Objects.equals(existSubdomain, that.existSubdomain)
-                && Objects.equals(usageMap, that.usageMap)
+                && Objects.equals(getExistSubdomain(), that.getExistSubdomain())
+                && Objects.equals(getMessageDefinitionMap(), that.getMessageDefinitionMap())
                 && Objects.equals(getStatus(), that.getStatus());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getDomainNo(), maxLength, existSubdomain, usageMap, getLength(), getClazz(),
-                getPattern(), getFixed(), getStatus(), getName(), getPageMessageDefinition(), getPageSizeName());
+        return Objects.hash(getDomainNo(), maxLength, getExistSubdomain(), getMessageDefinitionMap(),
+                getLength(), getClazz(), getPattern(), getFixed(), getStatus(), getName(),
+                getPageMessageDefinition(), getPageSizeName());
     }
 }

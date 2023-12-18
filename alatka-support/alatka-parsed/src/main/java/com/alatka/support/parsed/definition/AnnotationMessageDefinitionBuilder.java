@@ -10,6 +10,7 @@ import org.reflections.Reflections;
 
 import java.lang.reflect.Field;
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -32,10 +33,31 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         ClassUtil.buildDeclaredFields(source, list);
 
         return list.stream()
-                .map(this::buildFieldDefinition)
-                .map(obj -> (S) obj)
+                .map(field -> new Wrapper(field, this.buildFieldDefinition(field)))
+                .peek(wrapper -> this.postBuildFieldDefinition(wrapper.field, wrapper.fieldDefinition))
+                .map(wrapper -> (S) wrapper.fieldDefinition)
                 .sorted(Comparator.comparing(FieldDefinition::getIndex))
                 .collect(Collectors.toList());
+    }
+
+    private void postBuildFieldDefinition(Field field, FieldDefinition fieldDefinition) {
+        if (fieldDefinition.getExistSubdomain()) {
+            Class<?> clazz = fieldDefinition.getClazz();
+            if (List.class.isAssignableFrom(clazz)) {
+                Map<String, MessageDefinition> messageDefinitionMap = new HashMap<>(1);
+                Class<?> pageClass = ClassUtil.getGenericType(field);
+                MessageDefinition definition = MessageDefinitionContext.getInstance().messageDefinition(pageClass);
+                messageDefinitionMap.put(FieldDefinition.SUBFIELD_KEY_DEFAULT, definition);
+                fieldDefinition.setMessageDefinitionMap(messageDefinitionMap);
+            } else {
+                Reflections reflections = new Reflections(this.packageName);
+                Map<String, MessageDefinition> messageDefinitionMap = reflections.getSubTypesOf(clazz).stream()
+                        .map(MessageDefinitionContext.getInstance()::messageDefinition)
+                        .collect(Collectors.toMap(definition ->
+                                definition.getUsage().isEmpty() ? FieldDefinition.SUBFIELD_KEY_DEFAULT : definition.getUsage(), Function.identity()));
+                fieldDefinition.setMessageDefinitionMap(messageDefinitionMap);
+            }
+        }
     }
 
     @Override
@@ -88,5 +110,15 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
      * @return {@link FieldDefinition}
      */
     protected abstract <S extends FieldDefinition> S buildFieldDefinition(Field field);
+
+    private class Wrapper {
+        private Field field;
+        private FieldDefinition fieldDefinition;
+
+        public Wrapper(Field field, FieldDefinition fieldDefinition) {
+            this.field = field;
+            this.fieldDefinition = fieldDefinition;
+        }
+    }
 
 }

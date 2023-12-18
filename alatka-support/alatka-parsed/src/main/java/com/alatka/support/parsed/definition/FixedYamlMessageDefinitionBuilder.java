@@ -3,7 +3,6 @@ package com.alatka.support.parsed.definition;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.FixedFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
-import com.alatka.support.parsed.context.MessageDefinitionContext;
 
 /**
  * 固定格式yaml文件报文定义解析器
@@ -27,13 +26,6 @@ public class FixedYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuil
         FixedFieldDefinition definition = (FixedFieldDefinition) fieldDefinition;
         if (definition.getFixed() == null) {
             definition.setFixed(Boolean.TRUE);
-        }
-        if (!definition.getFixed()) {
-            MessageDefinition pageKey = messageDefinition.copy();
-            pageKey.setKind(MessageDefinition.Kind.page);
-            MessageDefinition pageMessageDefinition = MessageDefinitionContext.getInstance()
-                    .messageDefinition(pageKey);
-            definition.setPageMessageDefinition(pageMessageDefinition);
         }
     }
 

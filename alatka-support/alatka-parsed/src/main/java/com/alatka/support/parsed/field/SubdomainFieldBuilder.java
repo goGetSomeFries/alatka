@@ -22,13 +22,13 @@ public abstract class SubdomainFieldBuilder<T> extends AbstractFieldBuilder<T> {
     @Override
     protected byte[] fromObjectToNone(T value, FieldDefinition fieldDefinition) {
         IsoFieldDefinition definition = (IsoFieldDefinition) fieldDefinition;
-        return this.pack(value, definition, definition.getUsageMap());
+        return this.pack(value, definition, definition.getMessageDefinitionMap());
     }
 
     @Override
     protected T toObjectWithNone(byte[] bytes, FieldDefinition fieldDefinition) {
         IsoFieldDefinition definition = (IsoFieldDefinition) fieldDefinition;
-        return this.unpack(bytes, definition, definition.getUsageMap());
+        return this.unpack(bytes, definition, definition.getMessageDefinitionMap());
     }
 
     @Override
