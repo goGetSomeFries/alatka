@@ -11,6 +11,7 @@ import com.alatka.support.parsed.template.IsoCupsHeader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -213,12 +214,6 @@ public class MessageBuilderTest {
 
     @Test
     public void test13() {
-        Pattern pattern = Pattern.compile("^([@\\w]+?)(@[A-Z]{2})?(\\$\\w+)?$");
-        Matcher matcher = pattern.matcher("F59@SM_F2@AB_F3$TLV");
-        if (matcher.find()) {
-            System.out.println(matcher.group(1));
-            System.out.println(matcher.group(2));
-            System.out.println(matcher.group(3));
-        }
+        System.out.println(new BigDecimal("00000000100"));
     }
 }
