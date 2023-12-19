@@ -76,10 +76,6 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
          */
         subPayload,
         /**
-         * 分页
-         */
-        page,
-        /**
          * 报文体（8583）
          */
         payload,
@@ -98,7 +94,7 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
     }
 
     public enum DomainType {
-        TLV, TV, ULV, UV, DEFAULT, NONE
+        TLV, TV, ULV, UV, LIST, DEFAULT, NONE
     }
 
     public Type getType() {

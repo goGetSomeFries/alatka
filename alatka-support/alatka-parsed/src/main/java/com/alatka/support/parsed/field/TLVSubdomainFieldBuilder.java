@@ -18,14 +18,14 @@ import java.util.Map;
 public class TLVSubdomainFieldBuilder extends SubdomainFieldBuilder<Object> {
 
     @Override
-    protected byte[] pack(Object value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
-        MessageDefinition definition = usageMap.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
+    protected byte[] pack(Object value, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        MessageDefinition definition = usageMap.get(FieldDefinition.SUBFIELD_KEY_DEFAULT);
         return MessageBuilder.init(definition).pack(value);
     }
 
     @Override
-    protected Object unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
-        MessageDefinition definition = usageMap.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
+    protected Object unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        MessageDefinition definition = usageMap.get(FieldDefinition.SUBFIELD_KEY_DEFAULT);
         return MessageBuilder.init(definition).unpack(bytes);
     }
 
@@ -36,7 +36,6 @@ public class TLVSubdomainFieldBuilder extends SubdomainFieldBuilder<Object> {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return super.matched(definition)
-                && ((IsoFieldDefinition) definition).getSubdomainType() == MessageDefinition.DomainType.TLV;
+        return super.matched(definition) && definition.getSubdomainType() == MessageDefinition.DomainType.TLV;
     }
 }

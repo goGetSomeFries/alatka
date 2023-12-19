@@ -1,7 +1,6 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.message.MessageBuilder;
 
@@ -17,14 +16,14 @@ import java.util.Map;
 public class DefaultSubdomainFieldBuilder<T> extends SubdomainFieldBuilder<T> {
 
     @Override
-    protected byte[] pack(T value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
-        MessageDefinition definition = usageMap.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
+    protected byte[] pack(T value, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        MessageDefinition definition = usageMap.get(FieldDefinition.SUBFIELD_KEY_DEFAULT);
         return MessageBuilder.init(definition).pack(value);
     }
 
     @Override
-    protected T unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
-        MessageDefinition definition = usageMap.get(IsoFieldDefinition.SUBFIELD_KEY_DEFAULT);
+    protected T unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        MessageDefinition definition = usageMap.get(FieldDefinition.SUBFIELD_KEY_DEFAULT);
         return MessageBuilder.init(definition).unpack(bytes);
     }
 
@@ -35,7 +34,6 @@ public class DefaultSubdomainFieldBuilder<T> extends SubdomainFieldBuilder<T> {
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return super.matched(definition)
-                && ((IsoFieldDefinition) definition).getSubdomainType() == MessageDefinition.DomainType.DEFAULT;
+        return super.matched(definition) && definition.getSubdomainType() == MessageDefinition.DomainType.DEFAULT;
     }
 }

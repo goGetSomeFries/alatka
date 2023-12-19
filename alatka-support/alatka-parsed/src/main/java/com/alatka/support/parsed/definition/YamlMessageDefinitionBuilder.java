@@ -35,9 +35,9 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
 
     /**
      * 子域key Pattern<br>
-     * e.g. F61@SM$TLV
+     * e.g. F61@SM$TLV F59@SM_F3 F60$TLV
      */
-    private static final Pattern PATTERN = Pattern.compile("^(\\w+)(@\\w+)?(\\$\\w+)?$");
+    private static final Pattern PATTERN = Pattern.compile("^([@\\w]+?)(@[A-Z]{2})?(\\$\\w+)?$");
 
     private final String classpath;
 
@@ -76,7 +76,13 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         if (fieldDefinition.getIndex() == null) {
             fieldDefinition.setIndex(fieldDefinition.getDomainNo());
         }
+        if (fieldDefinition.getFixed() == null) {
+            fieldDefinition.setFixed(Boolean.TRUE);
+        }
         if (fieldDefinition.getExistSubdomain()) {
+            if (fieldDefinition.getClazz() == null) {
+                fieldDefinition.setOriginClass(MessageHolder.class);
+            }
             MessageDefinition condition = messageDefinition.copy();
             condition.setKind(MessageDefinition.Kind.subPayload);
             String domain = messageDefinition.getKind() == MessageDefinition.Kind.subPayload ?
@@ -106,8 +112,9 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
                 }).flatMap(kind -> {
                     if (kind == MessageDefinition.Kind.subPayload) {
                         Map<String, Object> message = this.getValueWithMap(yaml, "message");
-                        Map<String, Object> map = this.getValueWithMap(message, kind.name());
-                        return map.keySet().stream().map(identity -> buildMessageDefinition(array, kind, identity, yaml));
+                        Map<String, Object> subPayload = this.getValueWithMap(message, kind.name());
+                        return subPayload.keySet().stream()
+                                .map(identity -> buildMessageDefinition(array, kind, identity, yaml));
                     }
                     return Stream.of(buildMessageDefinition(array, kind, null, yaml));
                 }).peek(definition -> {

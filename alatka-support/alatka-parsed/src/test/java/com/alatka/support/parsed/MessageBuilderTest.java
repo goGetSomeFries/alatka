@@ -19,6 +19,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MessageBuilderTest {
 
@@ -40,39 +42,6 @@ public class MessageBuilderTest {
 
         byte[] bytes = MessageBuilder.init(IsoCupsHeader.class).pack(header);
         IsoCupsHeader instance = MessageBuilder.init(IsoCupsHeader.class).unpack(bytes);
-    }
-
-    @Test
-    public void test02() {
-        MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder();
-        builder.build();
-        byte[] expected = {46, -127, 49, 48, 50, 52, 119, 114, 111, 105, 101, 113, 114, 117, 101, 105, 32, 100, 97, 106, 102, 107, 100, 108, 115, 106, 97, 32, 32, 32, 32, 0, 113, 97, 122, 119, 115, 120, 101, 100, 0, 48, 48, 48, 48, 48};
-        MessageHolder instance = com.alatka.support.parsed.message.MessageBuilder.init("iso:cups:test:header").unpack(expected);
-        byte[] actual = com.alatka.support.parsed.message.MessageBuilder.init("iso:cups:test:header").pack(instance);
-
-        Assertions.assertArrayEquals(expected, actual);
-    }
-
-    @Test
-    public void test03() {
-        MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder();
-        builder.build();
-
-        MessageHolder instance = MessageHolder.newInstance("iso:cups:test:payload");
-        instance.put(0, "0100");
-        instance.put(2, "6225880155238798");
-        instance.put(3, "000000");
-
-        byte[] actual = com.alatka.support.parsed.message.MessageBuilder.init("iso:cups:test:payload").pack(instance);
-
-    }
-
-    @Test
-    public void test04() {
-        MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder();
-        builder.build();
-        byte[] bytes = {48, 49, 48, 48, -32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 54, 54, 50, 50, 53, 56, 56, 48, 49, 53, 53, 50, 51, 56, 55, 57, 56, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 48, 48, 48, 48, 48, 48, 48, 48};
-        MessageHolder instance = com.alatka.support.parsed.message.MessageBuilder.init("iso:cups:test:payload").unpack(bytes);
     }
 
     @Test
@@ -141,80 +110,12 @@ public class MessageBuilderTest {
     }
 
     @Test
-    public void test07() {
-        MessageDefinitionBuilder builder = new FixedYamlMessageDefinitionBuilder();
-        builder.build();
-
-        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        MessageHolder instance = MessageHolder.newInstance("fixed:0305:4118:request");
-        instance.put(1, "4118");
-        instance.put(2, null);
-        instance.put(3, "0305");
-        instance.put(4, "PR");
-        instance.put(5, "999990");
-        instance.put(6, "000000");
-        instance.put(7, 423817);
-        instance.put(8, "C1");
-        instance.put(9, "220881199438273288");
-        instance.put(10, null);
-        instance.put(11, "CUTAG");
-        instance.put(12, "");
-        instance.put(13, null);
-        instance.put(14, null);
-
-        byte[] bytes = com.alatka.support.parsed.message.MessageBuilder.init("fixed:0305:4118:request").pack(instance);
-        MessageHolder object = com.alatka.support.parsed.message.MessageBuilder.init("fixed:0305:4118:request").unpack(bytes);
-    }
-
-    @Test
-    public void test08() {
-        MessageDefinitionBuilder builder = new FixedYamlMessageDefinitionBuilder();
-        builder.build();
-
-        List<MessageHolder> elements = new ArrayList<>();
-        MessageHolder instance1 = MessageHolder.newInstance("fixed:0305:3006:page");
-        instance1.put(1, 1);
-        instance1.put(2, LocalDate.now());
-        instance1.put(3, LocalDate.now());
-        instance1.put(4, LocalTime.now());
-        instance1.put(5, 39392);
-        instance1.put(6, "DDAC");
-        MessageHolder instance2 = MessageHolder.newInstance("fixed:0305:3006:page");
-        instance2.put(1, 2);
-        instance2.put(2, LocalDate.now());
-        instance2.put(3, LocalDate.now());
-        instance2.put(4, LocalTime.now());
-        instance2.put(5, 39392);
-        instance2.put(6, "DDAC");
-        elements.add(instance1);
-        elements.add(instance2);
-
-        MessageHolder instance = MessageHolder.newInstance("fixed:0305:3006:response");
-        instance.put(1, "3006");
-        instance.put(2, null);
-        instance.put(3, "0305");
-        instance.put(4, "PR");
-        instance.put(5, "999990");
-        instance.put(6, "000000");
-        instance.put(7, 423817);
-        instance.put(8, "622544495959234");
-        instance.put(9, YearMonth.now());
-        instance.put(10, "1");
-        instance.put(11, 2);
-        instance.put(12, "1");
-        instance.put(13, elements);
-
-        byte[] bytes = com.alatka.support.parsed.message.MessageBuilder.init("fixed:0305:3006:response").pack(instance);
-        MessageHolder object = com.alatka.support.parsed.message.MessageBuilder.init("fixed:0305:3006:response").unpack(bytes);
-    }
-
-    @Test
     public void test09() {
         MessageDefinitionBuilder builder = new FixedAnnotationMessageDefinitionBuilder("com.alatka.support.parsed.template");
         builder.build();
 
         Fixed4118Req req = new Fixed4118Req();
-        req.setTrxType("3006");
+        req.setTrxType("4118");
         req.setRetCode(null);
         req.setBnkNbr("0305");
         req.setSource("PR");
@@ -231,7 +132,7 @@ public class MessageBuilderTest {
         builder.build();
 
         Fixed4118Req req = new Fixed4118Req();
-        req.setTrxType("3006");
+        req.setTrxType("4118");
         req.setRetCode(null);
         req.setBnkNbr("0305");
         req.setSource("PR");
@@ -280,8 +181,8 @@ public class MessageBuilderTest {
         res.setCounts(2);
         res.setRtnInd("1");
         res.setElements(elements);
-        byte[] bytes = com.alatka.support.parsed.message.MessageBuilder.init(Fixed3006Res.class).pack(res);
-        Fixed3006Res instance = com.alatka.support.parsed.message.MessageBuilder.init(Fixed3006Res.class).unpack(bytes);
+        byte[] bytes = MessageBuilder.init(Fixed3006Res.class).pack(res);
+        Fixed3006Res instance = MessageBuilder.init(Fixed3006Res.class).unpack(bytes);
     }
 
     @Test
@@ -312,7 +213,12 @@ public class MessageBuilderTest {
 
     @Test
     public void test13() {
-        int a = 0xFFFF;
-        System.out.println(a);
+        Pattern pattern = Pattern.compile("^([@\\w]+?)(@[A-Z]{2})?(\\$\\w+)?$");
+        Matcher matcher = pattern.matcher("F59@SM_F2@AB_F3$TLV");
+        if (matcher.find()) {
+            System.out.println(matcher.group(1));
+            System.out.println(matcher.group(2));
+            System.out.println(matcher.group(3));
+        }
     }
 }

@@ -1,7 +1,6 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.message.MessageBuilder;
 import com.alatka.support.parsed.util.BytesUtil;
@@ -25,7 +24,7 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, O
     private final ULVSubdomainFieldBuilder fieldBuilder = new ULVSubdomainFieldBuilder();
 
     @Override
-    protected byte[] pack(Map<String, Object> value, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+    protected byte[] pack(Map<String, Object> value, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
         if (value.size() == 1) {
             return value.entrySet().stream()
                     .map(entry -> {
@@ -39,7 +38,7 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, O
     }
 
     @Override
-    protected Map<String, Object> unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+    protected Map<String, Object> unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
         byte[] usageIdBytes = Arrays.copyOfRange(bytes, 0, USAGE_ID_LENGTH);
         String usageId = new String(usageIdBytes);
         byte[] usageValueBytes = Arrays.copyOfRange(bytes, USAGE_ID_LENGTH, bytes.length);
@@ -62,7 +61,6 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, O
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return super.matched(definition)
-                && ((IsoFieldDefinition) definition).getSubdomainType() == MessageDefinition.DomainType.UV;
+        return super.matched(definition) && definition.getSubdomainType() == MessageDefinition.DomainType.UV;
     }
 }

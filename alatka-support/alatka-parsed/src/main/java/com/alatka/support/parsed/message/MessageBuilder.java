@@ -5,6 +5,7 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.field.FieldBuilder;
 import com.alatka.support.parsed.field.FieldBuilderFactory;
+import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.util.BytesUtil;
 import com.alatka.support.parsed.util.ClassUtil;
 
@@ -42,19 +43,19 @@ public abstract class MessageBuilder {
                 definition.getType() == MessageDefinition.Type.fixed ?
                         new FixedMessageBuilder() :
                         definition.getDomainType() == MessageDefinition.DomainType.TLV ?
-                                new IsoMessageBuilder() : new IsoTLVMessageBuilder();
+                                new IsoTLVMessageBuilder() : new IsoMessageBuilder();
         messageBuilder.definition = definition;
         return (S) messageBuilder;
     }
 
     public <T> byte[] pack(T instance) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        List<FieldDefinition> fieldDefinitions = context.fieldDefinitions(this.definition);
+        List<FieldDefinition> fieldDefinitions = context.fieldDefinitions(definition);
 
         return fieldDefinitions.stream()
                 .filter(this::filter)
                 .map(fieldDefinition -> {
-                    FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, this.definition, fieldDefinition);
+                    FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, definition, fieldDefinition);
                     byte[] bytes = fieldBuilder.serialize(instance, fieldDefinition);
                     return new Wrapper(bytes, fieldDefinition);
                 })
@@ -64,7 +65,9 @@ public abstract class MessageBuilder {
     }
 
     public <T> T unpack(byte[] bytes) {
-        Object instance = ClassUtil.newInstance(this.definition.getHolder());
+        Object instance = definition.getHolder() == MessageHolder.class ?
+                MessageHolder.newInstance(definition.identity()) :
+                ClassUtil.newInstance(definition.getHolder());
         AtomicInteger counter = new AtomicInteger(0);
 
         List<FieldDefinition> fieldDefinitions = this.buildFieldDefinitions(bytes);
@@ -81,7 +84,7 @@ public abstract class MessageBuilder {
 
     protected List<FieldDefinition> buildFieldDefinitions(byte[] bytes) {
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        return context.fieldDefinitions(this.definition);
+        return context.fieldDefinitions(definition);
     }
 
     /**

@@ -55,13 +55,13 @@ public class IsoFieldDefinition extends FieldDefinition {
             return false;
         }
         IsoFieldDefinition that = (IsoFieldDefinition) o;
+        // TODO
         return Objects.equals(getDomainNo(), that.getDomainNo())
                 && Objects.equals(getName(), that.getName())
                 && Objects.equals(getClazz(), that.getClazz())
                 && Objects.equals(getPattern(), that.getPattern())
                 && Objects.equals(getFixed(), that.getFixed())
                 && Objects.equals(getLength(), that.getLength())
-                && Objects.equals(getPageMessageDefinition(), that.getPageMessageDefinition())
                 && Objects.equals(getPageSizeName(), that.getPageSizeName())
                 && Objects.equals(maxLength, that.maxLength)
                 && Objects.equals(getExistSubdomain(), that.getExistSubdomain())
@@ -71,8 +71,8 @@ public class IsoFieldDefinition extends FieldDefinition {
 
     @Override
     public int hashCode() {
+        // TODO
         return Objects.hash(getDomainNo(), maxLength, getExistSubdomain(), getMessageDefinitionMap(),
-                getLength(), getClazz(), getPattern(), getFixed(), getStatus(), getName(),
-                getPageMessageDefinition(), getPageSizeName());
+                getLength(), getClazz(), getPattern(), getFixed(), getStatus(), getName(), getPageSizeName());
     }
 }

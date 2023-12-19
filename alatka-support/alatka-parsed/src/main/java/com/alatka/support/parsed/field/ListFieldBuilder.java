@@ -7,6 +7,7 @@ import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -18,36 +19,35 @@ import java.util.stream.IntStream;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class ListFieldBuilder extends AbstractFieldBuilder<List<?>> {
+public class ListFieldBuilder extends SubdomainFieldBuilder<List<?>> {
 
     @Override
-    protected List<?> toObjectWithNone(byte[] bytes, FieldDefinition fieldDefinition) {
+    protected List<?> unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
         AtomicInteger counter = new AtomicInteger(0);
+        MessageDefinition definition = usageMap.get(FieldDefinition.SUBFIELD_KEY_DEFAULT);
         return IntStream.range(0, bytes.length / fieldDefinition.getLength())
                 .mapToObj(i -> {
                     byte[] elementBytes =
                             Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(fieldDefinition.getLength()));
-                    MessageDefinition definition = fieldDefinition.getPageMessageDefinition();
                     return MessageBuilder.init(definition).unpack(elementBytes);
                 }).collect(Collectors.toList());
     }
 
     @Override
-    protected byte[] fromObjectToNone(List<?> value, FieldDefinition fieldDefinition) {
+    protected byte[] pack(List<?> value, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        MessageDefinition definition = usageMap.get(FieldDefinition.SUBFIELD_KEY_DEFAULT);
         return value.stream()
-                .map(instance -> {
-                    MessageDefinition definition = fieldDefinition.getPageMessageDefinition();
-                    return MessageBuilder.init(definition).pack(instance);
-                }).reduce(new byte[0], BytesUtil::concat);
+                .map(instance -> MessageBuilder.init(definition).pack(instance))
+                .reduce(new byte[0], BytesUtil::concat);
     }
 
     @Override
     public int getOrder() {
-        return super.getOrder() + 40;
+        return super.getOrder() + 5;
     }
 
     @Override
     public boolean matched(FieldDefinition definition) {
-        return List.class.isAssignableFrom(definition.getClazz());
+        return super.matched(definition) && definition.getSubdomainType() == MessageDefinition.DomainType.LIST;
     }
 }

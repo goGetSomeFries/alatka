@@ -58,10 +58,6 @@ public class FieldDefinition {
      */
     private String pageSizeName;
     /**
-     * 分页集合
-     */
-    private MessageDefinition pageMessageDefinition;
-    /**
      * 字段域解析类型
      */
     private ParseType parseType;
@@ -218,14 +214,6 @@ public class FieldDefinition {
 
     public void setPageSizeName(String pageSizeName) {
         this.pageSizeName = pageSizeName;
-    }
-
-    public MessageDefinition getPageMessageDefinition() {
-        return pageMessageDefinition;
-    }
-
-    public void setPageMessageDefinition(MessageDefinition pageMessageDefinition) {
-        this.pageMessageDefinition = pageMessageDefinition;
     }
 
     public Boolean getExistSubdomain() {

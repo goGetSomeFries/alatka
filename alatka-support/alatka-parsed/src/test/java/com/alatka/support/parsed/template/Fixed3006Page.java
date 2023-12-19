@@ -13,7 +13,7 @@ import java.time.MonthDay;
         type = MessageDefinition.Type.fixed,
         group = "0305",
         code = "3006",
-        kind = MessageDefinition.Kind.page,
+        kind = MessageDefinition.Kind.subPayload,
         remark = "信用卡账单明细查询")
 public class Fixed3006Page {
     @FixedFieldMeta(domainNo = 1, length = 3, remark = "月份序号")

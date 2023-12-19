@@ -28,6 +28,7 @@ public class FixedFieldDefinition extends FieldDefinition {
             return false;
         }
         FixedFieldDefinition that = (FixedFieldDefinition) o;
+        // TODO
         return Objects.equals(getDomainNo(), that.getDomainNo())
                 && Objects.equals(getName(), that.getName())
                 && Objects.equals(getClazz(), that.getClazz())
@@ -35,13 +36,13 @@ public class FixedFieldDefinition extends FieldDefinition {
                 && Objects.equals(getFixed(), that.getFixed())
                 && Objects.equals(getLength(), that.getLength())
                 && Objects.equals(getStatus(), that.getStatus())
-                && Objects.equals(getPageSizeName(), that.getPageSizeName())
-                && Objects.equals(getPageMessageDefinition(), that.getPageMessageDefinition());
+                && Objects.equals(getPageSizeName(), that.getPageSizeName());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getDomainNo(), getPageSizeName(), getPageMessageDefinition(), getLength(),
+        // TODO
+        return Objects.hash(getDomainNo(), getPageSizeName(), getLength(),
                 getClazz(), getPattern(), getFixed(), getStatus(), getName());
     }
 }

@@ -7,6 +7,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
+ * TODO 内存开销
+ *
  * @author ybliu
  */
 public class MessageHolder {

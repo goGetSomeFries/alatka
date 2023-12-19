@@ -111,10 +111,10 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      */
     private String buildTemplateKey(MessageDefinition definition) {
         return Stream.of(definition.getType().name(),
-                        definition.getGroup(),
-                        definition.getKind().name(),
-                        definition.getDomain(),
-                        definition.getUsage())
+                definition.getGroup(),
+                definition.getKind().name(),
+                definition.getDomain(),
+                definition.getUsage())
                 .filter(s -> s != null && !s.isEmpty())
                 .collect(Collectors.joining(":"));
     }
@@ -190,6 +190,8 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
     protected abstract List<T> getSources();
 
     /**
+     * {@link MessageDefinition.Type}
+     *
      * @return {@link MessageDefinition.Type}
      */
     protected abstract MessageDefinition.Type type();
