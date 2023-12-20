@@ -74,7 +74,7 @@ public @interface MessageMeta {
      * 字符集
      * {@link MessageDefinition#setCharset(String)}
      */
-    String charset() default "GBK";
+    String charset() default "GB18030";
 
     /**
      * 备注

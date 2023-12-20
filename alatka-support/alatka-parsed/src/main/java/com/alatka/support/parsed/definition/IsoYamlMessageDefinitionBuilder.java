@@ -24,6 +24,9 @@ public class IsoYamlMessageDefinitionBuilder extends YamlMessageDefinitionBuilde
     @Override
     protected void postBuildFieldDefinition(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         IsoFieldDefinition definition = (IsoFieldDefinition) fieldDefinition;
+        if (definition.getLength() == null) {
+            definition.setLength(Integer.MIN_VALUE);
+        }
         if (definition.getFixed() && definition.getMaxLength() == null) {
             definition.setMaxLength(definition.getLength());
         }

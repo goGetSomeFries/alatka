@@ -22,9 +22,9 @@ public class CustomDateTimeFieldBuilder extends LocalDateTimeFieldBuilder {
     }
 
     @Override
-    protected DateTimeFormatter formatter(String pattern) {
-        String newPattern = "uuuu".concat(pattern);
-        return super.formatter(newPattern);
+    protected DateTimeFormatter formatter(String pattern, boolean serialized) {
+        String newPattern = serialized ? pattern : "uuuu".concat(pattern);
+        return super.formatter(newPattern, serialized);
     }
 
     @Override

@@ -38,7 +38,7 @@ public @interface IsoFieldMeta {
     /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setLength(Integer)}
      */
-    int length();
+    int length() default Integer.MIN_VALUE;
 
     /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setMaxLength(Integer)}
