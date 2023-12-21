@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.text.ParseException;
@@ -59,7 +60,7 @@ public class DateFieldBuilder extends AbstractFieldBuilder<Date> {
     }
 
     @Override
-    public boolean matched(FieldDefinition definition) {
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
         return definition.getClazz() == Date.class;
     }
 }

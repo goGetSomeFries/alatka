@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -26,7 +27,7 @@ public class LocalDateTimeFieldBuilder extends TimeFieldBuilder<LocalDateTime> {
     }
 
     @Override
-    public boolean matched(FieldDefinition definition) {
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
         return definition.getClazz() == LocalDateTime.class;
     }
 }

@@ -60,7 +60,7 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, O
     }
 
     @Override
-    public boolean matched(FieldDefinition definition) {
-        return super.matched(definition) && definition.getSubdomainType() == MessageDefinition.DomainType.UV;
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
+        return super.matched(messageDefinition, definition) && definition.getSubdomainType() == MessageDefinition.DomainType.UV;
     }
 }

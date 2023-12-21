@@ -1,7 +1,6 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.message.MessageBuilder;
 
@@ -35,7 +34,7 @@ public class TLVSubdomainFieldBuilder extends SubdomainFieldBuilder<Object> {
     }
 
     @Override
-    public boolean matched(FieldDefinition definition) {
-        return super.matched(definition) && definition.getSubdomainType() == MessageDefinition.DomainType.TLV;
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
+        return super.matched(messageDefinition, definition) && definition.getSubdomainType() == MessageDefinition.DomainType.TLV;
     }
 }

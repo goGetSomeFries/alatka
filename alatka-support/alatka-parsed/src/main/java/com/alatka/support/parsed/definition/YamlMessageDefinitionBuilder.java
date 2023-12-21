@@ -72,7 +72,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
                 .collect(Collectors.toList());
     }
 
-    private void buildFieldDefinition(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
+    private void buildFieldDefinition(MessageDefinition definition, FieldDefinition fieldDefinition) {
         if (fieldDefinition.getIndex() == null) {
             fieldDefinition.setIndex(fieldDefinition.getDomainNo());
         }
@@ -83,12 +83,15 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
             if (fieldDefinition.getClazz() == null) {
                 fieldDefinition.setOriginClass(MessageHolder.class);
             }
-            MessageDefinition condition = messageDefinition.copy();
+            MessageDefinition condition = definition.copy();
             condition.setKind(MessageDefinition.Kind.subPayload);
-            String domain = messageDefinition.getKind() == MessageDefinition.Kind.subPayload ?
-                    messageDefinition.getDomain().concat("_F").concat(fieldDefinition.getDomainNo().toString()) :
+            String domain = definition.getKind() == MessageDefinition.Kind.subPayload ?
+                    definition.getDomain()
+                            .concat(definition.getUsage().isEmpty() ? "" : "@".concat(definition.getUsage()))
+                            .concat("_F").concat(fieldDefinition.getDomainNo().toString()) :
                     "F".concat(fieldDefinition.getDomainNo().toString());
             condition.setDomain(domain);
+            condition.setUsage("");
             List<MessageDefinition> list = MessageDefinitionContext.getInstance().messageDefinitionByFuzzy(condition);
             Map<String, MessageDefinition> messageDefinitionMap =
                     list.stream().collect(Collectors.toMap(d ->

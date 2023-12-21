@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.math.BigInteger;
 
@@ -52,7 +53,7 @@ public class BigIntegerFieldBuilder extends NumberFieldBuilder<BigInteger> {
     }
 
     @Override
-    public boolean matched(FieldDefinition definition) {
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
         return definition.getClazz() == BigInteger.class;
     }
 }

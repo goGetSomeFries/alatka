@@ -26,6 +26,8 @@ public class FieldBuilderFactory {
                 new ULVSubdomainFieldBuilder(),
                 new UVSubdomainFieldBuilder(),
                 new TLVSubdomainFieldBuilder(),
+                // collection
+                new ListFieldBuilder(),
                 // datetime
                 new LocalDateTimeFieldBuilder(),
                 new CustomDateTimeFieldBuilder(),
@@ -42,20 +44,20 @@ public class FieldBuilderFactory {
                 new IntegerFieldBuilder(),
                 new BigDecimalFieldBuilder(),
                 new LongFieldBuilder(),
-                // collection
-                new ListFieldBuilder(),
                 // map
                 new BitmapFieldBuilder()
         );
     }
 
-    public static FieldBuilder getInstance(
-            Object instance, MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
+    public static FieldBuilder getInstance(Object instance,
+                                           MessageDefinition messageDefinition,
+                                           FieldDefinition fieldDefinition) {
         FieldBuilder builder = FACTORY.list.stream()
-                .peek(fieldBuilder -> fieldBuilder.setMessageDefinition(messageDefinition))
-                .filter(fieldBuilder -> fieldBuilder.matched(fieldDefinition))
+                .filter(fieldBuilder -> fieldBuilder.matched(messageDefinition, fieldDefinition))
                 .max(Comparator.comparing(FieldBuilder::getOrder))
                 .orElseThrow(() -> new RuntimeException("FieldDefinition: " + fieldDefinition + " do not found matched 'FieldBuilder' instance"));
+
+        builder.setMessageDefinition(messageDefinition);
         if (builder instanceof MessageHolderAware) {
             ((MessageHolderAware) builder).setMessageHolder(instance);
         }

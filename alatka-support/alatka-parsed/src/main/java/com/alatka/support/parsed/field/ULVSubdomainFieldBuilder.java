@@ -56,7 +56,7 @@ public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, 
     }
 
     @Override
-    public boolean matched(FieldDefinition definition) {
-        return super.matched(definition) && definition.getSubdomainType() == MessageDefinition.DomainType.ULV;
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
+        return super.matched(messageDefinition, definition) && definition.getSubdomainType() == MessageDefinition.DomainType.ULV;
     }
 }

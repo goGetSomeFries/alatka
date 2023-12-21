@@ -11,9 +11,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Random;
+import java.util.*;
 
 public class IsoMessageBuilderTest {
 
@@ -121,17 +119,59 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("DEFAULT")
+    @DisplayName("UV-分页")
     public void test05() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F53");
-        instance1.put(1, "D");
-        instance1.put(2, "1");
-        instance1.put(3, null);
+        List<MessageHolder> list = new ArrayList<>();
+        MessageHolder instance11 = MessageHolder.newInstance("iso:cups:test:subPayload:F59@QR_F3");
+        instance11.put(1, 1);
+        instance11.put(2, LocalDate.now());
+        instance11.put(3, "156");
+        instance11.put(4, "15400");
+        instance11.put(5, "45700000");
+        instance11.put(6, "test");
+        MessageHolder instance12 = MessageHolder.newInstance("iso:cups:test:subPayload:F59@QR_F3");
+        instance12.put(1, 1);
+        instance12.put(2, LocalDate.now());
+        instance12.put(3, "156");
+        instance12.put(4, "15400");
+        instance12.put(5, "45700000");
+        instance12.put(6, "test");
+        list.add(instance11);
+        list.add(instance12);
+
+        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F59:QR");
+        instance1.put(1, "156");
+        instance1.put(2, 2);
+        instance1.put(3, list);
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("QR", instance1);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
         instance.put(0, "0100");
-        instance.put(53, instance1);
+        instance.put(59, map);
+
+        byte[] expected = MessageBuilder.init(key).pack(instance);
+        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        byte[] actual = MessageBuilder.init(key).pack(object);
+
+        Assertions.assertArrayEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("ULV-TLV")
+    public void test06() {
+        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
+        instance1.put(0x01, "DJK");
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("PR", instance1);
+
+        String key = "iso:cups:test:payload";
+        MessageHolder instance = MessageHolder.newInstance(key);
+        instance.put(0, "0100");
+        instance.put(56, map);
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
         MessageHolder object = MessageBuilder.init(key).unpack(expected);
@@ -142,7 +182,7 @@ public class IsoMessageBuilderTest {
 
     @Test
     @DisplayName("TLV")
-    public void test06() {
+    public void test07() {
         MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F55");
         // TODO
         instance1.put(0x9A, LocalDate.now());
@@ -161,18 +201,82 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("ULV-TLV")
-    public void test07() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
-        instance1.put(0x01, "DJK");
-
-        Map<String, Object> map = new HashMap<>();
-        map.put("PR", instance1);
+    @DisplayName("DEFAULT")
+    public void test08() {
+        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F53");
+        instance1.put(1, "D");
+        instance1.put(2, "1");
+        instance1.put(3, null);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
         instance.put(0, "0100");
-        instance.put(56, map);
+        instance.put(53, instance1);
+
+        byte[] expected = MessageBuilder.init(key).pack(instance);
+        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        byte[] actual = MessageBuilder.init(key).pack(object);
+
+        Assertions.assertArrayEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("DEFAULT-UV")
+    public void test09() {
+        MessageHolder instance11 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
+        instance11.put(1, "K");
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("CR", instance11);
+
+        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F61");
+        instance1.put(1, "01");
+        instance1.put(2, "220881199873641934");
+        instance1.put(3, "0");
+        instance1.put(4, "1");
+        instance1.put(5, "134");
+        instance1.put(6, 3);
+        instance1.put(7, "E");
+        instance1.put(8, "D");
+        instance1.put(9, "U");
+        instance1.put(10, map);
+
+        String key = "iso:cups:test:payload";
+        MessageHolder instance = MessageHolder.newInstance(key);
+        instance.put(0, "0100");
+        instance.put(61, instance1);
+
+        byte[] expected = MessageBuilder.init(key).pack(instance);
+        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        byte[] actual = MessageBuilder.init(key).pack(object);
+
+        Assertions.assertArrayEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("UV-TV")
+    public void test10() {
+        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F62:IO");
+        instance1.put(1, "VIS");
+        instance1.put(2, LocalDateTime.now());
+        instance1.put(3, "838822");
+        instance1.put(4, "8977");
+        instance1.put(5, "87987657678");
+        instance1.put(6, "87987657678");
+        instance1.put(7, "00");
+        instance1.put(8, "000000000033");
+        instance1.put(9, "999999999");
+        instance1.put(10, null);
+        instance1.put(11, null);
+        instance1.put(12, null);
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("IO", instance1);
+
+        String key = "iso:cups:test:payload";
+        MessageHolder instance = MessageHolder.newInstance(key);
+        instance.put(0, "0100");
+        instance.put(62, map);
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
         MessageHolder object = MessageBuilder.init(key).unpack(expected);

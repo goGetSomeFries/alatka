@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
@@ -26,7 +27,7 @@ public class YearMonthFieldBuilder extends TimeFieldBuilder<YearMonth> {
     }
 
     @Override
-    public boolean matched(FieldDefinition definition) {
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
         return definition.getClazz() == YearMonth.class;
     }
 }

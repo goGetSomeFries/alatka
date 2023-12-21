@@ -34,7 +34,7 @@ public abstract class SubdomainFieldBuilder<T> extends AbstractFieldBuilder<T> {
     }
 
     @Override
-    public boolean matched(FieldDefinition definition) {
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
         return definition.getExistSubdomain();
     }
 }

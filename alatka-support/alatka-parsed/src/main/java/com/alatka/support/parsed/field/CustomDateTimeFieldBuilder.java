@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -33,8 +34,8 @@ public class CustomDateTimeFieldBuilder extends LocalDateTimeFieldBuilder {
     }
 
     @Override
-    public boolean matched(FieldDefinition definition) {
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
         String pattern = definition.getPattern();
-        return super.matched(definition) && !pattern.matches("^[y|u]{1,4}\\\\w+");
+        return super.matched(messageDefinition, definition) && !pattern.matches("^[y|u]{1,4}\\\\w+");
     }
 }
