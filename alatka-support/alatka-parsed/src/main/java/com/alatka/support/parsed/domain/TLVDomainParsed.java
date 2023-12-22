@@ -23,7 +23,7 @@ public class TLVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     }
 
     @Override
-    public boolean matched(FieldDefinition fieldDefinition) {
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         return MessageDefinition.Type.iso == messageDefinition.getType() &&
                 messageDefinition.getDomainType() == MessageDefinition.DomainType.TLV;
     }

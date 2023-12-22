@@ -5,7 +5,7 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.util.BytesUtil;
 
 /**
- * 字符串类型报文域解析器
+ * {@link String}类型报文域解析器
  *
  * @author ybliu
  * @see AbstractFieldBuilder

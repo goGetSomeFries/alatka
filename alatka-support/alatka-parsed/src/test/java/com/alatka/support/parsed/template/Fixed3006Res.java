@@ -26,7 +26,7 @@ public class Fixed3006Res extends FixedHeader {
     private Integer counts;
     @FixedFieldMeta(domainNo = 12, length = 1, remark = "翻页标志")
     private String rtnInd;
-    @FixedFieldMeta(domainNo = 13, fixed = false, length = 141, remark = "集合", pageSizeName = "counts", parseType = FieldDefinition.ParseType.NONE)
+    @FixedFieldMeta(domainNo = 13, fixed = false, length = 141, remark = "集合", pageSizeName = "counts", existSubdomain = true, subdomainType = MessageDefinition.DomainType.LIST, parseType = FieldDefinition.ParseType.NONE)
     private List<Fixed3006Page> elements;
 
     public String getCardNbr() {

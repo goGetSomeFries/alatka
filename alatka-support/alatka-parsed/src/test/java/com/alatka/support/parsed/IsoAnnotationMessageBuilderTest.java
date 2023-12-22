@@ -1,43 +1,48 @@
 package com.alatka.support.parsed;
 
-import com.alatka.support.parsed.definition.IsoYamlMessageDefinitionBuilder;
+import com.alatka.support.parsed.definition.IsoAnnotationMessageDefinitionBuilder;
 import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.message.MessageBuilder;
+import com.alatka.support.parsed.template.IsoCupsHeader;
+import com.alatka.support.parsed.template.IsoCupsPayload;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
-import java.time.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.MonthDay;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-public class IsoMessageBuilderTest {
+public class IsoAnnotationMessageBuilderTest {
 
     @BeforeAll
     public static void beforeAll() {
-        new IsoYamlMessageDefinitionBuilder().build();
+        new IsoAnnotationMessageDefinitionBuilder("com.alatka.support.parsed.template").build();
     }
 
     @Test
     @DisplayName("消息头")
     public void test01() {
         String key = "iso:cups:test:header";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(1, 46);
-        instance.put(2, "10000001");
-        instance.put(3, 1024);
-        instance.put(4, "wroieqruei");
-        instance.put(5, "dajfkdlsja");
-        instance.put(6, new byte[]{0, 0, 0});
-        instance.put(7, "00000000");
-        instance.put(8, "qazwsxed");
-        instance.put(9, "00000000");
-        instance.put(10, "00000");
+        IsoCupsHeader instance = new IsoCupsHeader();
+        instance.setHeaderLength(46);
+        instance.setVersion("10000001");
+        instance.setMessageLength(1024);
+        instance.setDestinationId("wroieqruei");
+        instance.setSourceId("dajfkdlsja");
+        instance.setReserved(new byte[]{0, 0, 0});
+        instance.setBatchNum("00000000");
+        instance.setTransInfo("qazwsxed");
+        instance.setUserInfo("00000000");
+        instance.setRejectCode("00000");
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsHeader object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);
@@ -47,16 +52,17 @@ public class IsoMessageBuilderTest {
     @DisplayName("各类型域")
     public void test02() {
         String key = "iso:cups:test:payload";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(0, "0100");
-        instance.put(2, "6225880155238798");
-        instance.put(3, "000000");
-        instance.put(4, new BigDecimal("10000012"));
-        instance.put(7, LocalDateTime.now());
-        instance.put(9, null); // TODO
-        instance.put(11, new Random().nextInt(1000000));
-        instance.put(12, LocalTime.now());
-        instance.put(13, MonthDay.now());
+        IsoCupsPayload instance = new IsoCupsPayload();
+        instance.setMessageType("0100");
+        instance.setPrimaryAcctNum("6225880155238798");
+        instance.setProcessingCode("000000");
+        instance.setAmtTrans(new BigDecimal("10000012"));
+        instance.setTransmsnDateTime(LocalDateTime.now());
+        instance.setConvRateSettlmt(null); // TODO
+        instance.setSysTraceAuditNum(new Random().nextInt(1000000));
+        instance.setTimeLocalTrans(LocalTime.now());
+        instance.setDateLocalTrans(MonthDay.now());
+/*
         instance.put(14, YearMonth.now());
         instance.put(25, "83");
         instance.put(28, null); // TODO
@@ -64,9 +70,10 @@ public class IsoMessageBuilderTest {
         instance.put(35, null); // TODO
         instance.put(36, null); // TODO
         instance.put(45, null); // TODO
+*/
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsPayload object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);
@@ -74,7 +81,7 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("UV单条")
+    @DisplayName("子域:UV单条")
     public void test03() {
         MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F48:AA");
         instance1.put(1, "DJIEJ47824781IFQIJFJOEJKL:SJE$@!!");
@@ -94,7 +101,7 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("UV多条")
+    @DisplayName("子域:UV多条")
     public void test04() {
         MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F48:PB");
         instance1.put(1, "DJI");
@@ -119,7 +126,7 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("UV-分页")
+    @DisplayName("子域:UV-分页")
     public void test05() {
         List<MessageHolder> list = new ArrayList<>();
         MessageHolder instance11 = MessageHolder.newInstance("iso:cups:test:subPayload:F59@QR_F3");
@@ -160,18 +167,29 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("ULV-TLV")
+    @DisplayName("子域:UV-TV")
     public void test06() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
-        instance1.put(0x01, "DJK");
+        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F62:IO");
+        instance1.put(1, "VIS");
+        instance1.put(2, LocalDateTime.now());
+        instance1.put(3, "838822");
+        instance1.put(4, "8977");
+        instance1.put(5, "87987657678");
+        instance1.put(6, "87987657678");
+        instance1.put(7, "00");
+        instance1.put(8, "000000000033");
+        instance1.put(9, "99999999");
+        instance1.put(10, null);
+        instance1.put(11, null);
+        instance1.put(12, null);
 
         Map<String, Object> map = new HashMap<>();
-        map.put("PR", instance1);
+        map.put("IO", instance1);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
         instance.put(0, "0100");
-        instance.put(56, map);
+        instance.put(62, map);
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
         MessageHolder object = MessageBuilder.init(key).unpack(expected);
@@ -181,10 +199,9 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("TLV")
+    @DisplayName("子域:TLV")
     public void test07() {
         MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F55");
-        // TODO
         instance1.put(0x9A, LocalDate.now());
         instance1.put(0x9C, 1);
 
@@ -201,7 +218,7 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("DEFAULT")
+    @DisplayName("子域:DEFAULT")
     public void test08() {
         MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F53");
         instance1.put(1, "D");
@@ -221,7 +238,7 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("DEFAULT-UV")
+    @DisplayName("子域:DEFAULT-UV")
     public void test09() {
         MessageHolder instance11 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
         instance11.put(1, "K");
@@ -254,29 +271,18 @@ public class IsoMessageBuilderTest {
     }
 
     @Test
-    @DisplayName("UV-TV")
+    @DisplayName("子域:ULV-TLV")
     public void test10() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F62:IO");
-        instance1.put(1, "VIS");
-        instance1.put(2, LocalDateTime.now());
-        instance1.put(3, "838822");
-        instance1.put(4, "8977");
-        instance1.put(5, "87987657678");
-        instance1.put(6, "87987657678");
-        instance1.put(7, "00");
-        instance1.put(8, "000000000033");
-        instance1.put(9, "999999999");
-        instance1.put(10, null);
-        instance1.put(11, null);
-        instance1.put(12, null);
+        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
+        instance1.put(0x01, "DJK");
 
         Map<String, Object> map = new HashMap<>();
-        map.put("IO", instance1);
+        map.put("PR", instance1);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
         instance.put(0, "0100");
-        instance.put(62, map);
+        instance.put(56, map);
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
         MessageHolder object = MessageBuilder.init(key).unpack(expected);
@@ -284,6 +290,7 @@ public class IsoMessageBuilderTest {
 
         Assertions.assertArrayEquals(expected, actual);
     }
+
 
     @Test
     public void test99() {

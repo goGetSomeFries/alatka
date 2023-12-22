@@ -41,9 +41,8 @@ public interface FieldBuilder {
     /**
      * 是否匹配报文域解析器
      *
-     *
      * @param messageDefinition
-     * @param definition {@link FieldDefinition}
+     * @param definition        {@link FieldDefinition}
      * @return 是否匹配
      */
     boolean matched(MessageDefinition messageDefinition, FieldDefinition definition);
@@ -54,4 +53,5 @@ public interface FieldBuilder {
      * @param messageDefinition {@link MessageDefinition}
      */
     void setMessageDefinition(MessageDefinition messageDefinition);
+
 }

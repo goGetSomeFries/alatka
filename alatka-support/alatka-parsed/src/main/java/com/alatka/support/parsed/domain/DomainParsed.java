@@ -25,10 +25,11 @@ public interface DomainParsed<T extends FieldDefinition> {
     /**
      * 是否匹配报文域类型解析器
      *
-     * @param fieldDefinition {@link FieldDefinition}
+     * @param messageDefinition {@link MessageDefinition}
+     * @param fieldDefinition   {@link FieldDefinition}
      * @return 是否匹配
      */
-    boolean matched(FieldDefinition fieldDefinition);
+    boolean matched(MessageDefinition messageDefinition, FieldDefinition fieldDefinition);
 
     /**
      * 打包

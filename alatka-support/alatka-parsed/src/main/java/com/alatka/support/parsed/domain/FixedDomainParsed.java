@@ -1,6 +1,7 @@
 package com.alatka.support.parsed.domain;
 
 import com.alatka.support.parsed.context.FieldDefinition;
+import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -20,7 +21,7 @@ public class FixedDomainParsed extends AbstractDomainParsed<FieldDefinition> {
     }
 
     @Override
-    public boolean matched(FieldDefinition fieldDefinition) {
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         return fieldDefinition.getFixed();
     }
 

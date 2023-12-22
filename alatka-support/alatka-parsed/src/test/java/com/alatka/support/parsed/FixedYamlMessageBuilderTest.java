@@ -12,8 +12,9 @@ import java.time.LocalTime;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
-public class FixedMessageBuilderTest {
+public class FixedYamlMessageBuilderTest {
 
     @BeforeAll
     public static void beforeAll() {
@@ -30,7 +31,7 @@ public class FixedMessageBuilderTest {
         instance.put(4, "PR");
         instance.put(5, "999990");
         instance.put(6, "000000");
-        instance.put(7, 423817);
+        instance.put(7, new Random().nextInt(1000000));
         instance.put(8, "C1");
         instance.put(9, "220881199438273288");
         instance.put(10, null);
@@ -75,7 +76,7 @@ public class FixedMessageBuilderTest {
         instance.put(4, "PR");
         instance.put(5, "999990");
         instance.put(6, "000000");
-        instance.put(7, 423817);
+        instance.put(7, new Random().nextInt(1000000));
         instance.put(8, "622544495959234");
         instance.put(9, YearMonth.now());
         instance.put(10, "1");

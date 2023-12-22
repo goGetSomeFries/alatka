@@ -3,64 +3,66 @@ package com.alatka.support.parsed.field;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.holder.MessageHolderAware;
+import com.alatka.support.parsed.util.ClassUtil;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
 /**
- * {@link FieldBuilder} 工厂，维护{@link FieldBuilder}所有实例
+ * {@link FieldBuilder}工厂，维护{@link FieldBuilder}所有实例
  *
  * @author ybliu
  */
 public class FieldBuilderFactory {
 
-    private final List<FieldBuilder> list;
+    private static final List<FieldBuilder> LIST = new ArrayList<>();
 
-    private static final FieldBuilderFactory FACTORY = new FieldBuilderFactory();
+    static {
+        // subdomain
+        init(new DefaultSubdomainFieldBuilder<>());
+        init(new ULVSubdomainFieldBuilder());
+        init(new UVSubdomainFieldBuilder());
+        init(new TLVSubdomainFieldBuilder());
+        // collection
+        init(new ListFieldBuilder());
+        // datetime
+        init(new LocalDateTimeFieldBuilder());
+        init(new CustomDateTimeFieldBuilder());
+        init(new LocalDateFieldBuilder());
+        init(new LocalTimeFieldBuilder());
+        init(new DateFieldBuilder());
+        init(new YearMonthFieldBuilder());
+        init(new MonthDayFieldBuilder());
+        // byte[]
+        init(new BytesFieldBuilder());
+        // string
+        init(new StringFieldBuilder());
+        // number
+        init(new IntegerFieldBuilder());
+        init(new BigDecimalFieldBuilder());
+        init(new LongFieldBuilder());
+        // map
+        init(new BitmapFieldBuilder());
+    }
 
-    private FieldBuilderFactory() {
-        list = Arrays.asList(
-                // subdomain
-                new DefaultSubdomainFieldBuilder<>(),
-                new ULVSubdomainFieldBuilder(),
-                new UVSubdomainFieldBuilder(),
-                new TLVSubdomainFieldBuilder(),
-                // collection
-                new ListFieldBuilder(),
-                // datetime
-                new LocalDateTimeFieldBuilder(),
-                new CustomDateTimeFieldBuilder(),
-                new LocalDateFieldBuilder(),
-                new LocalTimeFieldBuilder(),
-                new DateFieldBuilder(),
-                new YearMonthFieldBuilder(),
-                new MonthDayFieldBuilder(),
-                // byte[]
-                new BytesFieldBuilder(),
-                // string
-                new StringFieldBuilder(),
-                // number
-                new IntegerFieldBuilder(),
-                new BigDecimalFieldBuilder(),
-                new LongFieldBuilder(),
-                // map
-                new BitmapFieldBuilder()
-        );
+    public static void init(FieldBuilder fieldBuilder) {
+        LIST.add(fieldBuilder);
     }
 
     public static FieldBuilder getInstance(Object instance,
                                            MessageDefinition messageDefinition,
                                            FieldDefinition fieldDefinition) {
-        FieldBuilder builder = FACTORY.list.stream()
+        FieldBuilder builder = LIST.stream()
                 .filter(fieldBuilder -> fieldBuilder.matched(messageDefinition, fieldDefinition))
                 .max(Comparator.comparing(FieldBuilder::getOrder))
                 .orElseThrow(() -> new RuntimeException("FieldDefinition: " + fieldDefinition + " do not found matched 'FieldBuilder' instance"));
 
-        builder.setMessageDefinition(messageDefinition);
-        if (builder instanceof MessageHolderAware) {
-            ((MessageHolderAware) builder).setMessageHolder(instance);
+        FieldBuilder result = (FieldBuilder) ClassUtil.newInstance(builder.getClass());
+        result.setMessageDefinition(messageDefinition);
+        if (result instanceof MessageHolderAware) {
+            ((MessageHolderAware) result).setMessageHolder(instance);
         }
-        return builder;
+        return result;
     }
 }

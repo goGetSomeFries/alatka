@@ -78,8 +78,8 @@ public class BitmapFieldBuilder extends AbstractFieldBuilder<Map<Integer, Boolea
     @Override
     public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
         return Map.class.isAssignableFrom(definition.getClazz())
-                && MessageDefinition.Type.iso == this.messageDefinition.getType()
-                && MessageDefinition.Kind.payload == this.messageDefinition.getKind()
+                && MessageDefinition.Type.iso == messageDefinition.getType()
+                && MessageDefinition.Kind.payload == messageDefinition.getKind()
                 && definition.getDomainNo() == 1;
     }
 

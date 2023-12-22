@@ -26,7 +26,7 @@ public class TVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     }
 
     @Override
-    public boolean matched(FieldDefinition fieldDefinition) {
+    public boolean matched(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
         return MessageDefinition.Type.iso == messageDefinition.getType() &&
                 messageDefinition.getDomainType() == MessageDefinition.DomainType.TV;
     }
@@ -34,7 +34,7 @@ public class TVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     @Override
     public byte[] pack(byte[] bytes, IsoFieldDefinition fieldDefinition) {
         byte[] tagBytes = fieldDefinition.getAliasName().getBytes();
-        byte[] valueBytes = bytes;
+        byte[] valueBytes = this.padding(bytes, fieldDefinition.getLength(), fieldDefinition.getFieldType(), fieldDefinition);
         return BytesUtil.concat(tagBytes, valueBytes);
     }
 

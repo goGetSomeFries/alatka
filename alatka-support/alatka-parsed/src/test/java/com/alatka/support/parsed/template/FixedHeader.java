@@ -6,21 +6,16 @@ public class FixedHeader {
 
     @FixedFieldMeta(domainNo = 1, length = 4, remark = "交易代码")
     private String trxType;
-
     @FixedFieldMeta(domainNo = 2, length = 6, remark = "响应码")
     private String retCode;
-
     @FixedFieldMeta(domainNo = 3, length = 4, remark = "银行代号")
     private String bnkNbr;
-
     @FixedFieldMeta(domainNo = 5, length = 2, remark = "网点代号")
     private String source;
-
     @FixedFieldMeta(domainNo = 4, length = 6, remark = "交易来源")
     private String brnNo;
     @FixedFieldMeta(domainNo = 6, length = 6, remark = "操作员号")
     private String opeNo;
-
     @FixedFieldMeta(domainNo = 7, length = 6, remark = "流水号")
     private Integer seqNo;
 

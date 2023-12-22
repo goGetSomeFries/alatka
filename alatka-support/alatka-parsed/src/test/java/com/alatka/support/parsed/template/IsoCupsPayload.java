@@ -5,6 +5,7 @@ import com.alatka.support.parsed.annotation.MessageMeta;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.MonthDay;
@@ -13,11 +14,11 @@ import java.util.Map;
 @MessageMeta(
         type = MessageDefinition.Type.iso,
         group = "cups",
-        code = "template",
+        code = "test",
         header = IsoCupsHeader.class,
         kind = MessageDefinition.Kind.payload,
         remark = "银联8583报文体")
-public class CupsPayload {
+public class IsoCupsPayload {
 
     @IsoFieldMeta(domainNo = 0, fixed = true, length = 4, remark = "报文类型")
     private String messageType;
@@ -28,12 +29,12 @@ public class CupsPayload {
     @IsoFieldMeta(domainNo = 3, fixed = true, length = 6, remark = "交易处理码")
     private String processingCode;
     @IsoFieldMeta(domainNo = 4, fixed = true, length = 12, remark = "交易金额")
-    private Long amtTrans;
+    private BigDecimal amtTrans;
     @IsoFieldMeta(domainNo = 5, fixed = true, length = 12, remark = "清算金额")
-    private Long amtSettlmt;
+    private BigDecimal amtSettlmt;
     @IsoFieldMeta(domainNo = 6, fixed = true, length = 12, remark = "持卡人扣账金额")
-    private Long amtCdhldrBil;
-    @IsoFieldMeta(domainNo = 7, fixed = true, length = 10, remark = "交易传输时间", pattern = "MMddhhmmss")
+    private BigDecimal amtCdhldrBil;
+    @IsoFieldMeta(domainNo = 7, fixed = true, length = 10, remark = "交易传输时间", pattern = "MMddHHmmss")
     private LocalDateTime transmsnDateTime;
     @IsoFieldMeta(domainNo = 9, fixed = true, length = 8, remark = "清算汇率")
     private Integer convRateSettlmt;
@@ -41,12 +42,10 @@ public class CupsPayload {
     private Integer convRateCdhldrBil;
     @IsoFieldMeta(domainNo = 11, fixed = true, length = 6, remark = "系统跟踪号")
     private Integer sysTraceAuditNum;
-    @IsoFieldMeta(domainNo = 12, fixed = true, length = 6, remark = "受卡方所在地时间", pattern = "hhmmss")
+    @IsoFieldMeta(domainNo = 12, fixed = true, length = 6, remark = "受卡方所在地时间", pattern = "HHmmss")
     private LocalTime timeLocalTrans;
     @IsoFieldMeta(domainNo = 13, fixed = true, length = 4, remark = "受卡方所在地日期", pattern = "MMdd")
     private MonthDay dateLocalTrans;
-    @IsoFieldMeta(domainNo = 63, fixed = false, length = 3, maxLength = 512, existSubdomain = true, subdomainType = MessageDefinition.DomainType.ULV, remark = "金融网络数据")
-    private byte[] finaclNetData;
 
     public String getMessageType() {
         return messageType;
@@ -80,27 +79,27 @@ public class CupsPayload {
         this.processingCode = processingCode;
     }
 
-    public Long getAmtTrans() {
+    public BigDecimal getAmtTrans() {
         return amtTrans;
     }
 
-    public void setAmtTrans(Long amtTrans) {
+    public void setAmtTrans(BigDecimal amtTrans) {
         this.amtTrans = amtTrans;
     }
 
-    public Long getAmtSettlmt() {
+    public BigDecimal getAmtSettlmt() {
         return amtSettlmt;
     }
 
-    public void setAmtSettlmt(Long amtSettlmt) {
+    public void setAmtSettlmt(BigDecimal amtSettlmt) {
         this.amtSettlmt = amtSettlmt;
     }
 
-    public Long getAmtCdhldrBil() {
+    public BigDecimal getAmtCdhldrBil() {
         return amtCdhldrBil;
     }
 
-    public void setAmtCdhldrBil(Long amtCdhldrBil) {
+    public void setAmtCdhldrBil(BigDecimal amtCdhldrBil) {
         this.amtCdhldrBil = amtCdhldrBil;
     }
 
@@ -150,13 +149,5 @@ public class CupsPayload {
 
     public void setDateLocalTrans(MonthDay dateLocalTrans) {
         this.dateLocalTrans = dateLocalTrans;
-    }
-
-    public byte[] getFinaclNetData() {
-        return finaclNetData;
-    }
-
-    public void setFinaclNetData(byte[] finaclNetData) {
-        this.finaclNetData = finaclNetData;
     }
 }
