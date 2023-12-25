@@ -36,6 +36,7 @@ public class MessageDefinitionContext {
         definition.setCode(annotation.code());
         definition.setKind(annotation.kind());
         definition.setDomain(annotation.domain());
+        definition.setUsage(annotation.usage());
         return messageDefinition(definition);
     }
 

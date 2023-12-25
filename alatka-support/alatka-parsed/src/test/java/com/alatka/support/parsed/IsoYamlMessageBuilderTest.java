@@ -2,13 +2,19 @@ package com.alatka.support.parsed;
 
 import com.alatka.support.parsed.definition.IsoYamlMessageDefinitionBuilder;
 import com.alatka.support.parsed.holder.MessageHolder;
+import com.alatka.support.parsed.holder.UsageSubdomain;
 import com.alatka.support.parsed.message.MessageBuilder;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class IsoYamlMessageBuilderTest {
 
@@ -75,13 +81,13 @@ public class IsoYamlMessageBuilderTest {
     public void test03() {
         MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F48:AA");
         instance1.put(1, "DJIEJ47824781IFQIJFJOEJKL:SJE$@!!");
-        Map<String, Object> map = new HashMap<>();
-        map.put("AA", instance1);
+        UsageSubdomain<MessageHolder> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
         instance.put(0, "0100");
-        instance.put(48, map);
+        instance.put(48, usageSubdomain);
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
         MessageHolder object = MessageBuilder.init(key).unpack(expected);
@@ -99,14 +105,14 @@ public class IsoYamlMessageBuilderTest {
         MessageHolder instance2 = MessageHolder.newInstance("iso:cups:test:subPayload:F48:RP");
         instance2.put(1, "DEIJ888FJEIJIL");
         instance2.put(2, null);
-        Map<String, Object> map = new HashMap<>();
-        map.put("PB", instance1);
-        map.put("RP", instance2);
+        UsageSubdomain<MessageHolder> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
+        usageSubdomain.put(instance2);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
         instance.put(0, "0100");
-        instance.put(48, map);
+        instance.put(48, usageSubdomain);
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
         MessageHolder object = MessageBuilder.init(key).unpack(expected);
@@ -141,13 +147,13 @@ public class IsoYamlMessageBuilderTest {
         instance1.put(2, 2);
         instance1.put(3, list);
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("QR", instance1);
+        UsageSubdomain<MessageHolder> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
         instance.put(0, "0100");
-        instance.put(59, map);
+        instance.put(59, usageSubdomain);
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
         MessageHolder object = MessageBuilder.init(key).unpack(expected);
@@ -173,13 +179,13 @@ public class IsoYamlMessageBuilderTest {
         instance1.put(11, null);
         instance1.put(12, null);
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("IO", instance1);
+        UsageSubdomain<MessageHolder> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
         instance.put(0, "0100");
-        instance.put(62, map);
+        instance.put(62, usageSubdomain);
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
         MessageHolder object = MessageBuilder.init(key).unpack(expected);
@@ -230,11 +236,11 @@ public class IsoYamlMessageBuilderTest {
     @Test
     @DisplayName("子域:DEFAULT-UV")
     public void test09() {
-        MessageHolder instance11 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
+        MessageHolder instance11 = MessageHolder.newInstance("iso:cups:test:subPayload:F61_F10:CR");
         instance11.put(1, "K");
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("CR", instance11);
+        UsageSubdomain<MessageHolder> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance11);
 
         MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F61");
         instance1.put(1, "01");
@@ -246,7 +252,7 @@ public class IsoYamlMessageBuilderTest {
         instance1.put(7, "E");
         instance1.put(8, "D");
         instance1.put(9, "U");
-        instance1.put(10, map);
+        instance1.put(10, usageSubdomain);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
@@ -266,13 +272,13 @@ public class IsoYamlMessageBuilderTest {
         MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
         instance1.put(0x01, "DJK");
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("PR", instance1);
+        UsageSubdomain<MessageHolder> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
 
         String key = "iso:cups:test:payload";
         MessageHolder instance = MessageHolder.newInstance(key);
         instance.put(0, "0100");
-        instance.put(56, map);
+        instance.put(56, usageSubdomain);
 
         byte[] expected = MessageBuilder.init(key).pack(instance);
         MessageHolder object = MessageBuilder.init(key).unpack(expected);

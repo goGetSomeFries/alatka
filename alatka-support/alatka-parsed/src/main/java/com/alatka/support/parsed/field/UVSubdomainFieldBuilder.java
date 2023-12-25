@@ -2,11 +2,11 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.holder.UsageSubdomain;
 import com.alatka.support.parsed.message.MessageBuilder;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -16,7 +16,7 @@ import java.util.Map;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, Object>> {
+public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<UsageSubdomain<Object>> {
 
     private static final int USAGE_ID_LENGTH = 2;
     private static final String USAGE_COMBINE_KEY = "AS";
@@ -24,9 +24,10 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, O
     private final ULVSubdomainFieldBuilder fieldBuilder = new ULVSubdomainFieldBuilder();
 
     @Override
-    protected byte[] pack(Map<String, Object> value, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
-        if (value.size() == 1) {
-            return value.entrySet().stream()
+    protected byte[] pack(UsageSubdomain<Object> value, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        Map<String, Object> holder = value.getHolder();
+        if (holder.size() == 1) {
+            return holder.entrySet().stream()
                     .map(entry -> {
                         byte[] usageBytes = entry.getKey().getBytes();
                         byte[] valueBytes = MessageBuilder.init(usageMap.get(entry.getKey())).pack(entry.getValue());
@@ -38,7 +39,7 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, O
     }
 
     @Override
-    protected Map<String, Object> unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+    protected UsageSubdomain<Object> unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
         byte[] usageIdBytes = Arrays.copyOfRange(bytes, 0, USAGE_ID_LENGTH);
         String usageId = new String(usageIdBytes);
         byte[] usageValueBytes = Arrays.copyOfRange(bytes, USAGE_ID_LENGTH, bytes.length);
@@ -46,11 +47,11 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, O
         if (USAGE_COMBINE_KEY.equals(usageId)) {
             return fieldBuilder.unpack(usageValueBytes, fieldDefinition, usageMap);
         } else {
-            Map<String, Object> result = new HashMap<>();
             MessageDefinition definition = usageMap.get(usageId);
             Object value = MessageBuilder.init(definition).unpack(usageValueBytes);
-            result.put(usageId, value);
-            return result;
+            UsageSubdomain<Object> usageSubdomain = new UsageSubdomain<>();
+            usageSubdomain.put(usageId, value);
+            return usageSubdomain;
         }
     }
 

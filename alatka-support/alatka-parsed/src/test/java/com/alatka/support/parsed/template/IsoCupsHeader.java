@@ -23,7 +23,7 @@ public class IsoCupsHeader {
     private String destinationId;
     @IsoFieldMeta(domainNo = 5, fixed = true, length = 11, remark = "源ID")
     private String sourceId;
-    @IsoFieldMeta(domainNo = 6, fixed = true, length = 3, remark = "保留使用")
+    @IsoFieldMeta(domainNo = 6, fixed = true, length = 3, remark = "保留使用", parseType = FieldDefinition.ParseType.NONE)
     private byte[] reserved;
     @IsoFieldMeta(domainNo = 7, fixed = true, length = 1, remark = "批次号", parseType = FieldDefinition.ParseType.BINARY)
     private String batchNum;

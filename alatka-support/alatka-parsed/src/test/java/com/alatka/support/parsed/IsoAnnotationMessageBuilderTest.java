@@ -1,10 +1,9 @@
 package com.alatka.support.parsed;
 
 import com.alatka.support.parsed.definition.IsoAnnotationMessageDefinitionBuilder;
-import com.alatka.support.parsed.holder.MessageHolder;
+import com.alatka.support.parsed.holder.UsageSubdomain;
 import com.alatka.support.parsed.message.MessageBuilder;
-import com.alatka.support.parsed.template.IsoCupsHeader;
-import com.alatka.support.parsed.template.IsoCupsPayload;
+import com.alatka.support.parsed.template.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -16,7 +15,9 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.MonthDay;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class IsoAnnotationMessageBuilderTest {
 
@@ -83,18 +84,18 @@ public class IsoAnnotationMessageBuilderTest {
     @Test
     @DisplayName("子域:UV单条")
     public void test03() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F48:AA");
-        instance1.put(1, "DJIEJ47824781IFQIJFJOEJKL:SJE$@!!");
-        Map<String, Object> map = new HashMap<>();
-        map.put("AA", instance1);
+        F48AA instance1 = new F48AA();
+        instance1.setAcqInstAddtnlInfo("DJIEJ47824781IFQIJFJOEJKL:SJE$@!!");
+        UsageSubdomain<F48> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
+
+        IsoCupsPayload instance = new IsoCupsPayload();
+        instance.setMessageType("0100");
+        instance.setAddtnlDataPrivate(usageSubdomain);
 
         String key = "iso:cups:test:payload";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(0, "0100");
-        instance.put(48, map);
-
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsPayload object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);
@@ -103,23 +104,23 @@ public class IsoAnnotationMessageBuilderTest {
     @Test
     @DisplayName("子域:UV多条")
     public void test04() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F48:PB");
-        instance1.put(1, "DJI");
-        instance1.put(2, "1");
-        MessageHolder instance2 = MessageHolder.newInstance("iso:cups:test:subPayload:F48:RP");
-        instance2.put(1, "DEIJ888FJEIJIL");
-        instance2.put(2, null);
-        Map<String, Object> map = new HashMap<>();
-        map.put("PB", instance1);
-        map.put("RP", instance2);
+        F48PB instance1 = new F48PB();
+        instance1.setServiceId("DJI");
+        instance1.setIcCode("1");
+        F48RP instance2 = new F48RP();
+        instance2.setProductCode("DEIJ888FJEIJIL");
+        instance2.setReversed(null);
+        UsageSubdomain<F48> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
+        usageSubdomain.put(instance2);
+
+        IsoCupsPayload instance = new IsoCupsPayload();
+        instance.setMessageType("0100");
+        instance.setAddtnlDataPrivate(usageSubdomain);
 
         String key = "iso:cups:test:payload";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(0, "0100");
-        instance.put(48, map);
-
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsPayload object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);
@@ -128,39 +129,39 @@ public class IsoAnnotationMessageBuilderTest {
     @Test
     @DisplayName("子域:UV-分页")
     public void test05() {
-        List<MessageHolder> list = new ArrayList<>();
-        MessageHolder instance11 = MessageHolder.newInstance("iso:cups:test:subPayload:F59@QR_F3");
-        instance11.put(1, 1);
-        instance11.put(2, LocalDate.now());
-        instance11.put(3, "156");
-        instance11.put(4, "15400");
-        instance11.put(5, "45700000");
-        instance11.put(6, "test");
-        MessageHolder instance12 = MessageHolder.newInstance("iso:cups:test:subPayload:F59@QR_F3");
-        instance12.put(1, 1);
-        instance12.put(2, LocalDate.now());
-        instance12.put(3, "156");
-        instance12.put(4, "15400");
-        instance12.put(5, "45700000");
-        instance12.put(6, "test");
+        List<F59QRPage> list = new ArrayList<>();
+        F59QRPage instance11 = new F59QRPage();
+        instance11.setNumber(1);
+        instance11.setTransDate(LocalDate.now());
+        instance11.setCurrencyCode("156");
+        instance11.setTransAmt("15400");
+        instance11.setBalanceAmt("45700000");
+        instance11.setMemoCode("test");
+        F59QRPage instance12 = new F59QRPage();
+        instance12.setNumber(2);
+        instance12.setTransDate(LocalDate.now());
+        instance12.setCurrencyCode("156");
+        instance12.setTransAmt("15400");
+        instance12.setBalanceAmt("45700000");
+        instance12.setMemoCode("test");
         list.add(instance11);
         list.add(instance12);
 
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F59:QR");
-        instance1.put(1, "156");
-        instance1.put(2, 2);
-        instance1.put(3, list);
+        F59QR instance1 = new F59QR();
+        instance1.setCurrencyCode("156");
+        instance1.setCounts(2);
+        instance1.setElements(list);
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("QR", instance1);
+        UsageSubdomain<F59> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
+
+        IsoCupsPayload instance = new IsoCupsPayload();
+        instance.setMessageType("0100");
+        instance.setDetailInqrng(usageSubdomain);
 
         String key = "iso:cups:test:payload";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(0, "0100");
-        instance.put(59, map);
-
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsPayload object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);
@@ -169,30 +170,30 @@ public class IsoAnnotationMessageBuilderTest {
     @Test
     @DisplayName("子域:UV-TV")
     public void test06() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F62:IO");
-        instance1.put(1, "VIS");
-        instance1.put(2, LocalDateTime.now());
-        instance1.put(3, "838822");
-        instance1.put(4, "8977");
-        instance1.put(5, "87987657678");
-        instance1.put(6, "87987657678");
-        instance1.put(7, "00");
-        instance1.put(8, "000000000033");
-        instance1.put(9, "99999999");
-        instance1.put(10, null);
-        instance1.put(11, null);
-        instance1.put(12, null);
+        F62IO instance1 = new F62IO();
+        instance1.setF62f1("VIS");
+        instance1.setF62f2(LocalDateTime.now());
+        instance1.setF62f3("838822");
+        instance1.setF62f4("8977");
+        instance1.setF62f5("87987657678");
+        instance1.setF62f6("87987657678");
+        instance1.setF62f7("00");
+        instance1.setF62f8("000000000033");
+        instance1.setF62f9("99999999");
+        instance1.setF62f10(null);
+        instance1.setF62f11(null);
+        instance1.setF62f12(null);
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("IO", instance1);
+        UsageSubdomain<F62> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
+
+        IsoCupsPayload instance = new IsoCupsPayload();
+        instance.setMessageType("0100");
+        instance.setSwitchingData(usageSubdomain);
 
         String key = "iso:cups:test:payload";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(0, "0100");
-        instance.put(62, map);
-
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsPayload object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);
@@ -201,17 +202,17 @@ public class IsoAnnotationMessageBuilderTest {
     @Test
     @DisplayName("子域:TLV")
     public void test07() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F55");
-        instance1.put(0x9A, LocalDate.now());
-        instance1.put(0x9C, 1);
+        F55 instance1 = new F55();
+        instance1.setTransDate(LocalDate.now());
+        instance1.setTransType(1);
+
+        IsoCupsPayload instance = new IsoCupsPayload();
+        instance.setMessageType("0100");
+        instance.setIccData(instance1);
 
         String key = "iso:cups:test:payload";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(0, "0100");
-        instance.put(55, instance1);
-
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsPayload object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);
@@ -220,18 +221,18 @@ public class IsoAnnotationMessageBuilderTest {
     @Test
     @DisplayName("子域:DEFAULT")
     public void test08() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F53");
-        instance1.put(1, "D");
-        instance1.put(2, "1");
-        instance1.put(3, null);
+        F53 instance1 = new F53();
+        instance1.setKeyType("D");
+        instance1.setEncryptionMethodUsed("1");
+        instance1.setReserved(null);
+
+        IsoCupsPayload instance = new IsoCupsPayload();
+        instance.setMessageType("0100");
+        instance.setSecRelatdCtrlInfo(instance1);
 
         String key = "iso:cups:test:payload";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(0, "0100");
-        instance.put(53, instance1);
-
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsPayload object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);
@@ -240,31 +241,31 @@ public class IsoAnnotationMessageBuilderTest {
     @Test
     @DisplayName("子域:DEFAULT-UV")
     public void test09() {
-        MessageHolder instance11 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
-        instance11.put(1, "K");
+        F61F10CR instance11 = new F61F10CR();
+        instance11.setF61f10f1("K");
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("CR", instance11);
+        UsageSubdomain<F61F10> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance11);
 
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F61");
-        instance1.put(1, "01");
-        instance1.put(2, "220881199873641934");
-        instance1.put(3, "0");
-        instance1.put(4, "1");
-        instance1.put(5, "134");
-        instance1.put(6, 3);
-        instance1.put(7, "E");
-        instance1.put(8, "D");
-        instance1.put(9, "U");
-        instance1.put(10, map);
+        F61 instance1 = new F61();
+        instance1.setF61f1("01");
+        instance1.setF61f2("220881199873641934");
+        instance1.setCvvResult("0");
+        instance1.setPvvResult("1");
+        instance1.setF61f5("134");
+        instance1.setF61f6(3);
+        instance1.setF61f7("E");
+        instance1.setF61f8("D");
+        instance1.setF61f9("U");
+        instance1.setF61f10(usageSubdomain);
+
+        IsoCupsPayload instance = new IsoCupsPayload();
+        instance.setMessageType("0100");
+        instance.setChAuthInfo(instance1);
 
         String key = "iso:cups:test:payload";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(0, "0100");
-        instance.put(61, instance1);
-
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsPayload object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);
@@ -273,19 +274,19 @@ public class IsoAnnotationMessageBuilderTest {
     @Test
     @DisplayName("子域:ULV-TLV")
     public void test10() {
-        MessageHolder instance1 = MessageHolder.newInstance("iso:cups:test:subPayload:F56:PR");
-        instance1.put(0x01, "DJK");
+        F56PR instance1 = new F56PR();
+        instance1.setTag01("DJK");
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("PR", instance1);
+        UsageSubdomain<F56> usageSubdomain = new UsageSubdomain<>();
+        usageSubdomain.put(instance1);
+
+        IsoCupsPayload instance = new IsoCupsPayload();
+        instance.setMessageType("0100");
+        instance.setAddtnlData56(usageSubdomain);
 
         String key = "iso:cups:test:payload";
-        MessageHolder instance = MessageHolder.newInstance(key);
-        instance.put(0, "0100");
-        instance.put(56, map);
-
         byte[] expected = MessageBuilder.init(key).pack(instance);
-        MessageHolder object = MessageBuilder.init(key).unpack(expected);
+        IsoCupsPayload object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
         Assertions.assertArrayEquals(expected, actual);

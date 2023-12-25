@@ -5,6 +5,7 @@ import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 import com.alatka.support.parsed.holder.MessageHolder;
+import com.alatka.support.parsed.holder.UsageSubdomain;
 import com.alatka.support.parsed.util.ClassUtil;
 import org.reflections.Reflections;
 
@@ -43,19 +44,25 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
     private void postBuildFieldDefinition(Field field, FieldDefinition fieldDefinition) {
         if (fieldDefinition.getExistSubdomain()) {
             Class<?> clazz = fieldDefinition.getClazz();
-            if (List.class.isAssignableFrom(clazz)) {
-                Map<String, MessageDefinition> messageDefinitionMap = new HashMap<>(1);
-                Class<?> pageClass = ClassUtil.getGenericType(field);
-                MessageDefinition definition = MessageDefinitionContext.getInstance().messageDefinition(pageClass);
-                messageDefinitionMap.put(FieldDefinition.SUBFIELD_KEY_DEFAULT, definition);
+            if (UsageSubdomain.class == clazz) {
+                Reflections reflections = new Reflections(this.packageName);
+                Class<?> subdomainClass = ClassUtil.getGenericType(field);
+                Map<String, MessageDefinition> messageDefinitionMap =
+                        reflections.getSubTypesOf(subdomainClass).stream()
+                                .map(MessageDefinitionContext.getInstance()::messageDefinition)
+                                .collect(Collectors.toMap(MessageDefinition::getUsage, Function.identity()));
                 fieldDefinition.setMessageDefinitionMap(messageDefinitionMap);
             } else {
-                Reflections reflections = new Reflections(this.packageName);
-                Map<String, MessageDefinition> messageDefinitionMap = reflections.getSubTypesOf(clazz).stream()
-                        .map(MessageDefinitionContext.getInstance()::messageDefinition)
-                        .collect(Collectors.toMap(definition ->
-                                definition.getUsage().isEmpty() ? FieldDefinition.SUBFIELD_KEY_DEFAULT : definition.getUsage(), Function.identity()));
+                Class<?> resultClass = List.class.isAssignableFrom(clazz) ? ClassUtil.getGenericType(field) : clazz;
+                MessageDefinition definition = MessageDefinitionContext.getInstance().messageDefinition(resultClass);
+                Map<String, MessageDefinition> messageDefinitionMap = new HashMap<>(1);
+                messageDefinitionMap.put(FieldDefinition.SUBFIELD_KEY_DEFAULT, definition);
                 fieldDefinition.setMessageDefinitionMap(messageDefinitionMap);
+            }
+
+            // 子域默认FieldDefinition.ParseType.NONE
+            if (fieldDefinition.getParseType() == FieldDefinition.ParseType.ASCII) {
+                fieldDefinition.setParseType(FieldDefinition.ParseType.NONE);
             }
         }
     }

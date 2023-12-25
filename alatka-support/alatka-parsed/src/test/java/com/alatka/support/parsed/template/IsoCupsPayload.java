@@ -4,6 +4,7 @@ import com.alatka.support.parsed.annotation.IsoFieldMeta;
 import com.alatka.support.parsed.annotation.MessageMeta;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.holder.UsageSubdomain;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -46,6 +47,20 @@ public class IsoCupsPayload {
     private LocalTime timeLocalTrans;
     @IsoFieldMeta(domainNo = 13, fixed = true, length = 4, remark = "受卡方所在地日期", pattern = "MMdd")
     private MonthDay dateLocalTrans;
+    @IsoFieldMeta(domainNo = 48, fixed = false, length = 3, maxLength = 512, remark = "附加数据——私有", existSubdomain = true, subdomainType = MessageDefinition.DomainType.UV)
+    private UsageSubdomain<F48> addtnlDataPrivate;
+    @IsoFieldMeta(domainNo = 53, fixed = true, length = 16, remark = "安全控制信息", existSubdomain = true, subdomainType = MessageDefinition.DomainType.DEFAULT)
+    private F53 secRelatdCtrlInfo;
+    @IsoFieldMeta(domainNo = 55, fixed = false, length = 3, maxLength = 255, remark = "IC卡数据域", existSubdomain = true, subdomainType = MessageDefinition.DomainType.TLV)
+    private F55 iccData;
+    @IsoFieldMeta(domainNo = 56, fixed = false, length = 3, maxLength = 512, remark = "附加信息", existSubdomain = true, subdomainType = MessageDefinition.DomainType.ULV)
+    private UsageSubdomain<F56> addtnlData56;
+    @IsoFieldMeta(domainNo = 59, fixed = false, length = 3, maxLength = 600, remark = "明细查询数据", existSubdomain = true, subdomainType = MessageDefinition.DomainType.UV)
+    private UsageSubdomain<F59> detailInqrng;
+    @IsoFieldMeta(domainNo = 61, fixed = false, length = 3, maxLength = 200, remark = "持卡人身份认证信息", existSubdomain = true, subdomainType = MessageDefinition.DomainType.DEFAULT)
+    private F61 chAuthInfo;
+    @IsoFieldMeta(domainNo = 62, fixed = false, length = 3, maxLength = 200, remark = "交换中心数据", existSubdomain = true, subdomainType = MessageDefinition.DomainType.UV)
+    private UsageSubdomain<F62> switchingData;
 
     public String getMessageType() {
         return messageType;
@@ -149,5 +164,61 @@ public class IsoCupsPayload {
 
     public void setDateLocalTrans(MonthDay dateLocalTrans) {
         this.dateLocalTrans = dateLocalTrans;
+    }
+
+    public void setAddtnlDataPrivate(UsageSubdomain<F48> addtnlDataPrivate) {
+        this.addtnlDataPrivate = addtnlDataPrivate;
+    }
+
+    public UsageSubdomain<F48> getAddtnlDataPrivate() {
+        return addtnlDataPrivate;
+    }
+
+    public F53 getSecRelatdCtrlInfo() {
+        return secRelatdCtrlInfo;
+    }
+
+    public F55 getIccData() {
+        return iccData;
+    }
+
+    public void setIccData(F55 iccData) {
+        this.iccData = iccData;
+    }
+
+    public void setSecRelatdCtrlInfo(F53 secRelatdCtrlInfo) {
+        this.secRelatdCtrlInfo = secRelatdCtrlInfo;
+    }
+
+    public UsageSubdomain<F56> getAddtnlData56() {
+        return addtnlData56;
+    }
+
+    public void setAddtnlData56(UsageSubdomain<F56> addtnlData56) {
+        this.addtnlData56 = addtnlData56;
+    }
+
+    public UsageSubdomain<F59> getDetailInqrng() {
+        return detailInqrng;
+    }
+
+    public void setDetailInqrng(UsageSubdomain<F59> detailInqrng) {
+        this.detailInqrng = detailInqrng;
+    }
+
+    public F61 getChAuthInfo() {
+        return chAuthInfo;
+    }
+
+    public void setChAuthInfo(F61 chAuthInfo) {
+        this.chAuthInfo = chAuthInfo;
+    }
+
+    public UsageSubdomain<F62> getSwitchingData() {
+        return switchingData;
+    }
+
+    public void setSwitchingData(UsageSubdomain<F62> switchingData) {
+        this.switchingData = switchingData;
     }
 }

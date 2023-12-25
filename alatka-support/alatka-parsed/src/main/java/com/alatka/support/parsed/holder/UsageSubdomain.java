@@ -1,0 +1,33 @@
+package com.alatka.support.parsed.holder;
+
+import com.alatka.support.parsed.annotation.MessageMeta;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * @author ybliu
+ */
+public class UsageSubdomain<T> {
+
+    private final Map<String, T> holder = new HashMap<>();
+
+    public Map<String, T> getHolder() {
+        return holder;
+    }
+
+    public void put(String usage, T subdomain) {
+        holder.put(usage, subdomain);
+    }
+
+    public void put(T subdomain) {
+        if (subdomain instanceof MessageHolder) {
+            MessageHolder messageHolder = (MessageHolder) subdomain;
+            holder.put(messageHolder.getMessageDefinition().getUsage(), subdomain);
+        } else {
+            MessageMeta annotation = subdomain.getClass().getAnnotation(MessageMeta.class);
+            holder.put(annotation.usage(), subdomain);
+        }
+    }
+
+}

@@ -2,11 +2,11 @@ package com.alatka.support.parsed.field;
 
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
+import com.alatka.support.parsed.holder.UsageSubdomain;
 import com.alatka.support.parsed.message.MessageBuilder;
 import com.alatka.support.parsed.util.BytesUtil;
 
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -17,14 +17,15 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, Object>> {
+public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<UsageSubdomain<Object>> {
 
     private static final int USAGE_ID_LENGTH = 2;
     private static final int USAGE_LEN_LENGTH = 3;
 
     @Override
-    protected byte[] pack(Map<String, Object> value, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
-        return value.entrySet().stream()
+    protected byte[] pack(UsageSubdomain<Object> value, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        Map<String, Object> holder = value.getHolder();
+        return holder.entrySet().stream()
                 .map(entry -> {
                     byte[] usageBytes = entry.getKey().getBytes();
                     byte[] valueBytes = MessageBuilder.init(usageMap.get(entry.getKey())).pack(entry.getValue());
@@ -34,8 +35,8 @@ public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, 
     }
 
     @Override
-    protected Map<String, Object> unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
-        Map<String, Object> result = new HashMap<>();
+    protected UsageSubdomain<Object> unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        UsageSubdomain<Object> usageSubdomain = new UsageSubdomain<>();
         AtomicInteger counter = new AtomicInteger(0);
         while (counter.get() < bytes.length) {
             byte[] usageIdBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(USAGE_ID_LENGTH));
@@ -45,9 +46,9 @@ public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<Map<String, 
             String usageId = new String(usageIdBytes);
             MessageDefinition definition = usageMap.get(usageId);
             Object value = MessageBuilder.init(definition).unpack(usageValueBytes);
-            result.put(usageId, value);
+            usageSubdomain.put(usageId, value);
         }
-        return result;
+        return usageSubdomain;
     }
 
     @Override
