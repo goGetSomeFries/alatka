@@ -1,5 +1,8 @@
 alatka.parsed:
   remark: 0305固定格式模板
+  type: fixed
+  group: 0305
+  code: template
   message:
     request:
       - { "domainNo": 1, "name": "trxType", "length": 4, "remark": "交易代码", "clazz": "java.lang.String" }

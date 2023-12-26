@@ -1,5 +1,8 @@
 alatka.parsed:
   remark: 银联8583报文模板
+  type: iso
+  group: cups
+  code: test
   message:
     header:
       - { "domainNo": 1, "name": "headerLength", "fixed": true, "length": 1, "remark": "报文头长度", "clazz": "java.lang.Integer", "parseType": "BINARY" }

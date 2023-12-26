@@ -1,5 +1,8 @@
 alatka.parsed:
   remark: 信用卡账单明细查询
+  type: fixed
+  group: "0305"
+  code: 3006
   message:
     request:
       - { "domainNo": 1, "name": "trxType", "length": 4, "remark": "交易代码", "clazz": "java.lang.String" }

@@ -102,7 +102,6 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
 
     @Override
     protected List<MessageDefinition> buildMessageDefinitions(Path source) {
-        String[] array = source.getFileName().toString().split("\\.");
         Map<String, Object> yaml = YamlUtil.getMap(source.toFile(), YAML_ROOT_NAME, Object.class);
 
         AtomicReference<MessageDefinition> header = new AtomicReference<>();
@@ -117,9 +116,9 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
                         Map<String, Object> message = this.getValueWithMap(yaml, "message");
                         Map<String, Object> subPayload = this.getValueWithMap(message, kind.name());
                         return subPayload.keySet().stream()
-                                .map(identity -> buildMessageDefinition(array, kind, identity, yaml));
+                                .map(identity -> buildMessageDefinition(kind, identity, yaml));
                     }
-                    return Stream.of(buildMessageDefinition(array, kind, null, yaml));
+                    return Stream.of(buildMessageDefinition(kind, null, yaml));
                 }).peek(definition -> {
                     if (definition.getKind() == MessageDefinition.Kind.header) {
                         header.set(definition);
@@ -132,14 +131,13 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
                 }).collect(Collectors.toList());
     }
 
-    private MessageDefinition buildMessageDefinition(String[] array,
-                                                     MessageDefinition.Kind kind,
+    private MessageDefinition buildMessageDefinition(MessageDefinition.Kind kind,
                                                      String identity,
                                                      Map<String, Object> yaml) {
         MessageDefinition definition = new MessageDefinition();
-        definition.setType(MessageDefinition.Type.valueOf(array[2]));
-        definition.setGroup(array[0]);
-        definition.setCode(array[1]);
+        definition.setType(MessageDefinition.Type.valueOf(yaml.get("type").toString()));
+        definition.setGroup(yaml.get("group").toString());
+        definition.setCode(yaml.get("code").toString());
         definition.setKind(kind);
         definition.setCharset(yaml.get("charset") == null ? "GB18030" : yaml.get("charset").toString());
         definition.setRemark(yaml.get("remark") == null ? null : yaml.get("remark").toString());
