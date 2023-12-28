@@ -4,25 +4,40 @@
 
 ### 1.写在开头
 
-TODO
+目前市面上的固定格式/8583解析工具存在以下问题：
+- 8583不支持子域解析，固定格式不支持分页域；
+- 报文域类型只支持String映射，类型转换需手动进行二次处理；
+- 大部分通过java注解方式进行配置，无法做热部署；
+
+该工具包对以上不足进行了优化升级，TODO
 
 ### 2.功能概述
 
-- 支持固定格式和ISO8583报文解析；
+- 支持固定格式和ISO8583报文解析，配置方式和解析方式做到统一；
 - 支持ISO8583**子域**及其**嵌套子域**解析；
 - 支持报文域值类型**映射java类型**（Boolean/Integer/String/LocalDate/BigDecimal/List/Map/POJO...）
 - 支持**YAML文件**、**注解**、**数据库表**（待实现）三种配置形式；
-- YAML文件、数据库表支持动态配置，可做热更新；
+- **YAML文件**、**数据库表**支持动态配置，可做热更新；
 
 ## 二、快速入门
 
-### 1.报文格式定义配置
+### 1.maven引入工具包坐标
+
+```xml
+<dependency>
+  <groupId>com.alatka.support</groupId>
+  <artifactId>alatka-parsed</artifactId>
+  <version>[latest-version]</version>
+</dependency>
+```
+
+### 2.报文格式定义配置
 
 以固定格式4118（客户以及账户标签内容交易）报文为例
 
-#### 1.1.YAML配置
+#### 2.1.YAML配置
 
-##### 1.1.1.YAML文件内容
+##### 2.1.1.YAML文件内容
 
 ```yaml
 # YAML固定前缀
@@ -76,7 +91,7 @@ alatka.parsed:
       - { "domainNo": 14, "name": "resvd", "length": 500, "remark": "保留域", "clazz": "java.lang.String" }
 ```
 
-##### 1.1.2.YAML文件名
+##### 2.1.2.YAML文件名
 
 ```text
 0601.4118.fixed.yml
@@ -89,9 +104,9 @@ alatka.parsed:
 
 **注：建议依据以上规则命名YAML文件，方便维护管理，但不强制要求（.fixed.yml后缀除外）。**
 
-#### 1.2.注解配置
+#### 2.2.注解配置
 
-##### 1.2.1.请求体定义
+##### 2.2.1.请求体定义
 
 ```java
 
@@ -122,7 +137,7 @@ public class Fixed4118Req extends FixedHeader {
 }
 ```
 
-##### 1.2.2.响应体定义
+##### 2.2.2.响应体定义
 
 ```java
 
@@ -153,7 +168,7 @@ public class Fixed4118Res extends FixedHeader {
 }
 ```
 
-##### 1.2.3.共用字段定义
+##### 2.2.3.共用字段定义
 
 ```java
 
@@ -179,13 +194,13 @@ public class FixedHeader {
 }
 ```
 
-#### 1.3.数据库配置
+#### 2.3.数据库配置
 
 TODO
 
-### 2.报文打包解包
+### 3.报文打包解包
 
-#### 2.1.基于YAML配置方式
+#### 3.1.基于YAML配置方式
 
 ```java
 import com.alatka.support.parsed.holder.MessageHolder;
@@ -194,7 +209,7 @@ public class Test {
     public static void main(String[] args) {
         // 1.加载配置
         String filePath = ""; // 0601.4118.fixed.yml文件classpath
-        new FixedYamlMessageDefinitionBuilder().build();
+        new FixedYamlMessageDefinitionBuilder(filePath).build();
 
         // 2.接收处理请求报文
         byte[] reqBytes = null; // 需要解包的字节数据
@@ -213,7 +228,7 @@ public class Test {
 }
 ```
 
-#### 2.2.基于注解配置方式
+#### 3.2.基于注解配置方式
 
 ```java
 public class Test {
@@ -239,13 +254,123 @@ public class Test {
 }
 ```
 
-## 二、进阶知识
+## 二、基础介绍
+
+### 1.报文格式定义
+
+报文格式定义从**报文类型**和**配置方式**两个维度描述，**报文类型**包括8583和固定格式；**配置方式**包括YAML、注解和数据库；
+```yaml
+alatka.parsed:
+  remark: 信用卡账单明细查询
+  type: fixed
+  group: "0802"
+  code: 3006
+  message:
+    request:
+      - { "domainNo": 1, "name": "trxType", "length": 4, "remark": "交易代码", "clazz": "java.lang.String" }
+      - { "domainNo": 2, "name": "retCode", "length": 6, "remark": "响应码", "clazz": "java.lang.String" }
+      - { "domainNo": 3, "name": "bnkNbr", "length": 4, "remark": "银行代号", "clazz": "java.lang.String" }
+      - { "domainNo": 4, "name": "source", "length": 2, "remark": "交易来源", "clazz": "java.lang.String" }
+      - { "domainNo": 5, "name": "brnNo", "length": 6, "remark": "网点代号", "clazz": "java.lang.String" }
+      - { "domainNo": 6, "name": "opeNo", "length": 6, "remark": "操作员号", "clazz": "java.lang.String" }
+      - { "domainNo": 7, "name": "seqNo", "length": 6, "remark": "流水号", "clazz": "java.lang.Integer" }
+      - { "domainNo": 8, "name": "cardNbr", "length": 19, "remark": "卡号", "clazz": "java.lang.String" }
+      - { "domainNo": 9, "name": "tranYM", "length": 4, "remark": "账单年月", "clazz": "java.time.YearMonth", "pattern": "yyMM" }
+      - { "domainNo": 10, "name": "option", "length": 1, "remark": "币种选项", "clazz": "java.lang.String" }
+      - { "domainNo": 11, "name": "rtnInd", "length": 1, "remark": "翻页标志", "clazz": "java.lang.String" }
+      - { "domainNo": 12, "name": "valDate", "length": 8, "remark": "入账日期", "clazz": "java.time.LocalDate", "pattern": "yyyyMMdd" }
+      - { "domainNo": 13, "name": "purDate", "length": 8, "remark": "记录日期", "clazz": "java.time.LocalDate", "pattern": "yyyyMMdd" }
+      - { "domainNo": 14, "name": "purTime", "length": 8, "remark": "消费时间", "clazz": "java.time.LocalTime", "pattern": "HHmmssSS" }
+      - { "domainNo": 15, "name": "tranNo", "length": 6, "remark": "交易流水号", "clazz": "java.lang.Integer" }
+      - { "domainNo": 16, "name": "pinFlag", "length": 1, "remark": "是否检查密码标志", "clazz": "java.lang.String" }
+      - { "domainNo": 17, "name": "pin", "length": 8, "remark": "密码", "clazz": "[B" }
+      - { "domainNo": 18, "name": "enqFlag", "length": 1, "remark": "查询条件", "clazz": "java.lang.String" }
+      - { "domainNo": 19, "name": "orderFlag", "length": 1, "remark": "显示顺序标志", "clazz": "java.lang.String" }
+    response:
+      - { "domainNo": 1, "name": "trxType", "length": 4, "remark": "交易代码", "clazz": "java.lang.String" }
+      - { "domainNo": 2, "name": "retCode", "length": 6, "remark": "响应码", "clazz": "java.lang.String" }
+      - { "domainNo": 3, "name": "bnkNbr", "length": 4, "remark": "银行代号", "clazz": "java.lang.String" }
+      - { "domainNo": 4, "name": "source", "length": 2, "remark": "交易来源", "clazz": "java.lang.String" }
+      - { "domainNo": 5, "name": "brnNo", "length": 6, "remark": "网点代号", "clazz": "java.lang.String" }
+      - { "domainNo": 6, "name": "opeNo", "length": 6, "remark": "操作员号", "clazz": "java.lang.String" }
+      - { "domainNo": 7, "name": "seqNo", "length": 6, "remark": "流水号", "clazz": "java.lang.Integer" }
+      - { "domainNo": 8, "name": "cardNbr", "length": 19, "remark": "卡号", "clazz": "java.lang.String" }
+      - { "domainNo": 9, "name": "tranYM", "length": 4, "remark": "账单年月", "clazz": "java.time.YearMonth", "pattern": "yyMM" }
+      - { "domainNo": 10, "name": "option", "length": 1, "remark": "币种选项", "clazz": "java.lang.String" }
+      - { "domainNo": 11, "name": "counts", "length": 2, "remark": "本次返回交易条数", "clazz": "java.lang.Integer" }
+      - { "domainNo": 12, "name": "rtnInd", "length": 1, "remark": "翻页标志", "clazz": "java.lang.String" }
+      - { "domainNo": 13, "name": "elements", "fixed": false, "length": 141, "remark": "集合", "clazz": "java.util.ArrayList", "pageSizeName": "counts", "existSubdomain": true, "subdomainType": "LIST" }
+    subPayload:
+      F13:
+        - { "domainNo": 1, "name": "monthNbr", "length": 3, "remark": "月份序号", "clazz": "java.lang.Integer" }
+        - { "domainNo": 2, "name": "valDate", "length": 8, "remark": "入账日期", "clazz": "java.time.LocalDate", "pattern": "yyyyMMdd" }
+        - { "domainNo": 3, "name": "purDate", "length": 8, "remark": "记录日期", "clazz": "java.time.LocalDate", "pattern": "yyyyMMdd" }
+        - { "domainNo": 4, "name": "purTime", "length": 8, "remark": "消费时间", "clazz": "java.time.LocalTime", "pattern": "HHmmssSS" }
+        - { "domainNo": 5, "name": "tranNo", "length": 6, "remark": "交易流水号", "clazz": "java.lang.Integer" }
+        - { "domainNo": 6, "name": "tranType", "length": 4, "remark": "交易类型", "clazz": "java.lang.String" }
+        - { "domainNo": 7, "name": "amount", "length": 12, "remark": "交易金额", "clazz": "java.math.BigDecimal" }
+        - { "domainNo": 8, "name": "amountFl", "length": 1, "remark": "交易金额符号", "clazz": "java.lang.String" }
+        - { "domainNo": 9, "name": "authCode", "length": 6, "remark": "授权代码", "clazz": "java.lang.String" }
+        - { "domainNo": 10, "name": "desline1", "length": 42, "remark": "交易描述1", "clazz": "java.lang.String" }
+        - { "domainNo": 11, "name": "desline2", "length": 25, "remark": "交易描述2", "clazz": "java.lang.String" }
+        - { "domainNo": 12, "name": "cardEnd", "length": 4, "remark": "卡号后四位", "clazz": "java.lang.String" }
+        - { "domainNo": 13, "name": "currNum", "length": 3, "remark": "货币代码", "clazz": "java.lang.String" }
+        - { "domainNo": 14, "name": "mpFlag", "length": 1, "remark": "保留字段1", "clazz": "java.lang.String" }
+        - { "domainNo": 15, "name": "purDate1", "length": 4, "remark": "消费日期", "clazz": "java.time.MonthDay", "pattern": "MMdd" }
+        - { "domainNo": 16, "name": "revInd", "length": 1, "remark": "撤销冲正标志", "clazz": "java.lang.Integer" }
+        - { "domainNo": 17, "name": "mcc", "length": 4, "remark": "商户类别", "clazz": "java.lang.String" }
+        - { "domainNo": 18, "name": "facePayFlag", "length": 1, "remark": "人脸支付标志", "clazz": "java.lang.Integer" }
+```
+
+- `alatka.parsed`：根节点
+- `alatka.parsed.remark`：接口备注
+- `alatka.parsed.charset`：报文字符集，默认GB18030
+- `alatka.parsed.type`：报文类型，取值为fixed/iso
+- `alatka.parsed.group`：
+- `alatka.parsed.code`：
+- `alatka.parsed.message`：
+- `alatka.parsed.message.request`：
+- `alatka.parsed.message.response`：
+- `alatka.parsed.message.subPayload`：
+
+|    |  8583 | 固定格式 |
+|----|-----| ------|
+|YAML|IsoYamlMessageDefinitionBuilder|FixedYamlMessageDefinitionBuilder|
+|注解|IsoAnnotationMessageDefinitionBuilder|FixedAnnotationMessageDefinitionBuilder|
+|数据库|IsoDatabaseMessageDefinitionBuilder|FixedDatabaseMessageDefinitionBuilder|
+
+YAML配置方式
+
+```java
+String classpath=""; // YAML配置文件所在classpath
+MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder(classpath);
+builder.build();
+```
+
+注解配置方式
+
+```java
+String packagePath=""; // 注解类所在包路径
+MessageDefinitionBuilder builder = new IsoAnnotationMessageDefinitionBuilder(packagePath);
+builder.build();
+```
+
+数据库配置方式
+
+```java
+MessageDefinitionBuilder builder = new IsoDatabaseMessageDefinitionBuilder();
+builder.build();
+```
+
+### 2.
+
+## 三、进阶知识
 
 ### 子域配置
 
 ### 报文
 
-报文由六部分组成唯一标识：**报文类型** **报文分组** **报文代码** **报文种类** **[报文子域]** **[报文子域使用标识]**；其中 **[报文子域]** **[报文子域使用标识]** 非必须存在。
+报文由六部分组成唯一标识：**报文类型**/**报文分组**/**报文代码**/**报文种类**/**[报文子域]**/**[报文子域使用标识]**；其中 **[报文子域]**/**[报文子域使用标识]** 非必须存在。
 
 1. **报文类型**：iso（8583）/fixed（固定格式）
 2. **报文分组**：机构标识；例如visa、master、cups、jcb、各银行机构等
@@ -256,7 +381,7 @@ public class Test {
 
 ## 三、内部原理
 
-###                                                                                                               
+###                                                                                                                          
 
 ## 四、注意事项
 
