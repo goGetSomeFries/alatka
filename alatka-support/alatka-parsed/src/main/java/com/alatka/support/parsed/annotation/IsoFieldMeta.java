@@ -67,11 +67,6 @@ public @interface IsoFieldMeta {
     String pageSizeName() default "";
 
     /**
-     * TODO
-     */
-    Class[] subDomain() default {};
-
-    /**
      * {@link com.alatka.support.parsed.context.IsoFieldDefinition#setAliasName(String)}
      */
     String aliasName() default "";

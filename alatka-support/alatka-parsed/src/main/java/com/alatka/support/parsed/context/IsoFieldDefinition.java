@@ -1,7 +1,5 @@
 package com.alatka.support.parsed.context;
 
-import java.util.Objects;
-
 /**
  * 8583报文域定义类
  *
@@ -10,7 +8,7 @@ import java.util.Objects;
 public class IsoFieldDefinition extends FieldDefinition {
 
     /**
-     * TODO
+     * {@link com.alatka.support.parsed.domain.TVDomainParsed}
      */
     private String aliasName;
     /**
@@ -46,33 +44,4 @@ public class IsoFieldDefinition extends FieldDefinition {
                 + "}";
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof IsoFieldDefinition)) {
-            return false;
-        }
-        IsoFieldDefinition that = (IsoFieldDefinition) o;
-        // TODO
-        return Objects.equals(getDomainNo(), that.getDomainNo())
-                && Objects.equals(getName(), that.getName())
-                && Objects.equals(getClazz(), that.getClazz())
-                && Objects.equals(getPattern(), that.getPattern())
-                && Objects.equals(getFixed(), that.getFixed())
-                && Objects.equals(getLength(), that.getLength())
-                && Objects.equals(getPageSizeName(), that.getPageSizeName())
-                && Objects.equals(maxLength, that.maxLength)
-                && Objects.equals(getExistSubdomain(), that.getExistSubdomain())
-                && Objects.equals(getMessageDefinitionMap(), that.getMessageDefinitionMap())
-                && Objects.equals(getStatus(), that.getStatus());
-    }
-
-    @Override
-    public int hashCode() {
-        // TODO
-        return Objects.hash(getDomainNo(), maxLength, getExistSubdomain(), getMessageDefinitionMap(),
-                getLength(), getClazz(), getPattern(), getFixed(), getStatus(), getName(), getPageSizeName());
-    }
 }

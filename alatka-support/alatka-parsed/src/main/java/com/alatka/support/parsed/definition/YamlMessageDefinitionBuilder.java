@@ -140,7 +140,7 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
         definition.setCode(yaml.get("code").toString());
         definition.setKind(kind);
         definition.setCharset(yaml.get("charset") == null ? "GB18030" : yaml.get("charset").toString());
-        definition.setRemark(yaml.get("remark") == null ? null : yaml.get("remark").toString());
+        definition.setRemark(yaml.get("remark") == null ? "" : yaml.get("remark").toString());
 
         if (identity != null) {
             Matcher matcher = PATTERN.matcher(identity);

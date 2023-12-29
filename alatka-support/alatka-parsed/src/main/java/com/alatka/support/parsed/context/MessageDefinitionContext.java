@@ -14,8 +14,14 @@ import java.util.stream.Collectors;
  */
 public class MessageDefinitionContext {
 
+    /**
+     * MessageDefinition context
+     */
     private final Map<String, MessageDefinition> messageDefinitionMap = new HashMap<>();
 
+    /**
+     * FieldDefinition context
+     */
     private final Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = new HashMap<>();
 
     private MessageDefinitionContext() {
@@ -63,11 +69,6 @@ public class MessageDefinitionContext {
         this.fieldDefinitionsMap.put(definition, list);
     }
 
-    public List<FieldDefinition> fieldDefinitions(String key) {
-        MessageDefinition definition = this.messageDefinition(key);
-        return this.fieldDefinitions(definition);
-    }
-
     public List<FieldDefinition> fieldDefinitions(MessageDefinition definition) {
         return this.fieldDefinitionsMap.get(definition);
     }
@@ -80,18 +81,6 @@ public class MessageDefinitionContext {
 
     public FieldDefinition fieldDefinition(MessageDefinition messageDefinition, String fieldName) {
         return this.fieldDefinitions(messageDefinition).stream()
-                .filter(definition -> fieldName.equals(definition.getName()))
-                .findFirst().orElse(null);
-    }
-
-    public FieldDefinition fieldDefinition(String key, Integer domainNo) {
-        return this.fieldDefinitions(key).stream()
-                .filter(definition -> domainNo.compareTo(definition.getDomainNo()) == 0)
-                .findFirst().orElse(null);
-    }
-
-    public FieldDefinition fieldDefinition(String key, String fieldName) {
-        return this.fieldDefinitions(key).stream()
                 .filter(definition -> fieldName.equals(definition.getName()))
                 .findFirst().orElse(null);
     }

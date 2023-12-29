@@ -19,20 +19,16 @@ import java.lang.annotation.*;
 public @interface MessageMeta {
 
     /**
-     * 8583/fixed
      * {@link MessageDefinition#setType(MessageDefinition.Type)}
      */
     MessageDefinition.Type type();
 
     /**
-     * 8583: visa/jcb/master/cups...<br>
-     * fixed: 0305...
      * {@link MessageDefinition#setGroup(String)}
      */
     String group();
 
     /**
-     * 报文标识
      * {@link MessageDefinition#setCode(String)}
      */
     String code();
@@ -58,7 +54,6 @@ public @interface MessageMeta {
     MessageDefinition.DomainType domainType() default MessageDefinition.DomainType.NONE;
 
     /**
-     * 报文头解析模板
      * {@link MessageDefinition#setHeader(MessageDefinition)}
      */
     Class<?> header() default Class.class;
@@ -71,13 +66,11 @@ public @interface MessageMeta {
     boolean customize() default false;
 
     /**
-     * 字符集
      * {@link MessageDefinition#setCharset(String)}
      */
     String charset() default "GB18030";
 
     /**
-     * 备注
      * {@link MessageDefinition#setRemark(String)}
      */
     String remark() default "";

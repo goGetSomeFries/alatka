@@ -20,6 +20,8 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
     private Type type;
     /**
      * 报文分组
+     * 8583: visa/jcb/master/cups...<br>
+     * fixed: 0305...
      */
     private String group;
     /**
@@ -224,7 +226,11 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
 
     @Override
     public String toString() {
-        return "MessageDefinition{" + this.identity() + ":" + this.domainType + ":" + this.remark + "}";
+        String result = Stream.of(this.identity(), this.domainType, this.remark)
+                .filter((Object s) -> s != null && !s.toString().isEmpty())
+                .map(Object::toString)
+                .collect(Collectors.joining(":"));
+        return "MessageDefinition{" + result + "}";
     }
 
     @Override

@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
  *
  * @author ybliu
  */
-public class IsoTLVMessageBuilder extends MessageBuilder {
+class IsoTLVMessageBuilder extends MessageBuilder {
 
     protected IsoTLVMessageBuilder() {
     }

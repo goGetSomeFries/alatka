@@ -7,7 +7,7 @@ import com.alatka.support.parsed.context.FieldDefinition;
  *
  * @author ybliu
  */
-public class FixedMessageBuilder extends MessageBuilder {
+class FixedMessageBuilder extends MessageBuilder {
 
     protected FixedMessageBuilder() {
     }

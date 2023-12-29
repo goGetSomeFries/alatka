@@ -8,7 +8,6 @@ import java.time.temporal.TemporalAccessor;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * {@link MessageDefinitionBuilder}抽象类
@@ -90,7 +89,6 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * @param definition {@link MessageDefinition}
      */
     private void postBuildMessageDefinition(MessageDefinition definition) {
-        // TODO
     }
 
     /**
@@ -110,13 +108,9 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
      * @return 模板key
      */
     private String buildTemplateKey(MessageDefinition definition) {
-        return Stream.of(definition.getType().name(),
-                definition.getGroup(),
-                definition.getKind().name(),
-                definition.getDomain(),
-                definition.getUsage())
-                .filter(s -> s != null && !s.isEmpty())
-                .collect(Collectors.joining(":"));
+        MessageDefinition template = definition.copy();
+        template.setCode(null);
+        return template.identity();
     }
 
     /**

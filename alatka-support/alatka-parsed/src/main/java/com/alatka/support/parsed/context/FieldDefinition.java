@@ -3,6 +3,7 @@ package com.alatka.support.parsed.context;
 import com.alatka.support.parsed.util.ClassUtil;
 
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * 报文域定义类
@@ -238,5 +239,24 @@ public class FieldDefinition {
 
     public void setMessageDefinitionMap(Map<String, MessageDefinition> messageDefinitionMap) {
         this.messageDefinitionMap = messageDefinitionMap;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof FieldDefinition)) {
+            return false;
+        }
+        FieldDefinition that = (FieldDefinition) o;
+        return Objects.equals(index, that.index) &&
+                Objects.equals(domainNo, that.domainNo) &&
+                Objects.equals(name, that.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(index, domainNo, name);
     }
 }

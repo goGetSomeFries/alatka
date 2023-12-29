@@ -12,7 +12,7 @@ import java.util.Map;
  *
  * @author ybliu
  */
-public class IsoMessageBuilder extends MessageBuilder {
+class IsoMessageBuilder extends MessageBuilder {
 
     private Map<Integer, Boolean> bitmap;
 
