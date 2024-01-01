@@ -20,6 +20,11 @@ public class FixedAnnotationMessageDefinitionBuilder extends AnnotationMessageDe
     }
 
     @Override
+    protected boolean filter(Field field) {
+        return field.isAnnotationPresent(FixedFieldMeta.class);
+    }
+
+    @Override
     protected MessageDefinition.Type type() {
         return MessageDefinition.Type.fixed;
     }

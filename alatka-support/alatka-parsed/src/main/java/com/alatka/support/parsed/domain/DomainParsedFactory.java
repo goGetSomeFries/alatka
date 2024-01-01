@@ -25,19 +25,19 @@ public class DomainParsedFactory {
         init(new PageDomainParsed());
     }
 
-    public static <T extends FieldDefinition> void init(DomainParsed<T> domainParsed) {
+    public static void init(DomainParsed domainParsed) {
         LIST.add(domainParsed);
     }
 
-    public static <T extends FieldDefinition> DomainParsed<T> getInstance(Object instance,
-                                                                          MessageDefinition messageDefinition,
-                                                                          FieldDefinition fieldDefinition) {
-        DomainParsed<T> domainParsed = LIST.stream()
+    public static DomainParsed getInstance(Object instance,
+                                           MessageDefinition messageDefinition,
+                                           FieldDefinition fieldDefinition) {
+        DomainParsed domainParsed = LIST.stream()
                 .filter(parsed -> parsed.matched(messageDefinition, fieldDefinition))
                 .max(Comparator.comparingInt(DomainParsed::getOrder))
                 .orElseThrow(() -> new RuntimeException("do not found matched 'DomainParsed' instance"));
 
-        DomainParsed<T> result = (DomainParsed<T>) ClassUtil.newInstance(domainParsed.getClass());
+        DomainParsed result = (DomainParsed) ClassUtil.newInstance(domainParsed.getClass());
         result.setMessageDefinition(messageDefinition);
         if (result instanceof MessageHolderAware) {
             ((MessageHolderAware) result).setMessageHolder(instance);

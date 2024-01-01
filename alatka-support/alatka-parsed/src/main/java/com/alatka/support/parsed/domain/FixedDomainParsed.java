@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see com.alatka.support.parsed.domain.AbstractDomainParsed
  * @see com.alatka.support.parsed.domain.DomainParsed
  */
-public class FixedDomainParsed extends AbstractDomainParsed<FieldDefinition> {
+public class FixedDomainParsed extends AbstractDomainParsed {
 
     @Override
     public int getOrder() {

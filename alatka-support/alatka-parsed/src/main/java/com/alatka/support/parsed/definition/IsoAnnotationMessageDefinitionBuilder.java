@@ -20,6 +20,11 @@ public class IsoAnnotationMessageDefinitionBuilder extends AnnotationMessageDefi
     }
 
     @Override
+    protected boolean filter(Field field) {
+        return field.isAnnotationPresent(IsoFieldMeta.class);
+    }
+
+    @Override
     protected MessageDefinition.Type type() {
         return MessageDefinition.Type.iso;
     }

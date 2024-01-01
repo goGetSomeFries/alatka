@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see com.alatka.support.parsed.domain.AbstractDomainParsed
  * @see com.alatka.support.parsed.domain.DomainParsed
  */
-public class LVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
+public class LVDomainParsed extends AbstractDomainParsed {
 
     @Override
     public int getOrder() {
@@ -28,7 +28,7 @@ public class LVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     }
 
     @Override
-    public byte[] pack(byte[] bytes, IsoFieldDefinition fieldDefinition) {
+    public byte[] pack(byte[] bytes, FieldDefinition fieldDefinition) {
         byte[] lengthBytes = this.padding(
                 String.valueOf(bytes.length).getBytes(),
                 fieldDefinition.getLength(),
@@ -38,11 +38,11 @@ public class LVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     }
 
     @Override
-    public byte[] unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
+    public byte[] unpack(byte[] bytes, FieldDefinition fieldDefinition, AtomicInteger counter) {
         Integer length = fieldDefinition.getLength();
         byte[] lengthBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
         byte[] valueBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(Integer.parseInt(new String(lengthBytes))));
-        if (valueBytes.length > fieldDefinition.getMaxLength()) {
+        if (valueBytes.length > ((IsoFieldDefinition) fieldDefinition).getMaxLength()) {
             throw new RuntimeException("fieldDefinition: " + fieldDefinition + ", actually length: " + valueBytes.length);
         }
         return valueBytes;

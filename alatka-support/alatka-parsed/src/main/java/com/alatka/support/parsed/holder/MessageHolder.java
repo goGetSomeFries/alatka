@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public class MessageHolder {
 
-    private Map<FieldDefinition, Object> valueMap = new HashMap<>();
+    private final Map<FieldDefinition, Object> valueMap = new HashMap<>();
 
     private MessageDefinition messageDefinition;
 

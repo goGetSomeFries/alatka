@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @author ybliu
  * @see com.alatka.support.parsed.field.FieldBuilder
  */
-public interface DomainParsed<T extends FieldDefinition> {
+public interface DomainParsed {
 
     /**
      * 报文域类型解析器优先级；数值越大，优先级越高<br>
@@ -38,7 +38,7 @@ public interface DomainParsed<T extends FieldDefinition> {
      * @param fieldDefinition {@link FieldDefinition}
      * @return 结果字节数组
      */
-    byte[] pack(byte[] bytes, T fieldDefinition);
+    byte[] pack(byte[] bytes, FieldDefinition fieldDefinition);
 
     /**
      * 解包
@@ -48,7 +48,7 @@ public interface DomainParsed<T extends FieldDefinition> {
      * @param counter         计数器，计算字节位置
      * @return 结果字节数组
      */
-    byte[] unpack(byte[] bytes, T fieldDefinition, AtomicInteger counter);
+    byte[] unpack(byte[] bytes, FieldDefinition fieldDefinition, AtomicInteger counter);
 
     /**
      * 设置 {@link MessageDefinition}

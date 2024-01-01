@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see AbstractDomainParsed
  * @see DomainParsed
  */
-public class TVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
+public class TVDomainParsed extends AbstractDomainParsed {
 
     private static final int TAG_LENGTH = 3;
 
@@ -32,14 +32,14 @@ public class TVDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
     }
 
     @Override
-    public byte[] pack(byte[] bytes, IsoFieldDefinition fieldDefinition) {
-        byte[] tagBytes = fieldDefinition.getAliasName().getBytes();
+    public byte[] pack(byte[] bytes, FieldDefinition fieldDefinition) {
+        byte[] tagBytes = ((IsoFieldDefinition) fieldDefinition).getAliasName().getBytes();
         byte[] valueBytes = this.padding(bytes, fieldDefinition.getLength(), fieldDefinition.getFieldType(), fieldDefinition);
         return BytesUtil.concat(tagBytes, valueBytes);
     }
 
     @Override
-    public byte[] unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
+    public byte[] unpack(byte[] bytes, FieldDefinition fieldDefinition, AtomicInteger counter) {
         return Arrays.copyOfRange(bytes, counter.addAndGet(TAG_LENGTH), counter.addAndGet(fieldDefinition.getLength()));
     }
 

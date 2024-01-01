@@ -5,11 +5,11 @@ import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * @author ybliu
@@ -21,7 +21,8 @@ public class ClassUtil {
             Constructor<?> constructor = clazz.getDeclaredConstructor();
             constructor.setAccessible(true);
             return constructor.newInstance();
-        } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+        } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
+                 NoSuchMethodException e) {
             throw new RuntimeException(e);
         }
     }
@@ -34,25 +35,12 @@ public class ClassUtil {
         }
     }
 
-    public static <T> T mapToObject(Map<String, Object> map, Class<T> clazz) {
-        List<Field> list = new ArrayList<>();
-        buildDeclaredFields(clazz, list);
-        try {
-            T instance = clazz.newInstance();
-            for (Field field : list) {
-                if (map.containsKey(field.getName())) {
-                    field.setAccessible(true);
-                    field.set(instance, map.get(field.getName()));
-                }
-            }
-            return instance;
-        } catch (InstantiationException | IllegalAccessException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     public static void buildDeclaredFields(Class<?> clazz, List<Field> list) {
-        list.addAll(Arrays.asList(clazz.getDeclaredFields()));
+        List<Field> result = Stream.of(clazz.getDeclaredFields())
+                // Coverage 生成__$hits$__ 属性
+                .filter(field -> !"__$hits$__".equals(field.getName()))
+                .collect(Collectors.toList());
+        list.addAll(result);
         Class<?> superclass = clazz.getSuperclass();
         if (superclass != null && superclass != Object.class) {
             buildDeclaredFields(superclass, list);

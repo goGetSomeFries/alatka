@@ -106,8 +106,8 @@ public abstract class MessageBuilder {
     protected abstract void postProcess(FieldDefinition fieldDefinition, Object instance, Object value);
 
     private class Wrapper {
-        private Object value;
-        private FieldDefinition fieldDefinition;
+        private final Object value;
+        private final FieldDefinition fieldDefinition;
 
         public Wrapper(Object value, FieldDefinition fieldDefinition) {
             this.value = value;

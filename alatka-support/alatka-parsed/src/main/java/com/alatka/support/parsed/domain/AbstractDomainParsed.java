@@ -11,11 +11,10 @@ import java.util.stream.IntStream;
 /**
  * 报文域类型解析器抽象类
  *
- * @param <T> {@link FieldDefinition}
  * @author ybliu
  * @see com.alatka.support.parsed.domain.DomainParsed
  */
-public abstract class AbstractDomainParsed<T extends FieldDefinition> implements DomainParsed<T> {
+public abstract class AbstractDomainParsed implements DomainParsed {
 
     protected MessageDefinition messageDefinition;
 

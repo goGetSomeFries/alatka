@@ -1,7 +1,6 @@
 package com.alatka.support.parsed.domain;
 
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.context.FixedFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.holder.MessageHolderAware;
 import com.alatka.support.parsed.holder.MessageHolderUtil;
@@ -17,7 +16,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see com.alatka.support.parsed.domain.AbstractDomainParsed
  * @see com.alatka.support.parsed.domain.DomainParsed
  */
-public class PageDomainParsed extends AbstractDomainParsed<FixedFieldDefinition> implements MessageHolderAware {
+public class PageDomainParsed extends AbstractDomainParsed implements MessageHolderAware {
 
     private Object messageHolder;
 
@@ -32,12 +31,12 @@ public class PageDomainParsed extends AbstractDomainParsed<FixedFieldDefinition>
     }
 
     @Override
-    public byte[] pack(byte[] bytes, FixedFieldDefinition fieldDefinition) {
+    public byte[] pack(byte[] bytes, FieldDefinition fieldDefinition) {
         return bytes;
     }
 
     @Override
-    public byte[] unpack(byte[] bytes, FixedFieldDefinition fieldDefinition, AtomicInteger counter) {
+    public byte[] unpack(byte[] bytes, FieldDefinition fieldDefinition, AtomicInteger counter) {
         int elementLength = fieldDefinition.getLength();
         int pageSize = MessageHolderUtil.getByName(messageHolder, fieldDefinition.getPageSizeName());
         return Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(elementLength * pageSize));

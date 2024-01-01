@@ -1,7 +1,6 @@
 package com.alatka.support.parsed.domain;
 
 import com.alatka.support.parsed.context.FieldDefinition;
-import com.alatka.support.parsed.context.IsoFieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.util.Arrays;
@@ -15,7 +14,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see AbstractDomainParsed
  * @see DomainParsed
  */
-public class UnfixedDomainParsed extends AbstractDomainParsed<IsoFieldDefinition> {
+public class UnfixedDomainParsed extends AbstractDomainParsed {
 
     @Override
     public int getOrder() {
@@ -30,12 +29,12 @@ public class UnfixedDomainParsed extends AbstractDomainParsed<IsoFieldDefinition
     }
 
     @Override
-    public byte[] pack(byte[] bytes, IsoFieldDefinition fieldDefinition) {
+    public byte[] pack(byte[] bytes, FieldDefinition fieldDefinition) {
         return bytes;
     }
 
     @Override
-    public byte[] unpack(byte[] bytes, IsoFieldDefinition fieldDefinition, AtomicInteger counter) {
+    public byte[] unpack(byte[] bytes, FieldDefinition fieldDefinition, AtomicInteger counter) {
         int length = bytes.length - counter.get();
         return Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
     }

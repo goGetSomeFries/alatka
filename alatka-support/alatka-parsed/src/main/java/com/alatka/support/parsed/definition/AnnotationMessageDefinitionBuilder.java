@@ -34,6 +34,7 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
         ClassUtil.buildDeclaredFields(source, list);
 
         return list.stream()
+                .filter(this::filter)
                 .map(field -> new Wrapper(field, this.buildFieldDefinition(field)))
                 .peek(wrapper -> this.postBuildFieldDefinition(wrapper.field, wrapper.fieldDefinition))
                 .map(wrapper -> (S) wrapper.fieldDefinition)
@@ -118,9 +119,11 @@ public abstract class AnnotationMessageDefinitionBuilder extends AbstractMessage
      */
     protected abstract <S extends FieldDefinition> S buildFieldDefinition(Field field);
 
+    protected abstract boolean filter(Field field);
+
     private class Wrapper {
-        private Field field;
-        private FieldDefinition fieldDefinition;
+        private final Field field;
+        private final FieldDefinition fieldDefinition;
 
         public Wrapper(Field field, FieldDefinition fieldDefinition) {
             this.field = field;
