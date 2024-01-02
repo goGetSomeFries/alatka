@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +36,7 @@ public class FixedYamlMessageBuilderTest {
         instance.put(9, "220881199438273288");
         instance.put(10, null);
         instance.put(11, "CUTAG");
-        instance.put(12, "");
+        instance.put(12, null);
         instance.put(13, null);
         instance.put(14, null);
 
@@ -44,6 +44,7 @@ public class FixedYamlMessageBuilderTest {
         MessageHolder object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
+        Assertions.assertEquals(object, instance);
         Assertions.assertArrayEquals(expected, actual);
     }
 
@@ -55,16 +56,18 @@ public class FixedYamlMessageBuilderTest {
         instance1.put(1, 1);
         instance1.put(2, LocalDate.now());
         instance1.put(3, LocalDate.now());
-        instance1.put(4, LocalTime.now());
+        instance1.put(4, null);
         instance1.put(5, 39392);
         instance1.put(6, "DDAC");
+        instance1.put(7, new BigDecimal("200.01"));
         MessageHolder instance2 = MessageHolder.newInstance(pageKey);
         instance2.put(1, 2);
         instance2.put(2, LocalDate.now());
         instance2.put(3, LocalDate.now());
-        instance2.put(4, LocalTime.now());
+        instance2.put(4, null);
         instance2.put(5, 39392);
         instance2.put(6, "DDAC");
+        instance2.put(7, new BigDecimal("200.03"));
         elements.add(instance1);
         elements.add(instance2);
 
@@ -88,6 +91,7 @@ public class FixedYamlMessageBuilderTest {
         MessageHolder object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
+        Assertions.assertEquals(object, instance);
         Assertions.assertArrayEquals(expected, actual);
     }
 

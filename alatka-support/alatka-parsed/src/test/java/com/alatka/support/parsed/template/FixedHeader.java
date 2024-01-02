@@ -2,6 +2,8 @@ package com.alatka.support.parsed.template;
 
 import com.alatka.support.parsed.annotation.FixedFieldMeta;
 
+import java.util.Objects;
+
 public class FixedHeader {
 
     @FixedFieldMeta(domainNo = 1, length = 4, remark = "交易代码")
@@ -73,5 +75,41 @@ public class FixedHeader {
 
     public void setSeqNo(Integer seqNo) {
         this.seqNo = seqNo;
+    }
+
+    @Override
+    public String toString() {
+        return "FixedHeader{" +
+                "trxType='" + trxType + '\'' +
+                ", retCode='" + retCode + '\'' +
+                ", bnkNbr='" + bnkNbr + '\'' +
+                ", source='" + source + '\'' +
+                ", brnNo='" + brnNo + '\'' +
+                ", opeNo='" + opeNo + '\'' +
+                ", seqNo=" + seqNo +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof FixedHeader)) {
+            return false;
+        }
+        FixedHeader that = (FixedHeader) o;
+        return Objects.equals(trxType, that.trxType) &&
+                Objects.equals(retCode, that.retCode) &&
+                Objects.equals(bnkNbr, that.bnkNbr) &&
+                Objects.equals(source, that.source) &&
+                Objects.equals(brnNo, that.brnNo) &&
+                Objects.equals(opeNo, that.opeNo) &&
+                Objects.equals(seqNo, that.seqNo);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(trxType, retCode, bnkNbr, source, brnNo, opeNo, seqNo);
     }
 }

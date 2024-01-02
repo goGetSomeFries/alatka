@@ -16,7 +16,6 @@ public class LongFieldBuilder extends NumberFieldBuilder<Long> {
 
     @Override
     protected Long toObjectWithAscii(byte[] bytes, FieldDefinition definition) {
-        // TODO 最大范围校验
         return Long.parseLong(new String(bytes));
     }
 

@@ -4,6 +4,8 @@ import com.alatka.support.parsed.annotation.FixedFieldMeta;
 import com.alatka.support.parsed.annotation.MessageMeta;
 import com.alatka.support.parsed.context.MessageDefinition;
 
+import java.util.Objects;
+
 @MessageMeta(
         type = MessageDefinition.Type.fixed,
         group = "0305",
@@ -81,5 +83,31 @@ public class Fixed4118Req extends FixedHeader {
 
     public void setOption(String option) {
         this.option = option;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Fixed4118Req)) {
+            return false;
+        }
+        if (!super.equals(o)) {
+            return false;
+        }
+        Fixed4118Req that = (Fixed4118Req) o;
+        return Objects.equals(option, that.option) &&
+                Objects.equals(custNbr, that.custNbr) &&
+                Objects.equals(cardNbr, that.cardNbr) &&
+                Objects.equals(tagType, that.tagType) &&
+                Objects.equals(tagCode, that.tagCode) &&
+                Objects.equals(tagInfo, that.tagInfo) &&
+                Objects.equals(resvd, that.resvd);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), option, custNbr, cardNbr, tagType, tagCode, tagInfo, resvd);
     }
 }

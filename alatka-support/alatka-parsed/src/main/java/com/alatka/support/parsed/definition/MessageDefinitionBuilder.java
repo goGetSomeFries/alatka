@@ -18,4 +18,5 @@ public interface MessageDefinitionBuilder {
      * 动态刷新报文配置信息
      */
     void refresh();
+
 }

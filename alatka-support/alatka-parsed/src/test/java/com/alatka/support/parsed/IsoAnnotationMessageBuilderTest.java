@@ -46,6 +46,7 @@ public class IsoAnnotationMessageBuilderTest {
         IsoCupsHeader object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
+        Assertions.assertEquals(object, instance);
         Assertions.assertArrayEquals(expected, actual);
     }
 

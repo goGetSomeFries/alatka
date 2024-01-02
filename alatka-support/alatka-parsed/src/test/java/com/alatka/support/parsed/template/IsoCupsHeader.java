@@ -5,6 +5,9 @@ import com.alatka.support.parsed.annotation.MessageMeta;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 
+import java.util.Arrays;
+import java.util.Objects;
+
 @MessageMeta(
         type = MessageDefinition.Type.iso,
         group = "cups",
@@ -112,5 +115,36 @@ public class IsoCupsHeader {
 
     public void setRejectCode(String rejectCode) {
         this.rejectCode = rejectCode;
+    }
+
+    @Override
+    public String toString() {
+        return "IsoCupsHeader{" +
+                "headerLength=" + headerLength +
+                ", version='" + version + '\'' +
+                ", messageLength=" + messageLength +
+                ", destinationId='" + destinationId + '\'' +
+                ", sourceId='" + sourceId + '\'' +
+                ", reserved=" + Arrays.toString(reserved) +
+                ", batchNum='" + batchNum + '\'' +
+                ", transInfo='" + transInfo + '\'' +
+                ", userInfo='" + userInfo + '\'' +
+                ", rejectCode='" + rejectCode + '\'' +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof IsoCupsHeader)) return false;
+        IsoCupsHeader that = (IsoCupsHeader) o;
+        return Objects.equals(headerLength, that.headerLength) && Objects.equals(version, that.version) && Objects.equals(messageLength, that.messageLength) && Objects.equals(destinationId, that.destinationId) && Objects.equals(sourceId, that.sourceId) && Arrays.equals(reserved, that.reserved) && Objects.equals(batchNum, that.batchNum) && Objects.equals(transInfo, that.transInfo) && Objects.equals(userInfo, that.userInfo) && Objects.equals(rejectCode, that.rejectCode);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hash(headerLength, version, messageLength, destinationId, sourceId, batchNum, transInfo, userInfo, rejectCode);
+        result = 31 * result + Arrays.hashCode(reserved);
+        return result;
     }
 }

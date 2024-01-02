@@ -6,9 +6,10 @@ import com.alatka.support.parsed.context.MessageDefinitionContext;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
- * TODO
+ * 消息报文容器
  *
  * @author ybliu
  */
@@ -23,7 +24,10 @@ public class MessageHolder {
 
     public static MessageHolder newInstance(String key) {
         MessageHolder messageHolder = new MessageHolder();
-        messageHolder.messageDefinition = MessageDefinitionContext.getInstance().messageDefinition(key);
+        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+        messageHolder.messageDefinition = context.messageDefinition(key);
+        context.fieldDefinitions(messageHolder.messageDefinition)
+                .forEach(definition -> messageHolder.valueMap.put(definition, null));
         return messageHolder;
     }
 
@@ -57,4 +61,29 @@ public class MessageHolder {
         return this.messageDefinition;
     }
 
+    @Override
+    public String toString() {
+        return "MessageHolder{" +
+                "messageDefinition=" + messageDefinition +
+                ", valueMap=" + valueMap +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof MessageHolder)) {
+            return false;
+        }
+        MessageHolder that = (MessageHolder) o;
+        return Objects.equals(valueMap, that.valueMap) &&
+                Objects.equals(messageDefinition, that.messageDefinition);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(valueMap, messageDefinition);
+    }
 }

@@ -16,7 +16,6 @@ public class IntegerFieldBuilder extends NumberFieldBuilder<Integer> {
 
     @Override
     protected Integer toObjectWithAscii(byte[] bytes, FieldDefinition definition) {
-        // TODO 最大范围校验
         return Integer.parseInt(new String(bytes));
     }
 

@@ -5,11 +5,12 @@
 ### 1.写在开头
 
 目前市面上的固定格式/8583解析工具存在以下问题：
-- 8583不支持子域解析；
-- 报文域类型只支持String映射，类型转换需手动进行二次处理；
+
+- 不支持子域解析；
+- 报文域只支持String类型映射，类型转换需手动进行二次处理；
 - 大部分通过java注解方式进行配置，无法做热部署；
 
-该工具包对以上不足进行了优化升级，TODO
+该工具包对以上不足进行了优化升级，
 
 ### 2.功能概述
 
@@ -21,13 +22,14 @@
 
 ## 二、快速入门
 
-### 1.maven引入工具包坐标
+### 1.maven引入
 
 ```xml
+
 <dependency>
-  <groupId>com.alatka.support</groupId>
-  <artifactId>alatka-parsed</artifactId>
-  <version>[latest-version]</version>
+    <groupId>com.alatka.support</groupId>
+    <artifactId>alatka-parsed</artifactId>
+    <version>[latest-version]</version>
 </dependency>
 ```
 
@@ -254,11 +256,19 @@ public class Test {
 }
 ```
 
+#### 3.3.基于数据库配置方式
+
+TODO
+
 ## 二、基础介绍
 
 ### 1.报文格式定义
 
 报文格式定义从**报文类型**和**配置方式**两个维度描述，**报文类型**包括8583和固定格式；**配置方式**包括YAML、注解和数据库；
+
+#### 1.1.YAML配置
+
+固定格式YAML配置
 
 ```yaml
 alatka.parsed:
@@ -323,16 +333,397 @@ alatka.parsed:
         - { "domainNo": 18, "name": "facePayFlag", "length": 1, "remark": "人脸支付标志", "clazz": "java.lang.Integer" }
 ```
 
+8583 YAML配置
+
+```yaml
+
+alatka.parsed:
+  remark: 银联8583报文模板
+  type: iso
+  group: cups
+  code: test
+  message:
+    header:
+      - { "domainNo": 1, "name": "headerLength", "fixed": true, "length": 1, "remark": "报文头长度", "clazz": "java.lang.Integer", "parseType": "BINARY" }
+      - { "domainNo": 2, "name": "version", "fixed": true, "length": 1, "remark": "头标识和版本号", "clazz": "java.lang.String", "parseType": "BINARY" }
+      - { "domainNo": 3, "name": "messageLength", "fixed": true, "length": 4, "remark": "报文长度", "clazz": "java.lang.Integer" }
+      - { "domainNo": 4, "name": "destinationId", "fixed": true, "length": 11, "remark": "目的ID", "clazz": "java.lang.String" }
+      - { "domainNo": 5, "name": "sourceId", "fixed": true, "length": 11, "remark": "源ID", "clazz": "java.lang.String" }
+      - { "domainNo": 6, "name": "reserved", "fixed": true, "length": 3, "remark": "保留使用", "clazz": "[B" }
+      - { "domainNo": 7, "name": "batchNum", "fixed": true, "length": 1, "remark": "批次号", "clazz": "java.lang.String", "parseType": "BINARY" }
+      - { "domainNo": 8, "name": "transInfo", "fixed": true, "length": 8, "remark": "交易信息", "clazz": "java.lang.String" }
+      - { "domainNo": 9, "name": "userInfo", "fixed": true, "length": 1, "remark": "用户信息", "clazz": "java.lang.String", "parseType": "BINARY" }
+      - { "domainNo": 10, "name": "rejectCode", "fixed": true, "length": 5, "remark": "拒绝码", "clazz": "java.lang.String" }
+    payload:
+      - { "domainNo": 0, "name": "messageType", "fixed": true, "length": 4, "remark": "报文类型", "clazz": "java.lang.String" }
+      - { "domainNo": 1, "name": "bitMap", "fixed": true, "length": 16, "remark": "位图", "clazz": "java.util.HashMap", "parseType": "BINARY" }
+      - { "domainNo": 2, "name": "primaryAcctNum", "fixed": false, "length": 2, "maxLength": 19, "remark": "主账号", "clazz": "java.lang.String" }
+      - { "domainNo": 3, "name": "processingCode", "fixed": true, "length": 6, "remark": "交易处理码", "clazz": "java.lang.String" }
+      - { "domainNo": 4, "name": "amtTrans", "fixed": true, "length": 12, "remark": "交易金额", "clazz": "java.math.BigDecimal" }
+      - { "domainNo": 5, "name": "amtSettlmt", "fixed": true, "length": 12, "remark": "清算金额", "clazz": "java.math.BigDecimal" }
+      - { "domainNo": 6, "name": "amtCdhldrBil", "fixed": true, "length": 12,  "remark": "持卡人扣账金额", "clazz": "java.math.BigDecimal" }
+      - { "domainNo": 7, "name": "transmsnDateTime", "fixed": true, "length": 10, "remark": "交易传输时间", "clazz": "java.time.LocalDateTime", "pattern": "MMddHHmmss" }
+      - { "domainNo": 9, "name": "convRateSettlmt", "fixed": true, "length": 8, "remark": "清算汇率", "clazz": "java.lang.Integer" }
+      - { "domainNo": 10, "name": "convRateCdhldrBil", "fixed": true, "length": 8, "remark": "持卡人扣账汇率", "clazz": "java.lang.Integer" }
+      - { "domainNo": 11, "name": "sysTraceAuditNum", "fixed": true, "length": 6, "remark": "系统跟踪号", "clazz": "java.lang.Integer" }
+      - { "domainNo": 12, "name": "timeLocalTrans", "fixed": true, "length": 6, "remark": "受卡方所在地时间", "clazz": "java.time.LocalTime", "pattern": "HHmmss" }
+      - { "domainNo": 13, "name": "dateLocalTrans", "fixed": true, "length": 4, "remark": "受卡方所在地日期", "clazz": "java.time.MonthDay", "pattern": "MMdd" }
+      - { "domainNo": 14, "name": "dateExpr", "fixed": true, "length": 4, "remark": "卡有效期", "clazz": "java.time.YearMonth", "pattern": "yyMM" }
+      - { "domainNo": 15, "name": "dateSettlmt", "fixed": true, "length": 4, "remark": "清算日期", "clazz": "java.time.MonthDay", "pattern": "MMdd" }
+      - { "domainNo": 16, "name": "dateConv", "fixed": true, "length": 4, "remark": "兑换日期", "clazz": "java.time.MonthDay", "pattern": "MMdd" }
+      - { "domainNo": 18, "name": "mchntType", "fixed": true, "length": 4, "remark": "商户类型", "clazz": "java.lang.String" }
+      - { "domainNo": 19, "name": "mchntCntryCode", "fixed": true, "length": 3, "remark": "商户国家代码", "clazz": "java.lang.String" }
+      - { "domainNo": 22, "name": "posEntryModeCode", "fixed": true, "length": 3, "remark": "服务点输入方式码", "clazz": "java.lang.String" }
+      - { "domainNo": 23, "name": "cardSeqId", "fixed": true, "length": 3, "remark": "卡序列号", "clazz": "java.lang.String" }
+      - { "domainNo": 25, "name": "posCondCode", "fixed": true, "length": 2, "remark": "服务点条件码", "clazz": "java.lang.String" }
+      - { "domainNo": 26, "name": "posPinCaptrCode", "fixed": true, "length": 2, "remark": "服务点PIN获取码", "clazz": "java.lang.String" }
+      - { "domainNo": 28, "name": "amtTransFee", "fixed": true, "length": 9, "remark": "交易费", "clazz": "java.lang.String" }
+      - { "domainNo": 32, "name": "acqInstIdCode", "fixed": false, "length": 2, "maxLength": 11, "remark": "代理机构标识码", "clazz": "java.lang.String" }
+      - { "domainNo": 33, "name": "fwdInstIdCode", "fixed": false, "length": 2, "maxLength": 11, "remark": "发送机构标识码", "clazz": "java.lang.String" }
+      - { "domainNo": 35, "name": "tracK2Data", "fixed": false, "length": 2, "maxLength": 37, "remark": "第二磁道数据", "clazz": "java.lang.String" }
+      - { "domainNo": 36, "name": "tracK3Data", "fixed": false, "length": 3, "maxLength": 104,  "remark": "第三磁道数据", "clazz": "java.lang.String" }
+      - { "domainNo": 37, "name": "retrivlRefNum", "fixed": true, "length": 12, "remark": "检索参考号", "clazz": "java.lang.String" }
+      - { "domainNo": 38, "name": "authrIdResp", "fixed": true, "length": 6, "remark": "授权标识应答码", "clazz": "java.lang.String" }
+      - { "domainNo": 39, "name": "respCode", "fixed": true, "length": 2, "remark": "应答码", "clazz": "java.lang.String" }
+      - { "domainNo": 41, "name": "cardAccptrTermnlId", "fixed": true, "length": 8, "remark": "受卡机终端标识码", "clazz": "java.lang.String" }
+      - { "domainNo": 42, "name": "cardAccptrId", "fixed": true, "length": 15, "remark": "受卡方标识码", "clazz": "java.lang.String" }
+      - { "domainNo": 43, "name": "cardAccptrNameLoc", "fixed": true, "length": 40, "remark": "受卡方名称地址", "clazz": "java.lang.String" }
+      - { "domainNo": 44, "name": "addtnlRespCode", "fixed": false, "length": 2, "maxLength": 25, "remark": "附加响应数据", "clazz": "java.lang.String" }
+      - { "domainNo": 45, "name": "tracK1Data", "fixed": false, "length": 2, "maxLength": 76, "remark": "第一磁道数据", "clazz": "java.lang.String" }
+      - { "domainNo": 48, "name": "addtnlDataPrivate", "fixed": false, "length": 3, "maxLength": 512, "remark": "附加数据——私有", "existSubdomain": true, "subdomainType": "UV" }
+      - { "domainNo": 49, "name": "currcyCodeTrans", "fixed": true, "length": 3, "remark": "交易货币代码", "clazz": "java.lang.String" }
+      - { "domainNo": 50, "name": "currcyCodeSettlmt", "fixed": true, "length": 3, "remark": "清算货币代码", "clazz": "java.lang.String" }
+      - { "domainNo": 51, "name": "currcyCodeCdhldrBil", "fixed": true, "length": 3, "remark": "持卡人帐户货币代码", "clazz": "java.lang.String" }
+      - { "domainNo": 52, "name": "pinData", "fixed": true, "length": 8, "remark": "个人标识码数据", "clazz": "[B" }
+      - { "domainNo": 53, "name": "secRelatdCtrlInfo", "fixed": true, "length": 16, "remark": "安全控制信息", "existSubdomain": true, "subdomainType": "DEFAULT" }
+      - { "domainNo": 54, "name": "addtnlAmt", "fixed": false, "length": 3, "maxLength": 40, "remark": "实际余额", "existSubdomain": true, "subdomainType": "DEFAULT" }
+      - { "domainNo": 55, "name": "iccData", "fixed": false, "length": 3, "maxLength": 255, "remark": "IC卡数据域", "existSubdomain": true, "subdomainType": "TLV" }
+      - { "domainNo": 56, "name": "addtnlData56", "fixed": false, "length": 3, "maxLength": 512, "remark": "附加信息", "existSubdomain": true, "subdomainType": "ULV" }
+      - { "domainNo": 57, "name": "addtnlData57", "fixed": false, "length": 3, "maxLength": 100, "remark": "附加交易信息", "existSubdomain": true, "subdomainType": "UV" }
+      - { "domainNo": 59, "name": "detailInqrng", "fixed": false, "length": 3,  "maxLength": 600, "remark": "明细查询数据", "existSubdomain": true, "subdomainType": "UV" }
+      - { "domainNo": 60, "name": "reserved", "fixed": false, "length": 3, "maxLength": 100, "remark": "自定义域", "existSubdomain": true, "subdomainType": "DEFAULT" }
+      - { "domainNo": 61, "name": "chAuthInfo", "fixed": false, "length": 3, "maxLength": 200, "remark": "持卡人身份认证信息", "existSubdomain": true, "subdomainType": "DEFAULT" }
+      - { "domainNo": 62, "name": "switchingData", "fixed": false, "length": 3, "maxLength": 200, "remark": "交换中心数据", "existSubdomain": true, "subdomainType": "UV" }
+      - { "domainNo": 63, "name": "finaclNetData", "fixed": false, "length": 3, "maxLength": 512, "remark": "金融网络数据", "existSubdomain": true, "subdomainType": "ULV" }
+      - { "domainNo": 70, "name": "netwkMgmtInfoCode", "fixed": true, "length": 3, "remark": "网络管理信息码", "clazz": "java.lang.String" }
+      - { "domainNo": 90, "name": "origDataElemts", "fixed": true, "length": 42, "remark": "原始数据元", "existSubdomain": true, "subdomainType": "DEFAULT" }
+      - { "domainNo": 96, "name": "msgSecurityCode", "fixed": true, "length": 8, "remark": "报文安全码", "clazz": "[B" }
+      - { "domainNo": 100, "name": "rcvgInstIdCode", "fixed": false, "length": 2, "maxLength": 11, "remark": "接收机构标识码", "clazz": "java.lang.String" }
+      - { "domainNo": 102, "name": "acctId1", "fixed": false, "length": 2, "maxLength": 28, "remark": "帐户标识1", "clazz": "java.lang.String" }
+      - { "domainNo": 103, "name": "acctId2", "fixed": false, "length": 2, "maxLength": 28, "remark": "帐户标识2", "clazz": "java.lang.String" }
+      - { "domainNo": 104, "name": "addtnlData104", "fixed": false, "length": 3, "maxLength": 512, "remark": "附加信息", "existSubdomain": true, "subdomainType": "ULV" }
+      - { "domainNo": 113, "name": "addtnlData113", "fixed": false, "length": 3, "maxLength": 512, "remark": "附加信息", "existSubdomain": true, "subdomainType": "ULV" }
+      - { "domainNo": 116, "name": "addtnlData116", "fixed": false, "length": 3, "maxLength": 512, "remark": "附加信息", "existSubdomain": true, "subdomainType": "ULV" }
+      - { "domainNo": 117, "name": "addtnlData117", "fixed": false, "length": 3, "maxLength": 256, "remark": "附加信息", "existSubdomain": true, "subdomainType": "ULV" }
+      - { "domainNo": 121, "name": "nationalSwResved", "fixed": false, "length": 3, "maxLength": 100, "remark": "银联处理中心保留", "existSubdomain": true, "subdomainType": "DEFAULT" }
+      - { "domainNo": 122, "name": "acqInstResvd", "fixed": false, "length": 3, "maxLength": 100, "remark": "受理方保留", "existSubdomain": true, "subdomainType": "DEFAULT" }
+      - { "domainNo": 123, "name": "issrInstResvd", "fixed": false, "length": 3, "maxLength": 100, "remark": "发卡方保留", "clazz": "[B" }
+      - { "domainNo": 125, "name": "addtnlData125", "fixed": false, "length": 3, "maxLength": 256, "remark": "附加信息", "existSubdomain": true, "subdomainType": "ULV" }
+      - { "domainNo": 126, "name": "addtnlData126", "fixed": false, "length": 3, "maxLength": 256, "remark": "附加信息", "existSubdomain": true, "subdomainType": "ULV" }
+      - { "domainNo": 128, "name": "msgAuthnCode", "fixed": true, "length": 8, "remark": "报文鉴别码", "clazz": "[B" }
+    subPayload:
+      F55$TLV:
+        - { "domainNo": 0x9F26, "name": "crypt", "fixed": false, "remark": "应用密文", "clazz": "[B" }
+        - { "domainNo": 0x9F27, "name": "cryptInfoData", "fixed": false, "remark": "密文信息数据", "clazz": "[B" }
+        - { "domainNo": 0x9F10, "name": "issuerAppData", "fixed": false, "remark": "发卡行应用数据", "clazz": "[B" }
+        - { "domainNo": 0x9F37, "name": "unpredictableNumber", "fixed": false, "remark": "不可预知数", "clazz": "[B" }
+        - { "domainNo": 0x9F36, "name": "appTransCounter", "fixed": false, "remark": "应用交易计数器", "clazz": "[B" }
+        - { "domainNo": 0x95, "name": "termVerificationResult", "fixed": false, "remark": "终端验证结果", "clazz": "[B" }
+        - { "domainNo": 0x9A, "name": "transDate", "fixed": false, "remark": "交易日期", "clazz": "java.time.LocalDate", "pattern": "yyMMdd", "parseType": "BCD" }
+        - { "domainNo": 0x9C, "name": "transType", "fixed": false, "remark": "交易类型", "clazz": "java.lang.Integer", "parseType": "BCD" }
+        - { "domainNo": 0x9F02, "name": "transAmt", "fixed": false, "remark": "授权金额", "clazz": "java.math.BigDecimal", "parseType": "BCD" }
+        - { "domainNo": 0x5F2A, "name": "transCurrencyCode", "fixed": false, "remark": "交易货币代码", "clazz": "java.lang.Integer", "parseType": "BCD" }
+        - { "domainNo": 0x82, "name": "appInterchangeProfile", "fixed": false, "remark": "应用交互特征", "clazz": "[B" }
+        - { "domainNo": 0x9F1A, "name": "termCountryCode", "fixed": false, "remark": "终端国家代码", "clazz": "java.lang.Integer", "parseType": "BCD" }
+        - { "domainNo": 0x9F03, "name": "otherAmt", "fixed": false, "remark": "其它金额", "clazz": "java.math.BigDecimal", "parseType": "BCD" }
+        - { "domainNo": 0x9F33, "name": "termCap", "fixed": false, "remark": "终端性能", "clazz": "[B" }
+        - { "domainNo": 0x9F34, "name": "cardholderVerificationMethodResults", "fixed": false, "remark": "持卡人验证方法结果", "clazz": "[B" }
+        - { "domainNo": 0x9F35, "name": "termType", "fixed": false, "remark": "终端类型", "clazz": "java.lang.Integer", "parseType": "BCD" }
+        - { "domainNo": 0x9F1E, "name": "interfaceDeviceSerialNumber", "fixed": false, "remark": "接口设备序列号", "clazz": "java.lang.String" }
+        - { "domainNo": 0x84, "name": "dedicatedFileName", "fixed": false, "remark": "专用文件名称", "clazz": "[B" }
+        - { "domainNo": 0x9F09, "name": "termAppVersionNumber", "fixed": false, "remark": "应用版本号", "clazz": "[B" }
+        - { "domainNo": 0x9F41, "name": "transSequenceCounter", "fixed": false, "remark": "交易序列计数器", "clazz": "java.lang.Integer", "parseType": "BCD" }
+        - { "domainNo": 0x91, "name": "issuerAuthenticationData", "fixed": false, "remark": "发卡行认证数据", "clazz": "[B" }
+        - { "domainNo": 0x71, "name": "issuerScriptTemplate1", "fixed": false, "remark": "发卡行脚本1", "clazz": "[B" }
+        - { "domainNo": 0x72, "name": "issuerScriptTemplate2", "fixed": false, "remark": "发卡行脚本2", "clazz": "[B" }
+        - { "domainNo": 0xDF31, "name": "issuerScriptResults", "fixed": false, "remark": "发卡方脚本结果", "clazz": "[B" }
+        - { "domainNo": 0x9F74, "name": "issuerAuthorizationCode", "fixed": false, "remark": "电子现金发卡行授权码", "clazz": "java.lang.String" }
+        - { "domainNo": 0x9F63, "name": "cardProductIdentification", "fixed": false, "remark": "卡产品标识信息", "clazz": "[B" }
+        - { "domainNo": 0x8A, "name": "authorizationResponseCode", "fixed": false, "remark": "授权响应码", "clazz": "java.lang.String" }
+      F56@PR$TLV:
+        - { "domainNo": 0x01, "name": "tag01", "fixed": false, "remark": "PAR", "clazz": "java.lang.String" }
+      F57@AB:
+        - { "domainNo": 1, "name": "addInfo", "fixed": true, "length": 20, "remark": "发卡方附加交易信息", "clazz": "java.lang.String" }
+        - { "domainNo": 2, "name": "cupsAddInfo", "fixed": true, "length": 20, "remark": "CUPS附加交易信息", "clazz": "java.lang.String" }
+        - { "domainNo": 3, "name": "reserved", "fixed": true, "length": 56, "remark": "保留使用", "clazz": "java.lang.String" }
+      F59@QL:
+        - { "domainNo": 1, "name": "number", "fixed": true, "length": 3, "remark": "当前明细顺序号", "clazz": "java.lang.Integer" }
+      F59@QD:
+        - { "domainNo": 1, "name": "number", "fixed": true, "length": 3, "remark": "当前明细顺序号", "clazz": "java.lang.Integer" }
+        - { "domainNo": 2, "name": "beginDate", "fixed": true, "length": 8, "remark": "明细起始日期", "clazz": "java.time.LocalDate", "pattern": "yyyyMMdd" }
+        - { "domainNo": 3, "name": "endDate", "fixed": true, "length": 8, "remark": "明细中止日期", "clazz": "java.time.LocalDate", "pattern": "yyyyMMdd" }
+      F59@QR:
+        - { "domainNo": 1, "name": "currencyCode", "fixed": true, "length": 3, "remark": "卡账户货币代码", "clazz": "java.lang.String" }
+        - { "domainNo": 2, "name": "counts", "fixed": true, "length": 3, "remark": "所有满足查询条件的记录数", "clazz": "java.lang.Integer" }
+        - { "domainNo": 3, "name": "elements", "fixed": false, "length": 50, "maxLength": 5000, "remark": "查询结果", "clazz": "java.util.ArrayList", "pageSizeName": "counts", "existSubdomain": true, "subdomainType": "LIST" }
+      F59@QR_F3:
+        - { "domainNo": 1, "name": "number", "fixed": true, "length": 3, "remark": "明细顺序号", "clazz": "java.lang.Integer" }
+        - { "domainNo": 2, "name": "transDate", "fixed": true, "length": 8, "remark": "交易日期", "clazz": "java.time.LocalDate", "pattern": "yyyyMMdd" }
+        - { "domainNo": 3, "name": "currencyCode", "fixed": true, "length": 3, "remark": "交易货币代码", "clazz": "java.lang.String" }
+        - { "domainNo": 4, "name": "transAmt", "fixed": true, "length": 13, "remark": "交易金额", "clazz": "java.lang.String" }
+        - { "domainNo": 5, "name": "balanceAmt", "fixed": true, "length": 13, "remark": "余额", "clazz": "java.lang.String" }
+        - { "domainNo": 6, "name": "memoCode", "fixed": true, "length": 10, "remark": "备注代码", "clazz": "java.lang.String" }
+      F61_F10@AR:
+        - { "domainNo": 1, "name": "f61f10f1", "fixed": true, "length": 6, "remark": "SR流水号", "clazz": "java.lang.Integer" }
+        - { "domainNo": 2, "name": "f61f10f2", "fixed": true, "length": 19, "remark": "验证服务时间", "clazz": "java.time.LocalDateTime", "pattern": "yyyy-MM-dd HH:mm:ss" }
+        - { "domainNo": 3, "name": "f61f10f3", "fixed": true, "length": 1, "remark": "发卡机构认证结果", "clazz": "java.lang.Integer" }
+      F61_F10@CR:
+        - { "domainNo": 1, "name": "f61f10f1", "fixed": true, "length": 1, "remark": "CAVV校验结果代码", "clazz": "java.lang.String" }
+      F62@IO$TV:
+        - { "domainNo": 1, "name": "f62f1", "aliasName": "T00", "fixed": true, "length": 3, "remark": "国际信用卡公司/外资银行标志", "clazz": "java.lang.String" }
+        - { "domainNo": 2, "name": "f62f2", "aliasName": "T07", "fixed": true, "length": 10, "remark": "交易日期时间", "clazz": "java.time.LocalDateTime", "pattern": "MMddHHmmss" }
+        - { "domainNo": 3, "name": "f62f3", "aliasName": "T11", "fixed": true, "length": 6, "remark": "系统跟踪号码", "clazz": "java.lang.String" }
+        - { "domainNo": 4, "name": "f62f4", "aliasName": "T18", "fixed": true, "length": 4, "remark": "商户类型", "clazz": "java.lang.String" }
+        - { "domainNo": 5, "name": "f62f5", "aliasName": "T32", "fixed": true, "length": 11, "remark": "受理机构代码", "clazz": "java.lang.String" }
+        - { "domainNo": 6, "name": "f62f6", "aliasName": "T33", "fixed": true, "length": 11, "remark": "发送机构标识码", "clazz": "java.lang.String" }
+        - { "domainNo": 7, "name": "f62f7", "aliasName": "T39", "fixed": true, "length": 2, "remark": "响应码", "clazz": "java.lang.String" }
+        - { "domainNo": 8, "name": "f62f8", "aliasName": "T37", "fixed": true, "length": 12, "remark": "检索参考号码", "clazz": "java.lang.String" }
+        - { "domainNo": 9, "name": "f62f9", "aliasName": "T41", "fixed": true, "length": 8, "remark": "终端代码", "clazz": "java.lang.String" }
+        - { "domainNo": 10, "name": "f62f10", "aliasName": "T42", "fixed": true, "length": 15, "remark": "商户代码", "clazz": "java.lang.String" }
+        - { "domainNo": 11, "name": "f62f11", "aliasName": "T43", "fixed": true, "length": 40, "remark": "商户名称、地址", "clazz": "java.lang.String" }
+        - { "domainNo": 12, "name": "f62f12", "aliasName": "T60", "fixed": true, "length": 7, "remark": "报文原因码", "clazz": "java.lang.String" }
+      F63@SM:
+        - { "domainNo": 1, "name": "pin", "fixed": true, "length": 16, "remark": "SM4算法加密的PIN数据", "clazz": "[B" }
+      F63@TK$TLV:
+        - { "domainNo": 0x01, "name": "tag01", "fixed": false, "remark": "是否验证过Token相关信息", "clazz": "java.lang.String" }
+        - { "domainNo": 0x02, "name": "tag02", "fixed": false, "remark": "Token", "clazz": "java.lang.String" }
+        - { "domainNo": 0x03, "name": "tag03", "fixed": false, "remark": "Token有效期", "clazz": "java.time.YearMonth", "pattern": "yyMM" }
+        - { "domainNo": 0x04, "name": "tag04", "fixed": false, "remark": "Token担保级别", "clazz": "java.lang.String" }
+        - { "domainNo": 0x05, "name": "tag05", "fixed": false, "remark": "Token应用场景标识", "clazz": "java.lang.Integer" }
+        - { "domainNo": 0x06, "name": "tag06", "fixed": false, "remark": "TRID", "clazz": "java.lang.String" }
+        - { "domainNo": 0x07, "name": "tag07", "fixed": false, "remark": "保留使用", "clazz": "[B" }
+        - { "domainNo": 0x08, "name": "tag08", "fixed": false, "remark": "产品标识", "clazz": "[B" }
+      F90:
+        - { "domainNo": 1, "name": "messageType", "fixed": true, "length": 4, "remark": "原始交易的报文类型", "clazz": "java.lang.String" }
+        - { "domainNo": 2, "name": "sysTraceAuditNum", "fixed": true, "length": 6, "remark": "原始系统跟踪号", "clazz": "java.lang.Integer" }
+        - { "domainNo": 3, "name": "transmsnDateTime", "fixed": true, "length": 10, "remark": "原始交易传输时间", "clazz": "java.time.LocalDateTime", "pattern": "MMddHHmmss" }
+        - { "domainNo": 4, "name": "acqInstIdCode", "fixed": true, "length": 11, "remark": "代理机构标识码", "clazz": "java.lang.String", "fieldType": "NUMBER" }
+        - { "domainNo": 5, "name": "fwdInstIdCode", "fixed": true, "length": 11, "remark": "发送机构标识码", "clazz": "java.lang.String", "fieldType": "NUMBER" }
+```
+
 - `alatka.parsed`：根节点
 - `alatka.parsed.remark`：接口备注
 - `alatka.parsed.charset`：报文字符集，默认GB18030
 - `alatka.parsed.type`：报文类型，取值为fixed/iso
-- `alatka.parsed.group`：
-- `alatka.parsed.code`：
-- `alatka.parsed.message`：
-- `alatka.parsed.message.request`：
-- `alatka.parsed.message.response`：
-- `alatka.parsed.message.subPayload`：
+- `alatka.parsed.group`：报文分组，指代机构代码
+- `alatka.parsed.code`：报文标识代码
+- `alatka.parsed.message`：报文域相关信息
+- `alatka.parsed.message.header`：报文域头
+- `alatka.parsed.message.payload`：报文域（8583）
+- `alatka.parsed.message.request`：报文请求域（固定格式）
+- `alatka.parsed.message.response`：报文应答域（固定格式）
+- `alatka.parsed.message.subPayload`：报文子域
+- `alatka.parsed.message.[request/response/payload/subPayload].domainNo`：报文域号
+- `alatka.parsed.message.[request/response/payload/subPayload].name`：报文域名称，同一报文内部唯一
+- `alatka.parsed.message.[request/response/payload/subPayload].fixed`：报文域是否定长，固定格式默认为true，8583无默认值
+- `alatka.parsed.message.[request/response/payload/subPayload].length`：定长域中指数据字节长度，变长域指长度值字节长度，分页域指单页数据字节长度
+- `alatka.parsed.message.[request/response/payload/subPayload].maxLength`：变长域最大字节长度（8583）
+- `alatka.parsed.message.[request/response/payload/subPayload].remark`：报文域备注
+- `alatka.parsed.message.[request/response/payload/subPayload].clazz`：报文域数据类型
+- `alatka.parsed.message.[request/response/payload/subPayload].pattern`：报文域数据格式，日期类型域使用
+- `alatka.parsed.message.[request/response/payload/subPayload].existSubdomain`：是否存在子域名
+- `alatka.parsed.message.[request/response/payload/subPayload].subdomainType`：子域类型（UV ULV TLV LIST DEFAULT...）
+- `alatka.parsed.message.[request/response/payload/subPayload].parseType`：解析方式，默认ASCII（ASCII BCD BINARY...）
+- `alatka.parsed.message.subPayload.F[N]`：N子域
+- `alatka.parsed.message.subPayload.F[N]@[U]`：N子域usage
+- `alatka.parsed.message.subPayload.F[N]$[TLV/TV]`：N子域TLV/TV
+- `alatka.parsed.message.subPayload.F[M]_F[N]`：嵌套子域
+
+#### 1.2.注解配置
+
+固定格式注解配置
+
+```java
+
+@MessageMeta(
+        type = MessageDefinition.Type.fixed,
+        group = "0305",
+        code = "3006",
+        kind = MessageDefinition.Kind.subPayload,
+        remark = "信用卡账单明细查询")
+public class Fixed3006Page {
+    @FixedFieldMeta(domainNo = 1, length = 3, remark = "月份序号")
+    private Integer monthNbr;
+    @FixedFieldMeta(domainNo = 2, length = 8, remark = "入账日期", pattern = "yyyyMMdd")
+    private LocalDate valDate;
+    @FixedFieldMeta(domainNo = 3, length = 8, remark = "记录日期", pattern = "yyyyMMdd")
+    private LocalDate purDate;
+    @FixedFieldMeta(domainNo = 4, length = 8, remark = "消费时间", pattern = "HHmmssSS")
+    private LocalTime purTime;
+    @FixedFieldMeta(domainNo = 5, length = 6, remark = "交易流水号")
+    private Integer tranNo;
+
+    //....
+    // getter setter
+}
+```
+
+```java
+
+@MessageMeta(
+        type = MessageDefinition.Type.fixed,
+        group = "0305",
+        code = "3006",
+        kind = MessageDefinition.Kind.response,
+        remark = "信用卡账单明细查询")
+public class Fixed3006Res extends FixedHeader {
+
+    @FixedFieldMeta(domainNo = 8, length = 19, remark = "卡号")
+    private String cardNbr;
+    @FixedFieldMeta(domainNo = 9, length = 4, remark = "证件号码", pattern = "yyMM")
+    private YearMonth tranYM;
+    @FixedFieldMeta(domainNo = 10, length = 1, remark = "币种选项")
+    private String option;
+    @FixedFieldMeta(domainNo = 11, length = 2, remark = "本次返回交易条数")
+    private Integer counts;
+    @FixedFieldMeta(domainNo = 12, length = 1, remark = "翻页标志")
+    private String rtnInd;
+    @FixedFieldMeta(domainNo = 13, fixed = false, length = 141, remark = "集合", pageSizeName = "counts", existSubdomain = true, subdomainType = MessageDefinition.DomainType.LIST, parseType = FieldDefinition.ParseType.NONE)
+    private List<Fixed3006Page> elements;
+
+    // getter setter
+}
+```
+
+```java
+
+public class FixedHeader {
+
+    @FixedFieldMeta(domainNo = 1, length = 4, remark = "交易代码")
+    private String trxType;
+    @FixedFieldMeta(domainNo = 2, length = 6, remark = "响应码")
+    private String retCode;
+    @FixedFieldMeta(domainNo = 3, length = 4, remark = "银行代号")
+    private String bnkNbr;
+    @FixedFieldMeta(domainNo = 5, length = 2, remark = "网点代号")
+    private String source;
+    @FixedFieldMeta(domainNo = 4, length = 6, remark = "交易来源")
+    private String brnNo;
+    @FixedFieldMeta(domainNo = 6, length = 6, remark = "操作员号")
+    private String opeNo;
+    @FixedFieldMeta(domainNo = 7, length = 6, remark = "流水号")
+    private Integer seqNo;
+
+    // getter setter...
+}
+```
+
+8583注解配置
+
+```java
+
+@MessageMeta(
+        type = MessageDefinition.Type.iso,
+        group = "cups",
+        code = "test",
+        header = IsoCupsHeader.class,
+        kind = MessageDefinition.Kind.payload,
+        remark = "银联8583报文体")
+public class IsoCupsPayload {
+
+    @IsoFieldMeta(domainNo = 0, fixed = true, length = 4, remark = "报文类型")
+    private String messageType;
+    @IsoFieldMeta(domainNo = 1, fixed = true, length = 16, remark = "位图", parseType = FieldDefinition.ParseType.BINARY)
+    private Map<Integer, Boolean> bitmap;
+    @IsoFieldMeta(domainNo = 2, fixed = false, length = 2, maxLength = 19, remark = "主账号")
+    private String primaryAcctNum;
+    @IsoFieldMeta(domainNo = 3, fixed = true, length = 6, remark = "交易处理码")
+    private String processingCode;
+    @IsoFieldMeta(domainNo = 4, fixed = true, length = 12, remark = "交易金额")
+    private BigDecimal amtTrans;
+    @IsoFieldMeta(domainNo = 12, fixed = true, length = 6, remark = "受卡方所在地时间", pattern = "HHmmss")
+    private LocalTime timeLocalTrans;
+    @IsoFieldMeta(domainNo = 13, fixed = true, length = 4, remark = "受卡方所在地日期", pattern = "MMdd")
+    private MonthDay dateLocalTrans;
+    @IsoFieldMeta(domainNo = 48, fixed = false, length = 3, maxLength = 512, remark = "附加数据——私有", existSubdomain = true, subdomainType = MessageDefinition.DomainType.UV)
+    private UsageSubdomain<F48> addtnlDataPrivate;
+    @IsoFieldMeta(domainNo = 53, fixed = true, length = 16, remark = "安全控制信息", existSubdomain = true, subdomainType = MessageDefinition.DomainType.DEFAULT)
+    private F53 secRelatdCtrlInfo;
+    @IsoFieldMeta(domainNo = 55, fixed = false, length = 3, maxLength = 255, remark = "IC卡数据域", existSubdomain = true, subdomainType = MessageDefinition.DomainType.TLV)
+    private F55 iccData;
+    @IsoFieldMeta(domainNo = 56, fixed = false, length = 3, maxLength = 512, remark = "附加信息", existSubdomain = true, subdomainType = MessageDefinition.DomainType.ULV)
+    private UsageSubdomain<F56> addtnlData56;
+    @IsoFieldMeta(domainNo = 59, fixed = false, length = 3, maxLength = 600, remark = "明细查询数据", existSubdomain = true, subdomainType = MessageDefinition.DomainType.UV)
+    private UsageSubdomain<F59> detailInqrng;
+    @IsoFieldMeta(domainNo = 61, fixed = false, length = 3, maxLength = 200, remark = "持卡人身份认证信息", existSubdomain = true, subdomainType = MessageDefinition.DomainType.DEFAULT)
+    private F61 chAuthInfo;
+    @IsoFieldMeta(domainNo = 62, fixed = false, length = 3, maxLength = 200, remark = "交换中心数据", existSubdomain = true, subdomainType = MessageDefinition.DomainType.UV)
+    private UsageSubdomain<F62> switchingData;
+
+    //.....
+    // getter setter
+}
+```
+
+```java
+
+@MessageMeta(
+        type = MessageDefinition.Type.iso,
+        group = "cups",
+        code = "test",
+        kind = MessageDefinition.Kind.header,
+        remark = "银联8583报文头")
+public class IsoCupsHeader {
+
+    @IsoFieldMeta(domainNo = 1, fixed = true, length = 1, remark = "头长度", parseType = FieldDefinition.ParseType.BINARY)
+    private Integer headerLength;
+    @IsoFieldMeta(domainNo = 2, fixed = true, length = 1, remark = "头标识和版本号", parseType = FieldDefinition.ParseType.BINARY)
+    private String version;
+    @IsoFieldMeta(domainNo = 3, fixed = true, length = 4, remark = "报文长度")
+    private Integer messageLength;
+    @IsoFieldMeta(domainNo = 4, fixed = true, length = 11, remark = "目的ID")
+    private String destinationId;
+    @IsoFieldMeta(domainNo = 5, fixed = true, length = 11, remark = "源ID")
+    private String sourceId;
+    @IsoFieldMeta(domainNo = 6, fixed = true, length = 3, remark = "保留使用", parseType = FieldDefinition.ParseType.NONE)
+    private byte[] reserved;
+    @IsoFieldMeta(domainNo = 7, fixed = true, length = 1, remark = "批次号", parseType = FieldDefinition.ParseType.BINARY)
+    private String batchNum;
+    @IsoFieldMeta(domainNo = 8, fixed = true, length = 8, remark = "交易信息")
+    private String transInfo;
+    @IsoFieldMeta(domainNo = 9, fixed = true, length = 1, remark = "用户信息", parseType = FieldDefinition.ParseType.BINARY)
+    private String userInfo;
+    @IsoFieldMeta(domainNo = 10, fixed = true, length = 5, remark = "拒绝码")
+    private String rejectCode;
+    // getter setter
+}
+```
+
+```java
+
+@MessageMeta(
+        type = MessageDefinition.Type.iso,
+        group = "cups",
+        code = "test",
+        kind = MessageDefinition.Kind.subPayload,
+        domain = "F56",
+        usage = "PR",
+        domainType = MessageDefinition.DomainType.TLV,
+        remark = "银联8583 56域usage=PR")
+public class F56PR implements F56 {
+
+    @IsoFieldMeta(domainNo = 0x01, fixed = false, remark = "PAR")
+    private String tag01;
+}
+```
+
+```java
+
+public interface F56 {
+}
+```
+
+### 2.报文配置解析
 
 |    |  8583 | 固定格式 |
 |----|-----| ------|
@@ -344,34 +735,33 @@ YAML配置方式
 
 ```java
 String classpath=""; // YAML配置文件所在classpath
-MessageDefinitionBuilder builder = new IsoYamlMessageDefinitionBuilder(classpath);
-builder.build();
+        MessageDefinitionBuilder builder=new IsoYamlMessageDefinitionBuilder(classpath);
+        builder.build();
 ```
 
 注解配置方式
 
 ```java
 String packagePath=""; // 注解类所在包路径
-MessageDefinitionBuilder builder = new IsoAnnotationMessageDefinitionBuilder(packagePath);
-builder.build();
+        MessageDefinitionBuilder builder=new IsoAnnotationMessageDefinitionBuilder(packagePath);
+        builder.build();
 ```
 
 数据库配置方式
 
 ```java
-MessageDefinitionBuilder builder = new IsoDatabaseMessageDefinitionBuilder();
-builder.build();
+MessageDefinitionBuilder builder=new IsoDatabaseMessageDefinitionBuilder();
+        builder.build();
 ```
 
-### 2.
+### 3.报文打包解包
 
 ## 三、进阶知识
 
 ### 1.YAML/注解/数据库配置方式使用场景
 
-- YAML文件具有动态加载功能，工具包提供在线刷新方法，可手动触发或与第三方配置中心服务集成，可以做到配置热更新；
-  所以YAML方式适合交易转发类应用，TODO
-  
+- YAML文件具有动态加载功能，工具包提供在线刷新方法，可手动触发或与第三方配置中心服务集成，可以做到配置热更新； 所以YAML方式适合交易转发类应用，TODO
+
 - 注解方式
 
 ### 子域配置
@@ -389,7 +779,7 @@ builder.build();
 
 ## 三、内部原理
 
-###                                                                                                                          
+###                                                                                                                                        
 
 ## 四、注意事项
 

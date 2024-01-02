@@ -29,7 +29,6 @@ public class TLVDomainParsed extends AbstractDomainParsed {
 
     @Override
     public byte[] pack(byte[] bytes, FieldDefinition fieldDefinition) {
-        // TODO
         byte[] tagBytes = BytesUtil.toBytes(fieldDefinition.getDomainNo());
         int valueLength = bytes.length;
         byte[] tempLenBytes = BytesUtil.toBytes(valueLength);

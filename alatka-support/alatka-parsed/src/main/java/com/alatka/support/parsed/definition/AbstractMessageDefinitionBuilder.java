@@ -57,7 +57,6 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
 
     @Override
     public void refresh() {
-        // TODO
         this.build();
     }
 

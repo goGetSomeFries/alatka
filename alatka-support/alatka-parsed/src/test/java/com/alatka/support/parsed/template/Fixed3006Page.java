@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.MonthDay;
+import java.util.Objects;
 
 @MessageMeta(
         type = MessageDefinition.Type.fixed,
@@ -47,11 +48,11 @@ public class Fixed3006Page {
     @FixedFieldMeta(domainNo = 15, length = 4, remark = "消费日期", pattern = "MMdd")
     private MonthDay purDate1;
     @FixedFieldMeta(domainNo = 16, length = 1, remark = "撤销冲正标志")
-    private Integer revInd;
+    private String revInd;
     @FixedFieldMeta(domainNo = 17, length = 4, remark = "商户类别")
     private String mcc;
     @FixedFieldMeta(domainNo = 18, length = 1, remark = "人脸支付标志")
-    private Integer facePayFlag;
+    private String facePayFlag;
 
     public Integer getMonthNbr() {
         return monthNbr;
@@ -173,11 +174,11 @@ public class Fixed3006Page {
         this.purDate1 = purDate1;
     }
 
-    public Integer getRevInd() {
+    public String getRevInd() {
         return revInd;
     }
 
-    public void setRevInd(Integer revInd) {
+    public void setRevInd(String revInd) {
         this.revInd = revInd;
     }
 
@@ -189,11 +190,66 @@ public class Fixed3006Page {
         this.mcc = mcc;
     }
 
-    public Integer getFacePayFlag() {
+    public String getFacePayFlag() {
         return facePayFlag;
     }
 
-    public void setFacePayFlag(Integer facePayFlag) {
+    public void setFacePayFlag(String facePayFlag) {
         this.facePayFlag = facePayFlag;
+    }
+
+    @Override
+    public String toString() {
+        return "Fixed3006Page{" +
+                "monthNbr=" + monthNbr +
+                ", valDate=" + valDate +
+                ", purDate=" + purDate +
+                ", purTime=" + purTime +
+                ", tranNo=" + tranNo +
+                ", tranType='" + tranType + '\'' +
+                ", amount=" + amount +
+                ", amountFl='" + amountFl + '\'' +
+                ", authCode='" + authCode + '\'' +
+                ", desline1='" + desline1 + '\'' +
+                ", desline2='" + desline2 + '\'' +
+                ", cardEnd='" + cardEnd + '\'' +
+                ", currNum='" + currNum + '\'' +
+                ", mpFlag='" + mpFlag + '\'' +
+                ", purDate1=" + purDate1 +
+                ", revInd=" + revInd +
+                ", mcc='" + mcc + '\'' +
+                ", facePayFlag=" + facePayFlag +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Fixed3006Page)) return false;
+        Fixed3006Page that = (Fixed3006Page) o;
+        return Objects.equals(monthNbr, that.monthNbr) &&
+                Objects.equals(valDate, that.valDate) &&
+                Objects.equals(purDate, that.purDate) &&
+                // pattern = "HHmmssSS" 导致毫秒精度丢失
+//                Objects.equals(purTime, that.purTime) &&
+                Objects.equals(tranNo, that.tranNo) &&
+                Objects.equals(tranType, that.tranType) &&
+                Objects.equals(amount, that.amount) &&
+                Objects.equals(amountFl, that.amountFl) &&
+                Objects.equals(authCode, that.authCode) &&
+                Objects.equals(desline1, that.desline1) &&
+                Objects.equals(desline2, that.desline2) &&
+                Objects.equals(cardEnd, that.cardEnd) &&
+                Objects.equals(currNum, that.currNum) &&
+                Objects.equals(mpFlag, that.mpFlag) &&
+                Objects.equals(purDate1, that.purDate1) &&
+                Objects.equals(revInd, that.revInd) &&
+                Objects.equals(mcc, that.mcc) &&
+                Objects.equals(facePayFlag, that.facePayFlag);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(monthNbr, valDate, purDate, /*purTime, */tranNo, tranType, amount, amountFl, authCode, desline1, desline2, cardEnd, currNum, mpFlag, purDate1, revInd, mcc, facePayFlag);
     }
 }

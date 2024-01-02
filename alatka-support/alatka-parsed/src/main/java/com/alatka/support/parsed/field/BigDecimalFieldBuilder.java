@@ -8,7 +8,6 @@ import java.math.BigDecimal;
 
 /**
  * BigDecimal类型报文域解析器
- * TODO
  *
  * @author ybliu
  * @see NumberFieldBuilder

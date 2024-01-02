@@ -2,9 +2,9 @@ package com.alatka.support.parsed.context;
 
 import com.alatka.support.parsed.annotation.MessageMeta;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 /**
@@ -17,12 +17,12 @@ public class MessageDefinitionContext {
     /**
      * MessageDefinition context
      */
-    private final Map<String, MessageDefinition> messageDefinitionMap = new HashMap<>();
+    private final Map<String, MessageDefinition> messageDefinitionMap = new ConcurrentHashMap<>();
 
     /**
      * FieldDefinition context
      */
-    private final Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = new HashMap<>();
+    private final Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = new ConcurrentHashMap<>();
 
     private MessageDefinitionContext() {
     }

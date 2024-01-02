@@ -1,7 +1,6 @@
 package com.alatka.support.parsed;
 
 import com.alatka.support.parsed.definition.FixedAnnotationMessageDefinitionBuilder;
-import com.alatka.support.parsed.holder.MessageHolder;
 import com.alatka.support.parsed.message.MessageBuilder;
 import com.alatka.support.parsed.template.Fixed3006Page;
 import com.alatka.support.parsed.template.Fixed3006Res;
@@ -10,6 +9,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.YearMonth;
@@ -39,7 +39,7 @@ public class FixedAnnotationMessageBuilderTest {
         instance.setCustNbr("220881199438273288");
         instance.setCardNbr(null);
         instance.setTagType("CUTAG");
-        instance.setTagCode("");
+        instance.setTagCode(null);
         instance.setTagInfo(null);
         instance.setResvd(null);
 
@@ -47,13 +47,13 @@ public class FixedAnnotationMessageBuilderTest {
         Fixed4118Req object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
+        Assertions.assertEquals(object, instance);
         Assertions.assertArrayEquals(expected, actual);
     }
 
     @Test
     public void test02() {
         List<Fixed3006Page> elements = new ArrayList<>();
-        String pageKey = "fixed:0305:3006:subPayload:F13";
         Fixed3006Page instance1 = new Fixed3006Page();
         instance1.setMonthNbr(1);
         instance1.setValDate(LocalDate.now());
@@ -61,6 +61,7 @@ public class FixedAnnotationMessageBuilderTest {
         instance1.setPurTime(LocalTime.now());
         instance1.setTranNo(39392);
         instance1.setTranType("DDAC");
+        instance1.setAmount(new BigDecimal("200.01"));
         Fixed3006Page instance2 = new Fixed3006Page();
         instance2.setMonthNbr(2);
         instance2.setValDate(LocalDate.now());
@@ -68,6 +69,7 @@ public class FixedAnnotationMessageBuilderTest {
         instance2.setPurTime(LocalTime.now());
         instance2.setTranNo(39392);
         instance2.setTranType("DDAC");
+        instance2.setAmount(new BigDecimal("200.03"));
         elements.add(instance1);
         elements.add(instance2);
 
@@ -91,6 +93,7 @@ public class FixedAnnotationMessageBuilderTest {
         Fixed3006Res object = MessageBuilder.init(key).unpack(expected);
         byte[] actual = MessageBuilder.init(key).pack(object);
 
+        Assertions.assertEquals(object, instance);
         Assertions.assertArrayEquals(expected, actual);
     }
 

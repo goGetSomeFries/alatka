@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.MonthDay;
 import java.util.Map;
+import java.util.Objects;
 
 @MessageMeta(
         type = MessageDefinition.Type.iso,
@@ -220,5 +221,44 @@ public class IsoCupsPayload {
 
     public void setSwitchingData(UsageSubdomain<F62> switchingData) {
         this.switchingData = switchingData;
+    }
+
+    @Override
+    public String toString() {
+        return "IsoCupsPayload{" +
+                "messageType='" + messageType + '\'' +
+                ", bitmap=" + bitmap +
+                ", primaryAcctNum='" + primaryAcctNum + '\'' +
+                ", processingCode='" + processingCode + '\'' +
+                ", amtTrans=" + amtTrans +
+                ", amtSettlmt=" + amtSettlmt +
+                ", amtCdhldrBil=" + amtCdhldrBil +
+                ", transmsnDateTime=" + transmsnDateTime +
+                ", convRateSettlmt=" + convRateSettlmt +
+                ", convRateCdhldrBil=" + convRateCdhldrBil +
+                ", sysTraceAuditNum=" + sysTraceAuditNum +
+                ", timeLocalTrans=" + timeLocalTrans +
+                ", dateLocalTrans=" + dateLocalTrans +
+                ", addtnlDataPrivate=" + addtnlDataPrivate +
+                ", secRelatdCtrlInfo=" + secRelatdCtrlInfo +
+                ", iccData=" + iccData +
+                ", addtnlData56=" + addtnlData56 +
+                ", detailInqrng=" + detailInqrng +
+                ", chAuthInfo=" + chAuthInfo +
+                ", switchingData=" + switchingData +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof IsoCupsPayload)) return false;
+        IsoCupsPayload that = (IsoCupsPayload) o;
+        return Objects.equals(messageType, that.messageType) && Objects.equals(bitmap, that.bitmap) && Objects.equals(primaryAcctNum, that.primaryAcctNum) && Objects.equals(processingCode, that.processingCode) && Objects.equals(amtTrans, that.amtTrans) && Objects.equals(amtSettlmt, that.amtSettlmt) && Objects.equals(amtCdhldrBil, that.amtCdhldrBil) && Objects.equals(transmsnDateTime, that.transmsnDateTime) && Objects.equals(convRateSettlmt, that.convRateSettlmt) && Objects.equals(convRateCdhldrBil, that.convRateCdhldrBil) && Objects.equals(sysTraceAuditNum, that.sysTraceAuditNum) && Objects.equals(timeLocalTrans, that.timeLocalTrans) && Objects.equals(dateLocalTrans, that.dateLocalTrans) && Objects.equals(addtnlDataPrivate, that.addtnlDataPrivate) && Objects.equals(secRelatdCtrlInfo, that.secRelatdCtrlInfo) && Objects.equals(iccData, that.iccData) && Objects.equals(addtnlData56, that.addtnlData56) && Objects.equals(detailInqrng, that.detailInqrng) && Objects.equals(chAuthInfo, that.chAuthInfo) && Objects.equals(switchingData, that.switchingData);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(messageType, bitmap, primaryAcctNum, processingCode, amtTrans, amtSettlmt, amtCdhldrBil, transmsnDateTime, convRateSettlmt, convRateCdhldrBil, sysTraceAuditNum, timeLocalTrans, dateLocalTrans, addtnlDataPrivate, secRelatdCtrlInfo, iccData, addtnlData56, detailInqrng, chAuthInfo, switchingData);
     }
 }

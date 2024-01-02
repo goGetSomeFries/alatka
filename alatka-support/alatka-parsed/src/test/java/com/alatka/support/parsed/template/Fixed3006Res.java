@@ -7,6 +7,7 @@ import com.alatka.support.parsed.context.MessageDefinition;
 
 import java.time.YearMonth;
 import java.util.List;
+import java.util.Objects;
 
 @MessageMeta(
         type = MessageDefinition.Type.fixed,
@@ -18,7 +19,7 @@ public class Fixed3006Res extends FixedHeader {
 
     @FixedFieldMeta(domainNo = 8, length = 19, remark = "卡号")
     private String cardNbr;
-    @FixedFieldMeta(domainNo = 9, length = 4, remark = "证件号码")
+    @FixedFieldMeta(domainNo = 9, length = 4, remark = "证件号码", pattern = "yyMM")
     private YearMonth tranYM;
     @FixedFieldMeta(domainNo = 10, length = 1, remark = "币种选项")
     private String option;
@@ -75,5 +76,31 @@ public class Fixed3006Res extends FixedHeader {
 
     public void setElements(List<Fixed3006Page> elements) {
         this.elements = elements;
+    }
+
+    @Override
+    public String toString() {
+        return "Fixed3006Res{" +
+                "cardNbr='" + cardNbr + '\'' +
+                ", tranYM=" + tranYM +
+                ", option='" + option + '\'' +
+                ", counts=" + counts +
+                ", rtnInd='" + rtnInd + '\'' +
+                ", elements=" + elements +
+                "} " + super.toString();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Fixed3006Res)) return false;
+        if (!super.equals(o)) return false;
+        Fixed3006Res that = (Fixed3006Res) o;
+        return Objects.equals(cardNbr, that.cardNbr) && Objects.equals(tranYM, that.tranYM) && Objects.equals(option, that.option) && Objects.equals(counts, that.counts) && Objects.equals(rtnInd, that.rtnInd) && Objects.equals(elements, that.elements);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), cardNbr, tranYM, option, counts, rtnInd, elements);
     }
 }
