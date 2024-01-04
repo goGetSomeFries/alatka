@@ -1,4 +1,4 @@
-# 固定格式/8583报文解析工具包
+# 固定格式/8583报文解析工具
 
 ## 一、背景介绍
 
@@ -268,7 +268,7 @@ TODO
 
 #### 1.1.YAML配置
 
-固定格式YAML配置
+##### 1.1.1.固定格式YAML配置
 
 ```yaml
 alatka.parsed:
@@ -333,7 +333,20 @@ alatka.parsed:
         - { "domainNo": 18, "name": "facePayFlag", "length": 1, "remark": "人脸支付标志", "clazz": "java.lang.Integer" }
 ```
 
-8583 YAML配置
+##### 1.1.2.固定格式YAML命名
+
+```text
+0802.3006.fixed.yml
+```
+
+- **0802**：同`alatka.parsed.group`取值一致
+- **3006**：同`alatka.parsed.code`取值一致
+- **fixed**：同`alatka.parsed.type`取值一致
+- **yml**：文件后缀，指代YAML文件
+
+**注：建议依据以上规则命名YAML文件，方便维护管理，但不强制要求（.fixed.yml后缀除外）。**
+
+##### 1.1.3.8583 YAML配置
 
 ```yaml
 
@@ -511,6 +524,21 @@ alatka.parsed:
         - { "domainNo": 5, "name": "fwdInstIdCode", "fixed": true, "length": 11, "remark": "发送机构标识码", "clazz": "java.lang.String", "fieldType": "NUMBER" }
 ```
 
+##### 1.1.4.8583 YAML命名
+
+```text
+cups.test.ios.yml
+```
+
+- **cups**：同`alatka.parsed.group`取值一致
+- **test**：同`alatka.parsed.code`取值一致
+- **iso**：同`alatka.parsed.type`取值一致
+- **yml**：文件后缀，指代YAML文件
+
+**注：建议依据以上规则命名YAML文件，方便维护管理，但不强制要求（.iso.yml后缀除外）。**
+
+#### 1.1.5.YAML属性注释
+
 - `alatka.parsed`：根节点
 - `alatka.parsed.remark`：接口备注
 - `alatka.parsed.charset`：报文字符集，默认GB18030
@@ -541,7 +569,7 @@ alatka.parsed:
 
 #### 1.2.注解配置
 
-固定格式注解配置
+##### 1.2.1.固定格式注解配置
 
 ```java
 
@@ -618,7 +646,7 @@ public class FixedHeader {
 }
 ```
 
-8583注解配置
+##### 1.2.2.8583注解配置
 
 ```java
 
@@ -731,42 +759,116 @@ public interface F56 {
 |注解|IsoAnnotationMessageDefinitionBuilder|FixedAnnotationMessageDefinitionBuilder|
 |数据库|IsoDatabaseMessageDefinitionBuilder|FixedDatabaseMessageDefinitionBuilder|
 
-YAML配置方式
+#### 2.1.YAML配置方式
 
 ```java
-String classpath=""; // YAML配置文件所在classpath
-        MessageDefinitionBuilder builder=new IsoYamlMessageDefinitionBuilder(classpath);
-        builder.build();
+String classpath=""; // YAML配置文件所在classpath，“”指当前classes目录
+MessageDefinitionBuilder builder=new IsoYamlMessageDefinitionBuilder(classpath);
+builder.build();
 ```
 
-注解配置方式
+#### 2.2.注解配置方式
 
 ```java
-String packagePath=""; // 注解类所在包路径
-        MessageDefinitionBuilder builder=new IsoAnnotationMessageDefinitionBuilder(packagePath);
-        builder.build();
+String packagePath="com.xxx.yyy"; // 注解类所在包路径
+MessageDefinitionBuilder builder=new IsoAnnotationMessageDefinitionBuilder(packagePath);
+builder.build();
 ```
 
-数据库配置方式
+#### 2.3.数据库配置方式
 
 ```java
 MessageDefinitionBuilder builder=new IsoDatabaseMessageDefinitionBuilder();
-        builder.build();
+builder.build();
 ```
 
 ### 3.报文打包解包
+
+- 8583/固定格式解析方式相同；
+- YAML配置方式对应报文容器为MessageHolder，注解方式对应其POJO。
+
+### 3.1.固定格式
+
+```java
+// 解包
+String reqKey = "fixed:0802:3006:request"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
+[Fixed3006Req|MessageHolder] req = MessageBuilder.init(reqKey).unpack(reqBytes); // 解包为对应实体
+        
+// 打包
+[Fixed3006Res|MessageHolder] res = null; // 响应实体
+String resKey = "fixed:0802:3006:response"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
+byte[] resBytes = MessageBuilder.init(resKey).pack(res); // 打包响应实体为字节数组
+```
+
+### 3.2.8583
+```java
+// 解包
+String key = "iso:cups:test:payload"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
+[IsoCupsPayload|MessageHolder] req = MessageBuilder.init(key).unpack(reqBytes); // 解包为对应实体
+
+// 打包
+[IsoCupsPayload|MessageHolder] res = null;
+byte[] resBytes = MessageBuilder.init(key).pack(res); // 打包响应实体为字节数组
+```
 
 ## 三、进阶知识
 
 ### 1.YAML/注解/数据库配置方式使用场景
 
-- YAML文件具有动态加载功能，工具包提供在线刷新方法，可手动触发或与第三方配置中心服务集成，可以做到配置热更新； 所以YAML方式适合交易转发类应用，TODO
+- YAML文件具有动态加载功能，工具包提供在线刷新方法，可手动触发或与第三方配置中心服务集成，可以做到配置热更新； 所以YAML方式适合交易转发类应用，修改配置无需重启；
+- 注解方式语义清晰，适合终端系统对报文进行处理；
+- 数据库配置方式同YAML文件配置方式优势基本相同，但数据库方式格式语义更强，可同后台管理系统集成，通过页面进行维护。
 
-- 注解方式
+### 2.YAML/注解配置方式与报文容器对应关系
+
+前文提到YAML方式对应自定义容器MessageHolder，注解方式对应其配置POJO；以上为默认映射关系，特殊场景下可手动进行变换。
+
+#### 2.1.YAML方式指定POJO
+
+```yaml
+alatka.parsed:
+  remark: 信用卡账单明细查询
+  type: fixed
+  group: "0305"
+  code: 3006
+  holder:
+    request: com.xxx.yyy.POJO1
+    response: com.xxx.yyy.POJO2
+    subPayload:
+      F13: com.xxx.yyy.POJO3
+  .....
+```
+
+#### 2.2.注解方式指定MessageHolder
+
+```java
+
+@MessageMeta(
+        type = MessageDefinition.Type.fixed,
+        group = "0305",
+        code = "3006",
+        kind = MessageDefinition.Kind.response,
+        customize = true, // true: MessageHolder, false: 当前POJO
+        remark = "信用卡账单明细查询")
+public class Fixed3006Res extends FixedHeader {
+
+  @FixedFieldMeta(domainNo = 8, length = 19, remark = "卡号")
+  private String cardNbr;
+
+  // getter setter
+}
+```
 
 ### 子域配置
 
-### 报文
+
+### 注意事项
+
+- 报文域类型不支持java原始类型（int/byte/long/short/boolean...）：原始类型有默认值，会影响报文域取值和赋值；
+-
+## 四、内部原理
+
+### 报文结构
 
 报文由六部分组成唯一标识：**报文类型**/**报文分组**/**报文代码**/**报文种类**/**[报文子域]**/**[报文子域使用标识]**；其中 **[报文子域]**/**[报文子域使用标识]** 非必须存在。
 
@@ -777,14 +879,7 @@ MessageDefinitionBuilder builder=new IsoDatabaseMessageDefinitionBuilder();
 5. **报文子域**：分页子域、8583各类子域等
 6. **报文子域使用标识**：8583 ULV/UV类型子域usage值；例如F48域AA/BC/NK，F59域QL/QD/QR 等
 
-## 三、内部原理
 
-###                                                                                                                                        
-
-## 四、注意事项
-
-- 报文域类型不支持java原始类型（int/byte/long/short/boolean...）：原始类型有默认值，会影响报文域取值和赋值；
--
 
 ## 五、TODO
 
