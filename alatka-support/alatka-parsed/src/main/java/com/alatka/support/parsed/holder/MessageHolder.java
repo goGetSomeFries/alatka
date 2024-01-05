@@ -25,7 +25,11 @@ public class MessageHolder {
     public static MessageHolder newInstance(String key) {
         MessageHolder messageHolder = new MessageHolder();
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
-        messageHolder.messageDefinition = context.messageDefinition(key);
+        MessageDefinition messageDefinition = context.messageDefinition(key);
+        if (messageDefinition == null) {
+            throw new IllegalArgumentException("key [" + key + "] not exist");
+        }
+        messageHolder.messageDefinition = messageDefinition;
         context.fieldDefinitions(messageHolder.messageDefinition)
                 .forEach(definition -> messageHolder.valueMap.put(definition, null));
         return messageHolder;

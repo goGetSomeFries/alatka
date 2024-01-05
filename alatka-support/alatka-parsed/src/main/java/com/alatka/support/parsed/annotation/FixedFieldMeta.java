@@ -6,8 +6,11 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import java.lang.annotation.*;
 
 /**
+ * 固定格式报文域元配置
+ *
  * @author ybliu
  * @see MessageMeta
+ * @see com.alatka.support.parsed.context.FixedFieldDefinition
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

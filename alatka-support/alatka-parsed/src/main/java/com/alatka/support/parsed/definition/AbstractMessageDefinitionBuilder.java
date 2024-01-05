@@ -3,6 +3,8 @@ package com.alatka.support.parsed.definition;
 import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.temporal.TemporalAccessor;
 import java.util.*;
@@ -18,13 +20,17 @@ import java.util.stream.Collectors;
  */
 public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefinitionBuilder {
 
+    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     @Override
     public void build() {
+        this.logger.debug("报文配置加载开始执行...");
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
 
         List<MessageDefinition> messageDefinitions = new ArrayList<>();
         // MessageDefinition -> source 映射
         Map<MessageDefinition, T> mapping = this.getSources().stream()
+                .peek(source -> this.logger.info("scan source: " + source))
                 .flatMap(source -> this.buildMessageDefinitions(source).stream()
                         .peek(this::postBuildMessageDefinition)
                         .map(definition -> new Wrapper(definition, source)))
@@ -53,6 +59,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                 .forEach(definition ->
                         context.fieldDefinitions(definition,
                                 buildFieldDefinitions(definition, mapping.get(definition), fieldDefinitionsTemplate)));
+        this.logger.debug("报文配置加载执行完成");
     }
 
     @Override

@@ -6,6 +6,8 @@ import com.alatka.support.parsed.context.MessageDefinition;
 import java.lang.annotation.*;
 
 /**
+ * 8583报文域元配置
+ *
  * @author ybliu
  * @see MessageMeta
  * @see com.alatka.support.parsed.context.IsoFieldDefinition

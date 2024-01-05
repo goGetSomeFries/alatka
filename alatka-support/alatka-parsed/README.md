@@ -31,6 +31,19 @@
     <artifactId>alatka-parsed</artifactId>
     <version>[latest-version]</version>
 </dependency>
+
+<!-- yaml配置方式 -->
+<dependency>
+    <groupId>com.fasterxml.jackson.dataformat</groupId>
+    <artifactId>jackson-dataformat-yaml</artifactId>
+    <version>[version]</version>
+</dependency>
+<!-- annotation配置方式 -->
+<dependency>
+    <groupId>org.reflections</groupId>
+    <artifactId>reflections</artifactId>
+    <version>[version]</version>
+</dependency>
 ```
 
 ### 2.报文格式定义配置
@@ -260,7 +273,7 @@ public class Test {
 
 TODO
 
-## 二、基础介绍
+## 三、基础介绍
 
 ### 1.报文格式定义
 
@@ -763,23 +776,23 @@ public interface F56 {
 
 ```java
 String classpath=""; // YAML配置文件所在classpath，“”指当前classes目录
-MessageDefinitionBuilder builder=new IsoYamlMessageDefinitionBuilder(classpath);
-builder.build();
+        MessageDefinitionBuilder builder=new IsoYamlMessageDefinitionBuilder(classpath);
+        builder.build();
 ```
 
 #### 2.2.注解配置方式
 
 ```java
 String packagePath="com.xxx.yyy"; // 注解类所在包路径
-MessageDefinitionBuilder builder=new IsoAnnotationMessageDefinitionBuilder(packagePath);
-builder.build();
+        MessageDefinitionBuilder builder=new IsoAnnotationMessageDefinitionBuilder(packagePath);
+        builder.build();
 ```
 
 #### 2.3.数据库配置方式
 
 ```java
 MessageDefinitionBuilder builder=new IsoDatabaseMessageDefinitionBuilder();
-builder.build();
+        builder.build();
 ```
 
 ### 3.报文打包解包
@@ -791,24 +804,25 @@ builder.build();
 
 ```java
 // 解包
-String reqKey = "fixed:0802:3006:request"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
-[Fixed3006Req|MessageHolder] req = MessageBuilder.init(reqKey).unpack(reqBytes); // 解包为对应实体
-        
+String reqKey="fixed:0802:3006:request"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
+        [Fixed3006Req|MessageHolder]req=MessageBuilder.init(reqKey).unpack(reqBytes); // 解包为对应实体
+
 // 打包
-[Fixed3006Res|MessageHolder] res = null; // 响应实体
-String resKey = "fixed:0802:3006:response"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
-byte[] resBytes = MessageBuilder.init(resKey).pack(res); // 打包响应实体为字节数组
+        [Fixed3006Res|MessageHolder]res=null; // 响应实体
+        String resKey="fixed:0802:3006:response"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
+        byte[]resBytes=MessageBuilder.init(resKey).pack(res); // 打包响应实体为字节数组
 ```
 
 ### 3.2.8583
+
 ```java
 // 解包
-String key = "iso:cups:test:payload"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
-[IsoCupsPayload|MessageHolder] req = MessageBuilder.init(key).unpack(reqBytes); // 解包为对应实体
+String key="iso:cups:test:payload"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
+        [IsoCupsPayload|MessageHolder]req=MessageBuilder.init(key).unpack(reqBytes); // 解包为对应实体
 
 // 打包
-[IsoCupsPayload|MessageHolder] res = null;
-byte[] resBytes = MessageBuilder.init(key).pack(res); // 打包响应实体为字节数组
+        [IsoCupsPayload|MessageHolder]res=null;
+        byte[]resBytes=MessageBuilder.init(key).pack(res); // 打包响应实体为字节数组
 ```
 
 ## 三、进阶知识
@@ -852,20 +866,20 @@ alatka.parsed:
         remark = "信用卡账单明细查询")
 public class Fixed3006Res extends FixedHeader {
 
-  @FixedFieldMeta(domainNo = 8, length = 19, remark = "卡号")
-  private String cardNbr;
+    @FixedFieldMeta(domainNo = 8, length = 19, remark = "卡号")
+    private String cardNbr;
 
-  // getter setter
+    // getter setter
 }
 ```
 
 ### 子域配置
 
-
 ### 注意事项
 
 - 报文域类型不支持java原始类型（int/byte/long/short/boolean...）：原始类型有默认值，会影响报文域取值和赋值；
 -
+
 ## 四、内部原理
 
 ### 报文结构
@@ -878,8 +892,6 @@ public class Fixed3006Res extends FixedHeader {
 4. **报文种类**：header（报文头）、request（请求报文）、response（应答报文）、payload（报文体）、subPayload（报文子域）
 5. **报文子域**：分页子域、8583各类子域等
 6. **报文子域使用标识**：8583 ULV/UV类型子域usage值；例如F48域AA/BC/NK，F59域QL/QD/QR 等
-
-
 
 ## 五、TODO
 
