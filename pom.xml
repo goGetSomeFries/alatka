@@ -18,72 +18,21 @@
     <modules>
         <module>alatka-gateway</module>
         <module>alatka-support</module>
+        <module>alatka-dependencies</module>
     </modules>
 
     <properties>
         <revision>1.0.0</revision>
-        <alatka-gateway-version>0.1.0</alatka-gateway-version>
-        <alatka-support-version>0.1.0</alatka-support-version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <!-- gateway -->
             <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway</artifactId>
-                <version>${alatka-gateway-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-spring-boot-starter</artifactId>
-                <version>${alatka-gateway-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-http</artifactId>
-                <version>${alatka-gateway-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-socket</artifactId>
-                <version>${alatka-gateway-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-rabbitmq</artifactId>
-                <version>${alatka-gateway-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-kafka</artifactId>
-                <version>${alatka-gateway-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-webservice</artifactId>
-                <version>${alatka-gateway-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-websocket</artifactId>
-                <version>${alatka-gateway-version}</version>
-            </dependency>
-            <!-- support -->
-            <dependency>
-                <groupId>com.alatka.support</groupId>
-                <artifactId>alatka-support</artifactId>
-                <version>${alatka-support-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.support</groupId>
-                <artifactId>alatka-parsed</artifactId>
-                <version>${alatka-support-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.support</groupId>
-                <artifactId>alatka-tool</artifactId>
-                <version>${alatka-support-version}</version>
+                <groupId>com.alatka</groupId>
+                <artifactId>alatka-dependencies</artifactId>
+                <version>{project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>
