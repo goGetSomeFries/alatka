@@ -13,7 +13,7 @@
     <groupId>com.alatka</groupId>
     <artifactId>alatka</artifactId>
     <packaging>pom</packaging>
-    <version>${revision}</version>
+    <version>0.1.0</version>
 
     <modules>
         <module>alatka-gateway</module>
@@ -22,7 +22,7 @@
     </modules>
 
     <properties>
-        <revision>1.0.0</revision>
+        <flattern-version>1.5.0</flattern-version>
     </properties>
 
     <dependencyManagement>
@@ -30,7 +30,7 @@
             <dependency>
                 <groupId>com.alatka</groupId>
                 <artifactId>alatka-dependencies</artifactId>
-                <version>{project.version}</version>
+                <version>${project.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -42,7 +42,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
-                <version>1.5.0</version>
+                <version>${flattern-version}</version>
                 <configuration>
                     <updatePomFile>true</updatePomFile>
                     <flattenMode>resolveCiFriendliesOnly</flattenMode>

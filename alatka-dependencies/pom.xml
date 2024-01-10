@@ -2,29 +2,37 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <parent>
-        <artifactId>alatka</artifactId>
-        <groupId>com.alatka</groupId>
-        <version>${revision}</version>
-    </parent>
     <modelVersion>4.0.0</modelVersion>
 
+    <groupId>com.alatka</groupId>
     <artifactId>alatka-dependencies</artifactId>
     <packaging>pom</packaging>
+    <!-- 同alatka pom.xml project.version -->
+    <version>0.1.0</version>
 
     <properties>
+        <!-- 同alatka pom.xml project.parent.version -->
+        <spring-boot-version>2.7.14</spring-boot-version>
         <alatka-gateway-version>0.1.0</alatka-gateway-version>
         <alatka-support-version>0.1.0</alatka-support-version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <!-- gateway -->
             <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway</artifactId>
-                <version>${alatka-gateway-version}</version>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot-version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
+            <dependency>
+                <groupId>org.reflections</groupId>
+                <artifactId>reflections</artifactId>
+                <version>0.10.2</version>
+            </dependency>
+
+            <!-- gateway -->
             <dependency>
                 <groupId>com.alatka.gateway</groupId>
                 <artifactId>alatka-gateway-spring-boot-starter</artifactId>
@@ -61,11 +69,6 @@
                 <version>${alatka-gateway-version}</version>
             </dependency>
             <!-- support -->
-            <dependency>
-                <groupId>com.alatka.support</groupId>
-                <artifactId>alatka-support</artifactId>
-                <version>${alatka-support-version}</version>
-            </dependency>
             <dependency>
                 <groupId>com.alatka.support</groupId>
                 <artifactId>alatka-parsed</artifactId>

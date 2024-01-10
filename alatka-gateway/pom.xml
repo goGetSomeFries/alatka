@@ -6,7 +6,7 @@
     <parent>
         <artifactId>alatka</artifactId>
         <groupId>com.alatka</groupId>
-        <version>1.0.0</version>
+        <version>0.1.0</version>
     </parent>
 
     <groupId>com.alatka.gateway</groupId>
@@ -26,50 +26,5 @@
     <properties>
         <revision>0.1.0</revision>
     </properties>
-
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-spring-boot-starter</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-http</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-socket</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-rabbitmq</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-kafka</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-webservice</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-websocket</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.support</groupId>
-                <artifactId>alatka-tool</artifactId>
-                <version>${alatka-support-version}</version>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
 </project>
