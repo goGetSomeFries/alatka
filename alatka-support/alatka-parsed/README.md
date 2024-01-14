@@ -30,7 +30,7 @@
     <dependency>
         <groupId>com.alatka.support</groupId>
         <artifactId>alatka-parsed</artifactId>
-        <version>[latest-version]</version>
+        <version>[version]</version>
     </dependency>
 
     <!-- yaml配置方式 -->
@@ -278,13 +278,77 @@ TODO
 
 ## 三、基础介绍
 
-### 1.报文格式定义
+### 1.maven引入
+
+#### 1.1.直接引入
+
+```xml
+
+<dependencies>
+  <dependency>
+    <groupId>com.alatka.support</groupId>
+    <artifactId>alatka-parsed</artifactId>
+    <version>[version]</version>
+  </dependency>
+
+  <!-- yaml配置方式 -->
+  <dependency>
+    <groupId>com.fasterxml.jackson.dataformat</groupId>
+    <artifactId>jackson-dataformat-yaml</artifactId>
+    <version>[version]</version>
+  </dependency>
+  <!-- annotation配置方式 -->
+  <dependency>
+    <groupId>org.reflections</groupId>
+    <artifactId>reflections</artifactId>
+    <version>[version]</version>
+  </dependency>
+  <!-- TODO 数据库配置方式 -->
+</dependencies>
+```
+#### 1.2.导入alatka dependencies pom
+
+```xml
+
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.alatka</groupId>
+      <artifactId>alatka-dependencies</artifactId>
+      <version>[version]</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+
+<dependencies>
+  <dependency>
+    <groupId>com.alatka.support</groupId>
+    <artifactId>alatka-parsed</artifactId>
+  </dependency>
+  
+  <!-- yaml配置方式 -->
+  <dependency>
+    <groupId>com.fasterxml.jackson.dataformat</groupId>
+    <artifactId>jackson-dataformat-yaml</artifactId>
+  </dependency>
+  <!-- annotation配置方式 -->
+  <dependency>
+    <groupId>org.reflections</groupId>
+    <artifactId>reflections</artifactId>
+  </dependency>
+  <!-- TODO 数据库配置方式 -->
+</dependencies>
+```
+
+### 2.报文格式定义
 
 报文格式定义从**报文类型**和**配置方式**两个维度描述，**报文类型**包括8583和固定格式；**配置方式**包括YAML、注解和数据库；
 
-#### 1.1.YAML配置
+#### 2.1.YAML配置
 
-##### 1.1.1.固定格式YAML配置
+##### 2.1.1.固定格式YAML配置
 
 ```yaml
 alatka.parsed:
@@ -349,7 +413,7 @@ alatka.parsed:
         - { "domainNo": 18, "name": "facePayFlag", "length": 1, "remark": "人脸支付标志", "clazz": "java.lang.Integer" }
 ```
 
-##### 1.1.2.固定格式YAML命名
+##### 2.1.2.固定格式YAML命名
 
 ```text
 0802.3006.fixed.yml
@@ -362,7 +426,7 @@ alatka.parsed:
 
 **注：建议依据以上规则命名YAML文件，方便维护管理，但不强制要求（.fixed.yml后缀除外）。**
 
-##### 1.1.3.8583 YAML配置
+##### 2.1.3.8583 YAML配置
 
 ```yaml
 
@@ -540,7 +604,7 @@ alatka.parsed:
         - { "domainNo": 5, "name": "fwdInstIdCode", "fixed": true, "length": 11, "remark": "发送机构标识码", "clazz": "java.lang.String", "fieldType": "NUMBER" }
 ```
 
-##### 1.1.4.8583 YAML命名
+##### 2.1.4.8583 YAML命名
 
 ```text
 cups.test.ios.yml
@@ -553,7 +617,7 @@ cups.test.ios.yml
 
 **注：建议依据以上规则命名YAML文件，方便维护管理，但不强制要求（.iso.yml后缀除外）。**
 
-#### 1.1.5.YAML属性注释
+##### 2.1.5.YAML属性注释
 
 - `alatka.parsed`：根节点
 - `alatka.parsed.remark`：接口备注
@@ -583,9 +647,9 @@ cups.test.ios.yml
 - `alatka.parsed.message.subPayload.F[N]$[TLV/TV]`：N子域TLV/TV
 - `alatka.parsed.message.subPayload.F[M]_F[N]`：嵌套子域
 
-#### 1.2.注解配置
+#### 2.2.注解配置
 
-##### 1.2.1.固定格式注解配置
+##### 2.2.1.固定格式注解配置
 
 ```java
 
@@ -662,7 +726,7 @@ public class FixedHeader {
 }
 ```
 
-##### 1.2.2.8583注解配置
+##### 2.2.2.8583注解配置
 
 ```java
 
@@ -767,7 +831,7 @@ public interface F56 {
 }
 ```
 
-### 2.报文配置解析
+### 3.报文配置解析
 
 |    |  8583 | 固定格式 |
 |----|-----| ------|
@@ -775,57 +839,57 @@ public interface F56 {
 |注解|IsoAnnotationMessageDefinitionBuilder|FixedAnnotationMessageDefinitionBuilder|
 |数据库|IsoDatabaseMessageDefinitionBuilder|FixedDatabaseMessageDefinitionBuilder|
 
-#### 2.1.YAML配置方式
+#### 3.1.YAML配置方式
 
 ```java
 String classpath=""; // YAML配置文件所在classpath，“”指当前classes目录
-        MessageDefinitionBuilder builder=new IsoYamlMessageDefinitionBuilder(classpath);
-        builder.build();
+MessageDefinitionBuilder builder=new IsoYamlMessageDefinitionBuilder(classpath);
+builder.build();
 ```
 
-#### 2.2.注解配置方式
+#### 3.2.注解配置方式
 
 ```java
 String packagePath="com.xxx.yyy"; // 注解类所在包路径
-        MessageDefinitionBuilder builder=new IsoAnnotationMessageDefinitionBuilder(packagePath);
-        builder.build();
+MessageDefinitionBuilder builder=new IsoAnnotationMessageDefinitionBuilder(packagePath);
+builder.build();
 ```
 
-#### 2.3.数据库配置方式
+#### 3.3.数据库配置方式
 
 ```java
 MessageDefinitionBuilder builder=new IsoDatabaseMessageDefinitionBuilder();
-        builder.build();
+builder.build();
 ```
 
-### 3.报文打包解包
+### 4.报文打包解包
 
 - 8583/固定格式解析方式相同；
 - YAML配置方式对应报文容器为MessageHolder，注解方式对应其POJO。
 
-### 3.1.固定格式
+#### 4.1.固定格式
 
 ```java
 // 解包
 String reqKey="fixed:0802:3006:request"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
-        [Fixed3006Req|MessageHolder]req=MessageBuilder.init(reqKey).unpack(reqBytes); // 解包为对应实体
+[Fixed3006Req|MessageHolder]req=MessageBuilder.init(reqKey).unpack(reqBytes); // 解包为对应实体
 
 // 打包
-        [Fixed3006Res|MessageHolder]res=null; // 响应实体
-        String resKey="fixed:0802:3006:response"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
-        byte[]resBytes=MessageBuilder.init(resKey).pack(res); // 打包响应实体为字节数组
+[Fixed3006Res|MessageHolder]res=null; // 响应实体
+String resKey="fixed:0802:3006:response"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
+byte[]resBytes=MessageBuilder.init(resKey).pack(res); // 打包响应实体为字节数组
 ```
 
-### 3.2.8583
+#### 4.2.8583
 
 ```java
 // 解包
 String key="iso:cups:test:payload"; // [type]:[group]:[code]:[kind] 唯一标识一类报文
-        [IsoCupsPayload|MessageHolder]req=MessageBuilder.init(key).unpack(reqBytes); // 解包为对应实体
+[IsoCupsPayload|MessageHolder]req=MessageBuilder.init(key).unpack(reqBytes); // 解包为对应实体
 
 // 打包
-        [IsoCupsPayload|MessageHolder]res=null;
-        byte[]resBytes=MessageBuilder.init(key).pack(res); // 打包响应实体为字节数组
+[IsoCupsPayload|MessageHolder]res=null;
+byte[]resBytes=MessageBuilder.init(key).pack(res); // 打包响应实体为字节数组
 ```
 
 ## 三、进阶知识
