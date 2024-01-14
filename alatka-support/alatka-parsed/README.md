@@ -892,7 +892,7 @@ String key="iso:cups:test:payload"; // [type]:[group]:[code]:[kind] 唯一标识
 byte[]resBytes=MessageBuilder.init(key).pack(res); // 打包响应实体为字节数组
 ```
 
-## 三、进阶知识
+## 四、进阶知识
 
 ### 1.YAML/注解/数据库配置方式使用场景
 
@@ -940,6 +940,10 @@ public class Fixed3006Res extends FixedHeader {
 }
 ```
 
+### 3.报文配置内存优化
+
+TODO
+
 ### 子域配置
 TODO
 ### 注意事项
@@ -947,7 +951,7 @@ TODO
 - 报文域类型不支持java原始类型（int/byte/long/short/boolean...）：原始类型有默认值，会影响报文域取值和赋值；
 - TODO
 
-## 四、内部原理
+## 五、内部原理
 
 ### 报文结构
 
@@ -960,7 +964,7 @@ TODO
 5. **报文子域**：分页子域、8583各类子域等
 6. **报文子域使用标识**：8583 ULV/UV类型子域usage值；例如F48域AA/BC/NK，F59域QL/QD/QR 等
 
-## 五、TODO
+## 六、TODO
 
 - header处理
 - 类/方法范围
