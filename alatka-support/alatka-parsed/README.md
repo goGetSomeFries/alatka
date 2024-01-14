@@ -10,7 +10,7 @@
 - 报文域只支持String类型映射，类型转换需手动进行二次处理；
 - 大部分通过java注解方式进行配置，无法做热部署；
 
-该工具包对以上不足进行了优化升级，TODO
+该工具包对以上不足进行了优化升级，完美解决以上问题。
 
 ### 2.功能概述
 
@@ -26,24 +26,27 @@
 
 ```xml
 
-<dependency>
-    <groupId>com.alatka.support</groupId>
-    <artifactId>alatka-parsed</artifactId>
-    <version>[latest-version]</version>
-</dependency>
+<dependencies>
+    <dependency>
+        <groupId>com.alatka.support</groupId>
+        <artifactId>alatka-parsed</artifactId>
+        <version>[latest-version]</version>
+    </dependency>
 
-<!-- yaml配置方式 -->
-<dependency>
-    <groupId>com.fasterxml.jackson.dataformat</groupId>
-    <artifactId>jackson-dataformat-yaml</artifactId>
-    <version>[version]</version>
-</dependency>
-<!-- annotation配置方式 -->
-<dependency>
-    <groupId>org.reflections</groupId>
-    <artifactId>reflections</artifactId>
-    <version>[version]</version>
-</dependency>
+    <!-- yaml配置方式 -->
+    <dependency>
+        <groupId>com.fasterxml.jackson.dataformat</groupId>
+        <artifactId>jackson-dataformat-yaml</artifactId>
+        <version>[version]</version>
+    </dependency>
+    <!-- annotation配置方式 -->
+    <dependency>
+        <groupId>org.reflections</groupId>
+        <artifactId>reflections</artifactId>
+        <version>[version]</version>
+    </dependency>
+    <!-- TODO 数据库配置方式 -->
+</dependencies>
 ```
 
 ### 2.报文格式定义配置

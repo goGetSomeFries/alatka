@@ -10,7 +10,6 @@
     <version>0.1.0</version>
 
     <properties>
-        <!-- 同alatka pom.xml project.version -->
         <!-- 同alatka pom.xml project.parent.version -->
         <spring-boot-version>2.7.14</spring-boot-version>
         <alatka-gateway-version>0.1.0-SNAPSHOT</alatka-gateway-version>
