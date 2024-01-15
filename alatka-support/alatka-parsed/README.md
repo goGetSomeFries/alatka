@@ -281,7 +281,7 @@ TODO
 ### 1.maven引入
 
 可以直接引入最新版本`alatka-parsed`包，YAML/注解/数据库三种方式需单独引入三方依赖包，并指定其版本；
-或者引入`alatka-dependencies.pom`，则无需其他包版本配置。
+或者引入`alatka-dependencies.pom`，则无需其他依赖包版本配置。
 
 #### 1.1.直接引入
 
@@ -351,8 +351,9 @@ TODO
 
 #### 2.1.YAML配置
 
-##### 2.1.1.固定格式YAML配置
+##### 2.1.1.固定格式
 
+YAML文件内容
 ```yaml
 alatka.parsed:
   remark: 信用卡账单明细查询
@@ -416,8 +417,7 @@ alatka.parsed:
         - { "domainNo": 18, "name": "facePayFlag", "length": 1, "remark": "人脸支付标志", "clazz": "java.lang.Integer" }
 ```
 
-##### 2.1.2.固定格式YAML命名
-
+YAML文件命名
 ```text
 0802.3006.fixed.yml
 ```
@@ -429,8 +429,9 @@ alatka.parsed:
 
 **注：建议依据以上规则命名YAML文件，方便维护管理，但不强制要求（.fixed.yml后缀除外）。**
 
-##### 2.1.3.8583 YAML配置
+##### 2.1.2.8583
 
+YAML文件内容
 ```yaml
 
 alatka.parsed:
@@ -607,7 +608,7 @@ alatka.parsed:
         - { "domainNo": 5, "name": "fwdInstIdCode", "fixed": true, "length": 11, "remark": "发送机构标识码", "clazz": "java.lang.String", "fieldType": "NUMBER" }
 ```
 
-##### 2.1.4.8583 YAML命名
+YAML文件命名
 
 ```text
 cups.test.ios.yml
@@ -620,13 +621,13 @@ cups.test.ios.yml
 
 **注：建议依据以上规则命名YAML文件，方便维护管理，但不强制要求（.iso.yml后缀除外）。**
 
-##### 2.1.5.YAML属性注释
+##### 2.1.3.YAML属性注释
   
 | 属性 |  备注 | 是否必填 | 默认值 |
 | ---- | ---- | ------ | ------ |
-| alatka.parsed |根节点| / | / |
-| alatka.parsed.remark | 接口备注 | Y | / |
-| alatka.parsed.charset |报文字符集|N|GB18030|
+|alatka.parsed|根节点|/|/|
+|alatka.parsed.remark|接口备注|Y|/|
+|alatka.parsed.charset|报文字符集|N|GB18030|
 |alatka.parsed.type|报文类型，取值为fixed/iso|Y|/|
 |alatka.parsed.group|报文分组，指代机构代码|Y|/|
 |alatka.parsed.code|报文标识代码|Y|/|
@@ -646,15 +647,23 @@ cups.test.ios.yml
 |alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].length|定长域中指数据字节长度，变长域指长度值字节长度，分页域指单页数据字节长度|Y|/|
 |alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].maxLength|变长域最大字节长度（8583）|N|/|
 |alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].remark|报文域备注|Y|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].status|状态|N|1|
 |alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].clazz|报文域数据类型|Y|/|
 |alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].pattern|报文域数据格式，日期类型域使用|N|/|
 |alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].existSubdomain|是否存在子域名|N|false|
 |alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].subdomainType|子域类型（UV ULV TLV LIST DEFAULT...）|N|/|
 |alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].parseType|解析方式，默认ASCII（ASCII BCD BINARY...）|N|ASCII|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].pageSizeName|分页域页数|N|/|
+
+##### 2.1.4.YAML文件命名规则
+
+**[alatka.parsed.group].[alatka.parsed.code].[alatka.parsed.type].yml**
+
+**注：建议依据以上规则命名YAML文件，方便维护管理，但不强制要求（.[alatka.parsed.type].yml后缀除外）。**
 
 #### 2.2.注解配置
 
-##### 2.2.1.固定格式注解配置
+##### 2.2.1.固定格式
 
 ```java
 
@@ -731,7 +740,7 @@ public class FixedHeader {
 }
 ```
 
-##### 2.2.2.8583注解配置
+##### 2.2.2.8583
 
 ```java
 
@@ -836,13 +845,40 @@ public interface F56 {
 }
 ```
 
+##### 2.2.3.注解属性注释
+
+|注解|属性|YAML属性映射|
+|----|---|-----------|
+|@MessageMeta|type|alatka.parsed.type|
+|@MessageMeta|group|alatka.parsed.group|
+|@MessageMeta|code|alatka.parsed.code|
+|@MessageMeta|kind|alatka.parsed.message|
+|@MessageMeta|domain|alatka.parsed.message.subPayload.F[N]|
+|@MessageMeta|usage|alatka.parsed.message.subPayload.F[N]@[U]|
+|@MessageMeta|domainType|alatka.parsed.message.subPayload.F[N]$[TLV/TV]|
+|@MessageMeta|remark|alatka.parsed.remark|
+|@MessageMeta|charset|alatka.parsed.charset|
+|@FixedFieldMeta/@IsoFieldMeta|domainNo|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].domainNo|
+|@FixedFieldMeta/@IsoFieldMeta|pattern|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].pattern|
+|@FixedFieldMeta/@IsoFieldMeta|fixed|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].fixed|
+|@FixedFieldMeta/@IsoFieldMeta|length|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].length|
+|@FixedFieldMeta/@IsoFieldMeta|maxLength|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].maxLength|
+|@FixedFieldMeta/@IsoFieldMeta|existSubdomain|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].existSubdomain|
+|@FixedFieldMeta/@IsoFieldMeta|subdomainType|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].subdomainType|
+|@FixedFieldMeta/@IsoFieldMeta|parseType|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].parseType|
+|@FixedFieldMeta/@IsoFieldMeta|pageSizeName|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].pageSizeName|
+|@FixedFieldMeta/@IsoFieldMeta|remark|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].remark|
+|@FixedFieldMeta/@IsoFieldMeta|status|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].status|
+
 #### 2.3.数据库配置
 TODO
 
 ### 3.报文配置解析
 
-|    |  8583 | 固定格式 |
-|----|-----| ------|
+报文配置解析类
+
+|    | 8583 | 固定格式 |
+|----|------| ------ |
 |YAML|IsoYamlMessageDefinitionBuilder|FixedYamlMessageDefinitionBuilder|
 |注解|IsoAnnotationMessageDefinitionBuilder|FixedAnnotationMessageDefinitionBuilder|
 |数据库|IsoDatabaseMessageDefinitionBuilder|FixedDatabaseMessageDefinitionBuilder|
