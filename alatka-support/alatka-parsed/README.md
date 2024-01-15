@@ -280,6 +280,9 @@ TODO
 
 ### 1.maven引入
 
+可以直接引入最新版本`alatka-parsed`包，YAML/注解/数据库三种方式需单独引入三方依赖包，并指定其版本；
+或者引入`alatka-dependencies.pom`，则无需其他包版本配置。
+
 #### 1.1.直接引入
 
 ```xml
@@ -344,7 +347,7 @@ TODO
 
 ### 2.报文格式定义
 
-报文格式定义从**报文类型**和**配置方式**两个维度描述，**报文类型**包括8583和固定格式；**配置方式**包括YAML、注解和数据库；
+报文格式定义以**报文类型**和**配置方式**两个维度描述，**报文类型**包括8583和固定格式；**配置方式**包括YAML、注解和数据库；
 
 #### 2.1.YAML配置
 
@@ -618,34 +621,36 @@ cups.test.ios.yml
 **注：建议依据以上规则命名YAML文件，方便维护管理，但不强制要求（.iso.yml后缀除外）。**
 
 ##### 2.1.5.YAML属性注释
-
-- `alatka.parsed`：根节点
-- `alatka.parsed.remark`：接口备注
-- `alatka.parsed.charset`：报文字符集，默认GB18030
-- `alatka.parsed.type`：报文类型，取值为fixed/iso
-- `alatka.parsed.group`：报文分组，指代机构代码
-- `alatka.parsed.code`：报文标识代码
-- `alatka.parsed.message`：报文域相关信息
-- `alatka.parsed.message.header`：报文域头
-- `alatka.parsed.message.payload`：报文域（8583）
-- `alatka.parsed.message.request`：报文请求域（固定格式）
-- `alatka.parsed.message.response`：报文应答域（固定格式）
-- `alatka.parsed.message.subPayload`：报文子域
-- `alatka.parsed.message.[request/response/payload/subPayload].domainNo`：报文域号
-- `alatka.parsed.message.[request/response/payload/subPayload].name`：报文域名称，同一报文内部唯一
-- `alatka.parsed.message.[request/response/payload/subPayload].fixed`：报文域是否定长，固定格式默认为true，8583无默认值
-- `alatka.parsed.message.[request/response/payload/subPayload].length`：定长域中指数据字节长度，变长域指长度值字节长度，分页域指单页数据字节长度
-- `alatka.parsed.message.[request/response/payload/subPayload].maxLength`：变长域最大字节长度（8583）
-- `alatka.parsed.message.[request/response/payload/subPayload].remark`：报文域备注
-- `alatka.parsed.message.[request/response/payload/subPayload].clazz`：报文域数据类型
-- `alatka.parsed.message.[request/response/payload/subPayload].pattern`：报文域数据格式，日期类型域使用
-- `alatka.parsed.message.[request/response/payload/subPayload].existSubdomain`：是否存在子域名
-- `alatka.parsed.message.[request/response/payload/subPayload].subdomainType`：子域类型（UV ULV TLV LIST DEFAULT...）
-- `alatka.parsed.message.[request/response/payload/subPayload].parseType`：解析方式，默认ASCII（ASCII BCD BINARY...）
-- `alatka.parsed.message.subPayload.F[N]`：N子域
-- `alatka.parsed.message.subPayload.F[N]@[U]`：N子域usage
-- `alatka.parsed.message.subPayload.F[N]$[TLV/TV]`：N子域TLV/TV
-- `alatka.parsed.message.subPayload.F[M]_F[N]`：嵌套子域
+  
+| 属性 |  备注 | 是否必填 | 默认值 |
+| ---- | ---- | ------ | ------ |
+| alatka.parsed |根节点| / | / |
+| alatka.parsed.remark | 接口备注 | Y | / |
+| alatka.parsed.charset |报文字符集|N|GB18030|
+|alatka.parsed.type|报文类型，取值为fixed/iso|Y|/|
+|alatka.parsed.group|报文分组，指代机构代码|Y|/|
+|alatka.parsed.code|报文标识代码|Y|/|
+|alatka.parsed.message|报文域相关信息|/|/|
+|alatka.parsed.message.header|报文域头|/|/|
+|alatka.parsed.message.payload|报文域（8583）|/|/|
+|alatka.parsed.message.request|报文请求域（固定格式）|/|/|
+|alatka.parsed.message.response|报文应答域（固定格式）|/|/|
+|alatka.parsed.message.subPayload|报文子域|/|/|
+|alatka.parsed.message.subPayload.F[N]|N子域|/|/|
+|alatka.parsed.message.subPayload.F[N]@[U]|N子域usage|/|/|
+|alatka.parsed.message.subPayload.F[N]$[TLV/TV]|N子域TLV/TV|/|/|
+|alatka.parsed.message.subPayload.F[M]_F[N]|嵌套子域|/|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].domainNo|报文域号|Y|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].name|报文域名称，同一报文内部唯一|Y|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].fixed|报文域是否定长|Y|固定格式默认为true，8583无默认值|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].length|定长域中指数据字节长度，变长域指长度值字节长度，分页域指单页数据字节长度|Y|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].maxLength|变长域最大字节长度（8583）|N|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].remark|报文域备注|Y|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].clazz|报文域数据类型|Y|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].pattern|报文域数据格式，日期类型域使用|N|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].existSubdomain|是否存在子域名|N|false|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].subdomainType|子域类型（UV ULV TLV LIST DEFAULT...）|N|/|
+|alatka.parsed.message.[header/request/response/payload/subPayload.F[N]*].parseType|解析方式，默认ASCII（ASCII BCD BINARY...）|N|ASCII|
 
 #### 2.2.注解配置
 
@@ -830,6 +835,9 @@ public class F56PR implements F56 {
 public interface F56 {
 }
 ```
+
+#### 2.3.数据库配置
+TODO
 
 ### 3.报文配置解析
 
