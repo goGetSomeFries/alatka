@@ -986,7 +986,7 @@ public class Fixed3006Res extends FixedHeader {
 
 ### 3.报文配置内存优化
 
-TODO
+报文配置信息在`MessageDefinitionBuilder#build()`方法执行后全部加载到内存中，在交易接口较多的场景下，内存开销较多；TODO
 
 ### 子域配置
 TODO
@@ -1013,7 +1013,6 @@ TODO
 - header处理
 - 类/方法范围
 - bitmap 长度确定
-- pom 优化
 - 单元测试
 - 字段域
     - 金额字段类型
