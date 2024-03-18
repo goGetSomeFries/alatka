@@ -24,7 +24,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
 
     @Override
     public void build() {
-        this.logger.debug("报文配置加载开始执行...");
+        this.logger.debug("报文配置{}加载开始执行...", this.getClass().getSimpleName());
         MessageDefinitionContext context = MessageDefinitionContext.getInstance();
 
         List<MessageDefinition> messageDefinitions = new ArrayList<>();
@@ -59,7 +59,7 @@ public abstract class AbstractMessageDefinitionBuilder<T> implements MessageDefi
                 .forEach(definition ->
                         context.fieldDefinitions(definition,
                                 buildFieldDefinitions(definition, mapping.get(definition), fieldDefinitionsTemplate)));
-        this.logger.debug("报文配置加载执行完成");
+        this.logger.debug("报文配置{}加载执行完成", this.getClass().getSimpleName());
     }
 
     @Override
