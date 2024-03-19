@@ -4,9 +4,11 @@ import com.alatka.support.parsed.context.FieldDefinition;
 import com.alatka.support.parsed.context.MessageDefinition;
 import com.alatka.support.parsed.context.MessageDefinitionContext;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * 消息报文容器
@@ -67,10 +69,12 @@ public class MessageHolder {
 
     @Override
     public String toString() {
-        return "MessageHolder{" +
-                "messageDefinition=" + messageDefinition +
-                ", valueMap=" + valueMap +
-                '}';
+        return "MessageHolder { " +
+                "messageDefinition: " + messageDefinition +
+                ", valueMap: " + valueMap.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey(Comparator.comparingInt(FieldDefinition::getIndex)))
+                .map(Map.Entry::toString)
+                .collect(Collectors.joining(",")) + " }";
     }
 
     @Override

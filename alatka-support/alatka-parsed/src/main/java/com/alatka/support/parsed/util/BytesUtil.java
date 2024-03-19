@@ -35,6 +35,10 @@ public class BytesUtil {
         return bytes;
     }
 
+    public static byte[] hexToBytes(String hexStr) {
+        return new BigInteger(hexStr, 16).toByteArray();
+    }
+
     public static byte[] toBytes(int i) {
         String s = Integer.toBinaryString(i);
         return toBytes(s);

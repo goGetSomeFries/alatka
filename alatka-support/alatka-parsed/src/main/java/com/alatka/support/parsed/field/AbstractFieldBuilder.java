@@ -95,21 +95,25 @@ public abstract class AbstractFieldBuilder<T> implements FieldBuilder {
         if (value == null && returnIfNull()) {
             return bytes;
         }
-        switch (fieldDefinition.getParseType()) {
-            case ASCII:
-                bytes = this.fromObjectToAscii(value, fieldDefinition);
-                break;
-            case BINARY:
-                bytes = this.fromObjectToBinary(value, fieldDefinition);
-                break;
-            case BCD:
-                bytes = this.fromObjectToBcd(value, fieldDefinition);
-                break;
-            case NONE:
-                bytes = this.fromObjectToNone(value, fieldDefinition);
-                break;
-            default:
-                throwException(fieldDefinition);
+        try {
+            switch (fieldDefinition.getParseType()) {
+                case ASCII:
+                    bytes = this.fromObjectToAscii(value, fieldDefinition);
+                    break;
+                case BINARY:
+                    bytes = this.fromObjectToBinary(value, fieldDefinition);
+                    break;
+                case BCD:
+                    bytes = this.fromObjectToBcd(value, fieldDefinition);
+                    break;
+                case NONE:
+                    bytes = this.fromObjectToNone(value, fieldDefinition);
+                    break;
+                default:
+                    throwException(fieldDefinition);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(fieldDefinition + "解析报错" , e);
         }
         return bytes;
     }
@@ -126,21 +130,25 @@ public abstract class AbstractFieldBuilder<T> implements FieldBuilder {
             return null;
         }
         T instance = null;
-        switch (fieldDefinition.getParseType()) {
-            case ASCII:
-                instance = this.toObjectWithAscii(bytes, fieldDefinition);
-                break;
-            case BINARY:
-                instance = this.toObjectWithBinary(bytes, fieldDefinition);
-                break;
-            case BCD:
-                instance = this.toObjectWithBcd(bytes, fieldDefinition);
-                break;
-            case NONE:
-                instance = this.toObjectWithNone(bytes, fieldDefinition);
-                break;
-            default:
-                throwException(fieldDefinition);
+        try {
+            switch (fieldDefinition.getParseType()) {
+                case ASCII:
+                    instance = this.toObjectWithAscii(bytes, fieldDefinition);
+                    break;
+                case BINARY:
+                    instance = this.toObjectWithBinary(bytes, fieldDefinition);
+                    break;
+                case BCD:
+                    instance = this.toObjectWithBcd(bytes, fieldDefinition);
+                    break;
+                case NONE:
+                    instance = this.toObjectWithNone(bytes, fieldDefinition);
+                    break;
+                default:
+                    throwException(fieldDefinition);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(fieldDefinition + "解析报错" , e);
         }
         return instance;
     }
