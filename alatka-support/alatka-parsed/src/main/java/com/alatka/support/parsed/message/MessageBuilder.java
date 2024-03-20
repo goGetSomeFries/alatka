@@ -64,8 +64,11 @@ public abstract class MessageBuilder {
                 .map(wrapper -> (byte[]) wrapper.value)
                 .reduce(new byte[0], BytesUtil::concat);
     }
-
     public <T> T unpack(byte[] bytes) {
+        return this.unpack(bytes, true);
+    }
+
+    public <T> T unpack(byte[] bytes, boolean outOfBounds) {
         Object instance = definition.getHolder() == MessageHolder.class ?
                 MessageHolder.newInstance(definition.identity()) :
                 ClassUtil.newInstance(definition.getHolder());
@@ -76,7 +79,10 @@ public abstract class MessageBuilder {
                 .filter(this::filter)
                 .map(fieldDefinition -> {
                     FieldBuilder fieldBuilder = FieldBuilderFactory.getInstance(instance, definition, fieldDefinition);
-                    Object value = fieldBuilder.deserialize(bytes, fieldDefinition, instance, counter);
+                    if (outOfBounds && counter.get() >= bytes.length) {
+                       throw new RuntimeException("字节长度超出范围");
+                    }
+                    Object value = !outOfBounds && counter.get() >= bytes.length ? null : fieldBuilder.deserialize(bytes, fieldDefinition, instance, counter);
                     return new Wrapper(value, fieldDefinition);
                 })
                 .forEach(wrapper -> this.postProcess(wrapper.fieldDefinition, instance, wrapper.value));

@@ -37,4 +37,14 @@ public abstract class SubdomainFieldBuilder<T> extends AbstractFieldBuilder<T> {
     public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
         return definition.getExistSubdomain();
     }
+
+    protected void validate(FieldDefinition fieldDefinition, String usageId) {
+        Map<String, MessageDefinition> map = fieldDefinition.getMessageDefinitionMap();
+        if (map.isEmpty()) {
+            throw new RuntimeException(fieldDefinition + "未配置子域");
+        }
+        if (!map.containsKey(usageId)) {
+            throw new RuntimeException(fieldDefinition + "未配置子域usage: " + usageId);
+        }
+    }
 }

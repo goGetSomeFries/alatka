@@ -47,6 +47,8 @@ public class UVSubdomainFieldBuilder extends SubdomainFieldBuilder<UsageSubdomai
         if (USAGE_COMBINE_KEY.equals(usageId)) {
             return fieldBuilder.unpack(usageValueBytes, fieldDefinition, usageMap);
         } else {
+            super.validate(fieldDefinition, usageId);
+
             MessageDefinition definition = usageMap.get(usageId);
             Object value = MessageBuilder.init(definition).unpack(usageValueBytes);
             UsageSubdomain<Object> usageSubdomain = new UsageSubdomain<>();

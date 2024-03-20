@@ -83,16 +83,8 @@ public abstract class YamlMessageDefinitionBuilder extends AbstractMessageDefini
             if (fieldDefinition.getClazz() == null) {
                 fieldDefinition.setOriginClass(MessageHolder.class);
             }
-            MessageDefinition condition = definition.copy();
-            condition.setKind(MessageDefinition.Kind.subPayload);
-            String domain = definition.getKind() == MessageDefinition.Kind.subPayload ?
-                    definition.getDomain()
-                            .concat(definition.getUsage().isEmpty() ? "" : "@".concat(definition.getUsage()))
-                            .concat("_F").concat(fieldDefinition.getDomainNo().toString()) :
-                    "F".concat(fieldDefinition.getDomainNo().toString());
-            condition.setDomain(domain);
-            condition.setUsage("");
-            List<MessageDefinition> list = MessageDefinitionContext.getInstance().messageDefinitionByFuzzy(condition);
+            List<MessageDefinition> list = MessageDefinitionContext.getInstance()
+                    .childrenMessageDefinitions(definition, fieldDefinition);
             Map<String, MessageDefinition> messageDefinitionMap =
                     list.stream().collect(Collectors.toMap(d ->
                             d.getUsage().isEmpty() ? FieldDefinition.SUBFIELD_KEY_DEFAULT : d.getUsage(), Function.identity()));

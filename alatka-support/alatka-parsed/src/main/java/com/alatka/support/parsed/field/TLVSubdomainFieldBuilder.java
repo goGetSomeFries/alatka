@@ -25,6 +25,8 @@ public class TLVSubdomainFieldBuilder extends SubdomainFieldBuilder<Object> {
     @Override
     protected Object unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
         MessageDefinition definition = usageMap.get(FieldDefinition.SUBFIELD_KEY_DEFAULT);
+
+        super.validate(fieldDefinition, FieldDefinition.SUBFIELD_KEY_DEFAULT);
         return MessageBuilder.init(definition).unpack(bytes);
     }
 

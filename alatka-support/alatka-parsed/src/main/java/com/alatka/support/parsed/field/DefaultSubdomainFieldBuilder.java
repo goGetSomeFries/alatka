@@ -23,8 +23,9 @@ public class DefaultSubdomainFieldBuilder<T> extends SubdomainFieldBuilder<T> {
 
     @Override
     protected T unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
+        super.validate(fieldDefinition, FieldDefinition.SUBFIELD_KEY_DEFAULT);
         MessageDefinition definition = usageMap.get(FieldDefinition.SUBFIELD_KEY_DEFAULT);
-        return MessageBuilder.init(definition).unpack(bytes);
+        return MessageBuilder.init(definition).unpack(bytes, fieldDefinition.getFixed().equals(Boolean.TRUE));
     }
 
     @Override

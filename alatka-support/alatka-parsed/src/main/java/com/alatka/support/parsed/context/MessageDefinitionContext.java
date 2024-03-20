@@ -54,14 +54,24 @@ public class MessageDefinitionContext {
         return this.messageDefinitionMap.get(key);
     }
 
-    public List<MessageDefinition> messageDefinitionByFuzzy(MessageDefinition condition) {
-        return this.messageDefinitionByFuzzy(condition.identity());
-    }
+    public List<MessageDefinition> childrenMessageDefinitions(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
+        MessageDefinition condition = messageDefinition.copy();
+        condition.setKind(MessageDefinition.Kind.subPayload);
+        String domain = messageDefinition.getKind() == MessageDefinition.Kind.subPayload ?
+                messageDefinition.getDomain()
+                        .concat(messageDefinition.getUsage().isEmpty() ? "" : "@".concat(messageDefinition.getUsage()))
+                        .concat("_F").concat(fieldDefinition.getDomainNo().toString()) :
+                "F".concat(fieldDefinition.getDomainNo().toString());
+        condition.setDomain(domain);
+        condition.setUsage("");
 
-    public List<MessageDefinition> messageDefinitionByFuzzy(String condition) {
         return this.messageDefinitionMap.entrySet().stream()
-                .filter(entry -> entry.getKey().startsWith(condition))
                 .map(Map.Entry::getValue)
+                .filter(md -> md.getType() == condition.getType()
+                        && md.getGroup().equals(condition.getGroup())
+                        && md.getCode().equals(condition.getCode())
+                        && md.getKind() == condition.getKind()
+                        && md.getDomain().equals(condition.getDomain()))
                 .collect(Collectors.toList());
     }
 

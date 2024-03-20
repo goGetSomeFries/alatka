@@ -44,6 +44,9 @@ public class ULVSubdomainFieldBuilder extends SubdomainFieldBuilder<UsageSubdoma
             byte[] usageValueBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(Integer.parseInt(new String(usageLenBytes))));
 
             String usageId = new String(usageIdBytes);
+
+            super.validate(fieldDefinition, usageId);
+
             MessageDefinition definition = usageMap.get(usageId);
             Object value = MessageBuilder.init(definition).unpack(usageValueBytes);
             usageSubdomain.put(usageId, value);
