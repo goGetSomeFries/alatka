@@ -48,7 +48,7 @@ public class IsoCupsPayload {
     private LocalTime timeLocalTrans;
     @IsoFieldMeta(domainNo = 13, fixed = true, length = 4, remark = "受卡方所在地日期", pattern = "MMdd")
     private MonthDay dateLocalTrans;
-    @IsoFieldMeta(domainNo = 48, fixed = false, length = 3, maxLength = 512, remark = "附加数据——私有", existSubdomain = true, subdomainType = MessageDefinition.DomainType.UV)
+    @IsoFieldMeta(domainNo = 48, fixed = false, length = 3, maxLength = 512, remark = "附加数据——私有", existSubdomain = true, subdomainType = MessageDefinition.DomainType.UVAS)
     private UsageSubdomain<F48> addtnlDataPrivate;
     @IsoFieldMeta(domainNo = 53, fixed = true, length = 16, remark = "安全控制信息", existSubdomain = true, subdomainType = MessageDefinition.DomainType.DEFAULT)
     private F53 secRelatdCtrlInfo;

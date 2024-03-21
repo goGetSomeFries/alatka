@@ -96,7 +96,7 @@ public class MessageDefinition implements Comparable<MessageDefinition> {
     }
 
     public enum DomainType {
-        TLV, TV, ULV, UV, LIST, DEFAULT, NONE
+        TLV, TV, ULV, UV, UVAS, LIST, DEFAULT, NONE
     }
 
     public Type getType() {

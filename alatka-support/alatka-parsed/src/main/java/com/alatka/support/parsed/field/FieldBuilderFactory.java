@@ -23,6 +23,7 @@ public class FieldBuilderFactory {
         init(new DefaultSubdomainFieldBuilder<>());
         init(new ULVSubdomainFieldBuilder());
         init(new UVSubdomainFieldBuilder());
+        init(new UVASSubdomainFieldBuilder());
         init(new TLVSubdomainFieldBuilder());
         // collection
         init(new ListFieldBuilder());

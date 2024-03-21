@@ -4,6 +4,7 @@ import com.alatka.support.parsed.annotation.MessageMeta;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * @author ybliu
@@ -33,5 +34,22 @@ public class UsageSubdomain<T> {
     @Override
     public String toString() {
         return holder + "";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof UsageSubdomain)) {
+            return false;
+        }
+        UsageSubdomain<?> that = (UsageSubdomain<?>) o;
+        return Objects.equals(holder, that.holder);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(holder);
     }
 }

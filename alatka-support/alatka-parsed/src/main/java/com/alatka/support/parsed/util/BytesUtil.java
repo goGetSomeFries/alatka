@@ -39,6 +39,11 @@ public class BytesUtil {
         return new BigInteger(hexStr, 16).toByteArray();
     }
 
+    public static String bytesToHex(byte[] bytes) {
+        String str = new BigInteger(bytes).toString(16);
+        return str.toUpperCase();
+    }
+
     public static byte[] toBytes(int i) {
         String s = Integer.toBinaryString(i);
         return toBytes(s);

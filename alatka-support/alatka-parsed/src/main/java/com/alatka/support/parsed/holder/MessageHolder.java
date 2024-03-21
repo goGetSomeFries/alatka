@@ -84,8 +84,8 @@ public class MessageHolder {
             return false;
         }
         MessageHolder that = (MessageHolder) o;
-        return Objects.equals(valueMap, that.valueMap) &&
-                Objects.equals(messageDefinition, that.messageDefinition);
+        return Objects.equals(messageDefinition, that.messageDefinition)
+                && Objects.equals(valueMap, that.valueMap);
     }
 
     @Override
