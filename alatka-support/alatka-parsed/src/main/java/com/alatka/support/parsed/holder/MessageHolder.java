@@ -69,11 +69,10 @@ public class MessageHolder {
 
     @Override
     public String toString() {
-        return messageDefinition + "\n\t" +
-                valueMap.entrySet().stream()
-                        .sorted(Map.Entry.comparingByKey(Comparator.comparingInt(FieldDefinition::getIndex)))
-                        .map(Map.Entry::toString)
-                        .collect(Collectors.joining("\n\t"));
+        return messageDefinition + valueMap.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey(Comparator.comparingInt(FieldDefinition::getIndex)))
+                .map(Map.Entry::toString)
+                .collect(Collectors.joining("\n\t", "\n\t", ""));
     }
 
     @Override

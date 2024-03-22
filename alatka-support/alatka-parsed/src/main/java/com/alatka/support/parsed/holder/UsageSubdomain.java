@@ -33,7 +33,7 @@ public class UsageSubdomain<T> {
 
     @Override
     public String toString() {
-        return holder + "";
+        return holder.toString();
     }
 
     @Override
