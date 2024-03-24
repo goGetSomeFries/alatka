@@ -17,7 +17,6 @@
 
     <modules>
         <module>alatka-tool</module>
-        <module>alatka-parsed</module>
     </modules>
 
     <properties>

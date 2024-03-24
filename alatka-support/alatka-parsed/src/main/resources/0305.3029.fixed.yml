@@ -1,7 +1,0 @@
-alatka.parsed:
-  holder: com.alatka.support.parsed.holder.MessageHolder
-  charset: GBK
-  remark:
-  payload:
-  page:
-    - { }

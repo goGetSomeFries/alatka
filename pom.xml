@@ -18,8 +18,8 @@
     <modules>
         <module>alatka-gateway</module>
         <module>alatka-support</module>
+        <module>alatka-messages</module>
         <module>alatka-dependencies</module>
-        <module>alatka-gateway-core</module>
     </modules>
 
     <properties>

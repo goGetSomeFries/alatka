@@ -1,5 +1,6 @@
 package com.alatka.framework.temp.endpoint;
 
+import com.alibaba.druid.filter.config.ConfigTools;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.annotation.Transformer;
@@ -18,6 +19,9 @@ import java.util.Map;
 
 @Configuration
 public class TcpEndpoint {
+    public static void main(String[] args) throws Exception {
+        ConfigTools.main(new String[]{"efinoM_321"});
+    }
 
     @Bean
     public TcpInboundGateway tcpInboundGateway() throws Exception {
