@@ -29,6 +29,9 @@ public abstract class LVDomainParsed extends AbstractDomainParsed {
 
     @Override
     public byte[] pack(byte[] bytes, FieldDefinition fieldDefinition) {
+        if (this.isBCD(fieldDefinition)) {
+            return bytes;
+        }
         byte[] lengthBytes = this.intToBytes(bytes.length, fieldDefinition);
         return BytesUtil.concat(lengthBytes, bytes);
     }
@@ -38,11 +41,17 @@ public abstract class LVDomainParsed extends AbstractDomainParsed {
         Integer length = fieldDefinition.getLength();
         byte[] lengthBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
         byte[] valueBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(this.bytesToInt(lengthBytes, fieldDefinition)));
+
         if (valueBytes.length > ((IsoFieldDefinition) fieldDefinition).getMaxLength()) {
             throw new RuntimeException("fieldDefinition: " + fieldDefinition
                     + " max length: " + ((IsoFieldDefinition) fieldDefinition).getMaxLength() + ", actually length: " + valueBytes.length);
         }
-        return valueBytes;
+        return isBCD(fieldDefinition) ? BytesUtil.concat(lengthBytes, valueBytes) : valueBytes;
+    }
+
+    private boolean isBCD(FieldDefinition fieldDefinition) {
+        return fieldDefinition.getParseType() == FieldDefinition.ParseType.BCD
+                && fieldDefinition.getClazz() == String.class;
     }
 
     protected abstract byte[] intToBytes(int length, FieldDefinition fieldDefinition);
