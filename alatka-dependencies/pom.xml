@@ -7,7 +7,7 @@
     <groupId>com.alatka</groupId>
     <artifactId>alatka-dependencies</artifactId>
     <packaging>pom</packaging>
-    <version>0.1.0</version>
+    <version>0.1.0-SNAPSHOT</version>
 
     <properties>
         <!-- 同alatka pom.xml project.parent.version -->
