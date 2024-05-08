@@ -13,17 +13,19 @@
     <groupId>com.alatka</groupId>
     <artifactId>alatka</artifactId>
     <packaging>pom</packaging>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 
     <modules>
+<!--
         <module>alatka-gateway</module>
         <module>alatka-support</module>
+-->
         <module>alatka-messages</module>
         <module>alatka-dependencies</module>
     </modules>
 
     <properties>
-        <alatka-version>0.1.0</alatka-version>
+        <alatka-version>0.1.1</alatka-version>
         <flattern-version>1.5.0</flattern-version>
     </properties>
 
