@@ -7,13 +7,13 @@
     <groupId>com.alatka</groupId>
     <artifactId>alatka-dependencies</artifactId>
     <packaging>pom</packaging>
-    <version>0.2.2</version>
+    <version>0.2.3</version>
 
     <properties>
         <!-- 同alatka pom.xml project.parent.version -->
         <spring-boot-version>2.7.14</spring-boot-version>
         <alatka-gateway-version>0.1.0-SNAPSHOT</alatka-gateway-version>
-        <alatka-messages-version>0.2.2</alatka-messages-version>
+        <alatka-messages-version>0.2.3</alatka-messages-version>
         <alatka-support-version>0.1.0-SNAPSHOT</alatka-support-version>
         <reflections-version>0.10.2</reflections-version>
     </properties>
