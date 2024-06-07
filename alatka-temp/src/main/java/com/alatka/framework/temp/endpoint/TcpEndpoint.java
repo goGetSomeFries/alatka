@@ -19,9 +19,6 @@ import java.util.Map;
 
 @Configuration
 public class TcpEndpoint {
-    public static void main(String[] args) throws Exception {
-        ConfigTools.main(new String[]{"efinoM_321"});
-    }
 
     @Bean
     public TcpInboundGateway tcpInboundGateway() throws Exception {

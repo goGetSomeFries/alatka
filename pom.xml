@@ -22,6 +22,7 @@
 -->
         <module>alatka-messages</module>
         <module>alatka-dependencies</module>
+        <module>alatka-test</module>
     </modules>
 
     <properties>
