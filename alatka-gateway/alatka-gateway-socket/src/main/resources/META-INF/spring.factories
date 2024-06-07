@@ -1,4 +1,0 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-com.alatka.gateway.config.socket.BeanDefinitionRegisterConfig,\
-com.alatka.gateway.config.socket.SerializerConfig,\
-com.alatka.gateway.config.socket.TcpMessageMapperConfig
