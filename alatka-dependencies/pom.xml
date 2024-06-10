@@ -12,10 +12,9 @@
     <properties>
         <!-- 同alatka pom.xml project.parent.version -->
         <spring-boot-version>2.7.14</spring-boot-version>
-        <alatka-gateway-version>0.1.0-SNAPSHOT</alatka-gateway-version>
-        <alatka-messages-version>1.0.0</alatka-messages-version>
-        <alatka-support-version>0.1.0-SNAPSHOT</alatka-support-version>
         <reflections-version>0.10.2</reflections-version>
+        <alatka-connection-version>0.1.0-SNAPSHOT</alatka-connection-version>
+        <alatka-messages-version>1.0.0</alatka-messages-version>
     </properties>
 
     <dependencyManagement>
@@ -33,53 +32,42 @@
                 <version>${reflections-version}</version>
             </dependency>
 
-            <!-- gateway -->
+            <!-- connection -->
             <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-spring-boot-starter</artifactId>
-                <version>${alatka-gateway-version}</version>
+                <groupId>com.alatka.connection</groupId>
+                <artifactId>alatka-connection-core</artifactId>
+                <version>${alatka-connection-version}</version>
             </dependency>
             <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-http</artifactId>
-                <version>${alatka-gateway-version}</version>
+                <groupId>com.alatka.connection</groupId>
+                <artifactId>alatka-connection-socket</artifactId>
+                <version>${alatka-connection-version}</version>
             </dependency>
             <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-socket</artifactId>
-                <version>${alatka-gateway-version}</version>
+                <groupId>com.alatka.connection</groupId>
+                <artifactId>alatka-connection-http</artifactId>
+                <version>${alatka-connection-version}</version>
             </dependency>
             <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-rabbitmq</artifactId>
-                <version>${alatka-gateway-version}</version>
+                <groupId>com.alatka.connection</groupId>
+                <artifactId>alatka-connection-rabbitmq</artifactId>
+                <version>${alatka-connection-version}</version>
             </dependency>
             <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-kafka</artifactId>
-                <version>${alatka-gateway-version}</version>
+                <groupId>com.alatka.connection</groupId>
+                <artifactId>alatka-connection-websocket</artifactId>
+                <version>${alatka-connection-version}</version>
             </dependency>
             <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-webservice</artifactId>
-                <version>${alatka-gateway-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.gateway</groupId>
-                <artifactId>alatka-gateway-websocket</artifactId>
-                <version>${alatka-gateway-version}</version>
+                <groupId>com.alatka.connection</groupId>
+                <artifactId>alatka-connection-spring-boot-starter</artifactId>
+                <version>${alatka-connection-version}</version>
             </dependency>
             <!-- messages -->
             <dependency>
                 <groupId>com.alatka</groupId>
                 <artifactId>alatka-messages</artifactId>
                 <version>${alatka-messages-version}</version>
-            </dependency>
-            <!-- support -->
-            <dependency>
-                <groupId>com.alatka.support</groupId>
-                <artifactId>alatka-tool</artifactId>
-                <version>${alatka-support-version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

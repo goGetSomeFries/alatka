@@ -1,0 +1,9 @@
+alatka.gateway:
+  definition:
+    taskSchedulers:
+      - id: 1
+        poolSize: 20
+        threadNamePrefix: test1
+      - id: 2
+        poolSize: 30
+        threadNamePrefix: test2

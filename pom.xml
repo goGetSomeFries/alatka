@@ -16,13 +16,9 @@
     <version>1.0.0</version>
 
     <modules>
-<!--
-        <module>alatka-gateway</module>
-        <module>alatka-support</module>
--->
         <module>alatka-messages</module>
         <module>alatka-dependencies</module>
-        <module>alatka-test</module>
+        <module>alatka-connection</module>
     </modules>
 
     <properties>
