@@ -1,4 +1,4 @@
-alatka.gateway:
+alatka.connection:
   definition:
     taskSchedulers:
       - id: 1
@@ -7,3 +7,17 @@ alatka.gateway:
       - id: 2
         poolSize: 30
         threadNamePrefix: test2
+    pollerMetadatas:
+      - id: defaultPollerMetadata
+        taskExecutor: defaultTaskExecutor
+        maxMessagesPerPoll: 1000
+        trigger: periodic
+        period: 300
+        fixedRate: true
+    taskExecutors:
+      - id: defaultTaskExecutor
+        corePoolSize: 2
+        maxPoolSize: 10
+        queueCapacity: 5
+        keepAliveSeconds: 60
+        threadNamePrefix: alatka-gateway-
