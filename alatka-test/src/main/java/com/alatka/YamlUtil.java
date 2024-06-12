@@ -1,6 +1,6 @@
 package com.alatka;
 
-import com.alatka.connection.core.model.ConnectionModel;
+import com.alatka.connection.config.model.ConnectionModel;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
