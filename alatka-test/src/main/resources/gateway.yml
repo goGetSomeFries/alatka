@@ -1,5 +1,8 @@
 alatka.connection:
   definition:
+    serializers:
+      - id: byteArraySingleTerminatorSerializer
+
     taskSchedulers:
       - id: 1
         poolSize: 20
