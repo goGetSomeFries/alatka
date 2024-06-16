@@ -40,11 +40,6 @@
             </dependency>
             <dependency>
                 <groupId>com.alatka.connection</groupId>
-                <artifactId>alatka-connection-config</artifactId>
-                <version>${alatka-connection-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alatka.connection</groupId>
                 <artifactId>alatka-connection-socket</artifactId>
                 <version>${alatka-connection-version}</version>
             </dependency>
