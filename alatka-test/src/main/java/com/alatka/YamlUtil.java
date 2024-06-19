@@ -1,6 +1,6 @@
 package com.alatka;
 
-import com.alatka.connection.core.model.ConnectionModel;
+import com.alatka.connection.core.model.RootModel;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -27,7 +27,7 @@ public class YamlUtil {
 
     public static void main(String[] args) throws IOException {
         ClassPathResource resource = new ClassPathResource("gateway.yml");
-        ConnectionModel model = getObject(resource.getFile(), "alatka.connection", ConnectionModel.class);
+        RootModel model = getObject(resource.getFile(), "alatka.connection", RootModel.class);
         System.out.println(model);
     }
 }
