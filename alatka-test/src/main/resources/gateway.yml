@@ -1,8 +1,5 @@
 alatka.connection:
   definition:
-    serializers:
-      - id: byteArraySingleTerminatorSerializer
-
     taskSchedulers:
       - id: 1
         poolSize: 20
@@ -14,9 +11,10 @@ alatka.connection:
       - id: defaultPollerMetadata
         taskExecutor: defaultTaskExecutor
         maxMessagesPerPoll: 1000
-        trigger: periodic
-        period: 300
-        fixedRate: true
+        trigger:
+          periodic:
+            period: 300
+            fixedRate: true
     taskExecutors:
       - id: defaultTaskExecutor
         corePoolSize: 2
@@ -24,3 +22,6 @@ alatka.connection:
         queueCapacity: 5
         keepAliveSeconds: 60
         threadNamePrefix: alatka-gateway-
+    serializers:
+      - id: byteArrayLFSerializer
+        type: byteArraySingleTerminatorSerializer
