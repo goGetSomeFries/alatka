@@ -1,4 +1,10 @@
 alatka.connection:
+  route:
+    inbound:
+      tcp:
+    processors:
+    outbound:
+    bypass:
   definition:
     taskSchedulers:
       - id: 1
@@ -12,7 +18,8 @@ alatka.connection:
         taskExecutor: defaultTaskExecutor
         maxMessagesPerPoll: 1000
         trigger:
-          periodic:
+          type: periodic
+          params:
             period: 300
             fixedRate: true
     taskExecutors:
@@ -25,3 +32,5 @@ alatka.connection:
     serializers:
       - id: byteArrayLFSerializer
         type: byteArraySingleTerminatorSerializer
+        params:
+          delimiter: 125

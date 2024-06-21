@@ -1,8 +1,6 @@
 package com.alatka;
 
 import com.alatka.connection.core.model.RootModel;
-import com.alatka.connection.core.module.DefinitionModuleBuilder;
-import com.alatka.connection.core.property.Property;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -10,7 +8,6 @@ import org.springframework.core.io.ClassPathResource;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.List;
 
 public class YamlUtil {
 
@@ -29,7 +26,7 @@ public class YamlUtil {
     }
 
     public static void main(String[] args) throws IOException {
-        ClassPathResource resource = new ClassPathResource("gateway.yml");
+        ClassPathResource resource = new ClassPathResource("connection.yml");
         RootModel model = getObject(resource.getFile(), "alatka.connection", RootModel.class);
         System.out.println(model);
     }
