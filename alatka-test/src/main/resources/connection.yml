@@ -1,7 +1,10 @@
 alatka.connection:
   route:
     inbound:
-      tcp:
+      mock:
+        duplex: true
+        poller: defaultPollerMetadata
+
     processors:
     outbound:
     bypass:
