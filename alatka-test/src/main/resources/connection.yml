@@ -1,21 +1,19 @@
 alatka.connection:
-  route:
-    inbound:
-      mock:
-        duplex: true
-        poller: defaultPollerMetadata
-
-    processors:
-    outbound:
-    bypass:
+  #route:
+  #  inbound:
+  #    mock:
+  #      duplex: true
+  #      poller: defaultPollerMetadata
+  #      className:
+  #      methodName:
+  #  processors:
+  #  outbound:
+  #  bypass:
   definition:
     taskSchedulers:
-      - id: 1
-        poolSize: 20
-        threadNamePrefix: test1
-      - id: 2
-        poolSize: 30
-        threadNamePrefix: test2
+      - id: defaultTaskScheduler
+        poolSize: 3
+        threadNamePrefix: alatka-connection-taskScheduler-
     pollerMetadatas:
       - id: defaultPollerMetadata
         taskExecutor: defaultTaskExecutor
@@ -31,7 +29,7 @@ alatka.connection:
         maxPoolSize: 10
         queueCapacity: 5
         keepAliveSeconds: 60
-        threadNamePrefix: alatka-gateway-
+        threadNamePrefix: alatka-connection-
     serializers:
       - id: byteArrayLFSerializer
         type: byteArraySingleTerminatorSerializer
