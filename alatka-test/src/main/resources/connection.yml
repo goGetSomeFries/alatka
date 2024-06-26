@@ -1,14 +1,14 @@
 alatka.connection:
-  #route:
-  #  inbound:
-  #    mock:
-  #      duplex: true
-  #      poller: defaultPollerMetadata
-  #      className:
-  #      methodName:
-  #  processors:
-  #  outbound:
-  #  bypass:
+  route:
+    inbound:
+      mocker:
+        duplex: true
+        poller: defaultPollerMetadata
+        className: com.alatka.test.MockMessage
+        methodName: test
+    processors:
+    outbound:
+    bypass:
   definition:
     taskSchedulers:
       - id: defaultTaskScheduler
@@ -30,8 +30,8 @@ alatka.connection:
         queueCapacity: 5
         keepAliveSeconds: 60
         threadNamePrefix: alatka-connection-
-   # serializers:
-   #   - id: byteArrayLFSerializer
-   #     type: byteArraySingleTerminatorSerializer
-   #     params:
-   #       delimiter: 125
+    # serializers:
+    #   - id: byteArrayLFSerializer
+    #     type: byteArraySingleTerminatorSerializer
+    #     params:
+    #       delimiter: 125
