@@ -7,6 +7,12 @@ alatka.connection:
         className: com.alatka.test.MockMessage
         methodName: test
     processors:
+      - type: all
+        channel:
+        handler:
+      - type: all
+        channel:
+        handler:
     outbound:
     bypass:
   definition:
