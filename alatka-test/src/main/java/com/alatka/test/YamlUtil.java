@@ -26,10 +26,4 @@ public class YamlUtil {
         }
     }
 
-    public static void main(String[] args) throws IOException {
-        ClassPathResource resource = new ClassPathResource("alatka-connection.yml");
-        RootModel model = getObject(resource.getFile(), "alatka.connection", RootModel.class);
-        new DefinitionModuleBuilder().build(model.getDefinition());
-        System.out.println(model);
-    }
 }
