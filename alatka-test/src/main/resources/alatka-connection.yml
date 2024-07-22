@@ -10,6 +10,7 @@ alatka.connection:
         type: all
         channel:
     outbound:
+      http:
     bypass:
   definition:
     taskSchedulers:
