@@ -2,9 +2,13 @@ alatka.connection:
   route:
     inbound:
       mocker_duplex:
+        enabled: false
         poller: defaultPollerMetadata
         className: com.alatka.test.MockMessage
         methodName: test
+      http:
+        pathPatterns: /test
+        method: GET
     processors:
       - handler:
         type: all
