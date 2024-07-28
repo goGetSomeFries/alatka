@@ -6,9 +6,8 @@ alatka.connection:
         poller: defaultPollerMetadata
         className: com.alatka.test.MockMessage
         methodName: test
-      http:
-        pathPatterns: /test
-        method: GET
+      tcp_simplex:
+
     processors:
       - handler:
         type: all
