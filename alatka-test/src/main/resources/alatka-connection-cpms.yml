@@ -7,13 +7,19 @@ alatka.connection:
         className: com.alatka.test.MockMessage
         methodName: test
       tcp_simplex:
-
+        enabled: false
+      http:
+        pathPatterns:
+          - /test
+        methods:
+          - GET
     processors:
       - handler:
         type: all
         channel:
     outbound:
       http:
+        enabled: false
     bypass:
   definition:
     taskSchedulers:
