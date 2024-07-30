@@ -15,11 +15,14 @@ alatka.connection:
           - GET
     processors:
       - handler:
-        type: all
+          type: passthrough
         channel:
+          type: direct
+        type: all
     outbound:
       http:
-        enabled: false
+        url: http://localhost:8888
+        method: GET
     bypass:
   definition:
     taskSchedulers:
