@@ -1,14 +1,16 @@
 alatka.connection:
   route:
     inbound:
-      mocker_duplex:
-        enabled: false
+      mocker:
+        enabled: true
         poller: defaultPollerMetadata
-        className: com.alatka.test.MockMessage
-        methodName: test
+        #taskScheduler: defaultTaskScheduler
+        className: com.alatka.connection.test.support.MessageMocker
+        methodName: inbound
       tcp_simplex:
         enabled: false
       http:
+        enabled: false
         pathPatterns:
           - /test
         methods:
@@ -20,7 +22,11 @@ alatka.connection:
           type: direct
         type: all
     outbound:
+      mocker:
+        className: com.alatka.connection.test.support.MessageMocker
+        methodName: outbound
       http:
+        enabled: false
         url: http://localhost:8888
         method: GET
     bypass:
@@ -32,11 +38,11 @@ alatka.connection:
     pollerMetadatas:
       - id: defaultPollerMetadata
         taskExecutor: defaultTaskExecutor
-        maxMessagesPerPoll: 1000
+        maxMessagesPerPoll: 1
         trigger:
           type: periodic
           params:
-            period: 300
+            period: 3000
             fixedRate: true
     taskExecutors:
       - id: defaultTaskExecutor

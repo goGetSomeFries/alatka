@@ -11,13 +11,13 @@ import org.springframework.integration.http.config.EnableIntegrationGraphControl
  * Hello world!
  */
 @SpringBootApplication
-@EnableIntegrationGraphController
+//@EnableIntegrationGraphController
 public class App {
 
     public static void main(String[] args) {
         ConfigurableApplicationContext run = SpringApplication.run(App.class, args);
-        IntegrationGraphServer graphServer = run.getBean(IntegrationGraphServer.class);
-        Graph graph = graphServer.getGraph();
-        System.out.println(JsonUtil.objectToJson(graph));
+//        IntegrationGraphServer graphServer = run.getBean(IntegrationGraphServer.class);
+//        Graph graph = graphServer.getGraph();
+//        System.out.println(JsonUtil.objectToJson(graph));
     }
 }
