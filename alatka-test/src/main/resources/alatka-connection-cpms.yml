@@ -45,8 +45,8 @@ alatka.connection:
         queueCapacity: 5
         keepAliveSeconds: 60
         threadNamePrefix: alatka-connection-
-    # serializers:
-    #   - id: byteArrayLFSerializer
-    #     type: byteArraySingleTerminatorSerializer
-    #     params:
-    #       delimiter: 125
+    #serializers:
+    #  - id: byteArrayLFSerializer
+    #    type: byteArraySingleTerminatorSerializer
+    #    params:
+    #      delimiter: 125
