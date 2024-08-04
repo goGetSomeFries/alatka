@@ -4,7 +4,7 @@ alatka.connection:
       mocker:
         enabled: true
         poller: defaultPollerMetadata
-        #taskScheduler: defaultTaskScheduler
+        taskScheduler: defaultTaskScheduler
         className: com.alatka.connection.test.support.MessageMocker
         methodName: inbound
       tcp_simplex:
@@ -42,6 +42,7 @@ alatka.connection:
         trigger:
           type: periodic
           params:
+            initialDelay: 3000
             period: 3000
             fixedRate: true
     taskExecutors:
