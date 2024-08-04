@@ -17,6 +17,15 @@ alatka.connection:
           - GET
     processors:
       - handler:
+          type: custom
+          params:
+            className:
+        enabled: false
+      - handler:
+          type: logger
+          params:
+            level: INFO
+      - handler:
           type: passthrough
         channel:
           type: direct
