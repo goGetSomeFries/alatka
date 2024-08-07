@@ -44,7 +44,7 @@ alatka.connection:
       - id: defaultTaskScheduler
         poolSize: 3
         threadNamePrefix: alatka-connection-taskScheduler-
-    pollerMetadatas:
+    pollerMetadata:
       - id: defaultPollerMetadata
         taskExecutor: defaultTaskExecutor
         maxMessagesPerPoll: 1
