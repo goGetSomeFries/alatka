@@ -2,13 +2,13 @@ alatka.connection:
   route:
     inbound:
       mocker:
-        enabled: true
+        enabled: false
         poller: defaultPollerMetadata
         taskScheduler: defaultTaskScheduler
         className: com.alatka.connection.test.support.MessageMocker
         methodName: inbound
       tcp_simplex:
-        enabled: false
+        enabled: true
       http:
         enabled: false
         pathPatterns:
