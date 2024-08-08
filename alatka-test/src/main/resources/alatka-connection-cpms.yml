@@ -19,8 +19,8 @@ alatka.connection:
       - handler:
           type: custom
           params:
-            className:
-        enabled: false
+            className: com.alatka.test.DefaultCustomHandler
+        enabled: true
       - handler:
           type: logger
           params:
