@@ -9,6 +9,11 @@ alatka.connection:
         methodName: inbound
       tcp_simplex:
         enabled: true
+        port: 19999
+        serializer: fallback@byteArrayCrLfSerializer
+        deserializer: fallback@byteArrayCrLfSerializer
+        tcpMessageMapper: defaultTcpMessageMapper
+        taskExecutor: defaultTaskScheduler
       http:
         enabled: false
         pathPatterns:
@@ -61,6 +66,9 @@ alatka.connection:
         queueCapacity: 5
         keepAliveSeconds: 60
         threadNamePrefix: alatka-connection-
+    tcpMessageMappers:
+      - id: defaultTcpMessageMapper
+        className: com.alatka.connection.socket.support.PassThroughBytesMessageMapper
     #serializers:
     #  - id: byteArrayLFSerializer
     #    type: byteArraySingleTerminatorSerializer
