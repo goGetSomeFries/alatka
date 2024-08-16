@@ -5,13 +5,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.messaging.Message;
 
-public class DefaultCustomHandler implements CustomHandler {
+public class DefaultCustomHandler implements CustomHandler<Object, Object> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Override
-    public Message<?> execute(Message<?> message) {
+    public Object doExecute(Message<Object> message) {
         logger.info("===============================================================");
-        return message;
+        return message.getPayload();
     }
 }
