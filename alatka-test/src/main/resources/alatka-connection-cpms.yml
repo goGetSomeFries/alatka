@@ -6,7 +6,6 @@ alatka.connection:
         poller: defaultPollerMetadata
         taskScheduler: defaultTaskScheduler
         className: com.alatka.connection.test.support.MessageMocker
-        methodName: inbound
       tcp_simplex:
         enabled: false
         port: 19999
@@ -38,7 +37,6 @@ alatka.connection:
     outbound:
       mocker:
         className: com.alatka.connection.test.support.MessageMocker
-        methodName: outbound
       http:
         enabled: false
         url: http://localhost:8888
