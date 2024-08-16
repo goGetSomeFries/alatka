@@ -1,16 +1,17 @@
 package com.alatka.framework.temp.controller;
 
 import com.alatka.messages.context.MessageDefinitionContext;
-import com.alatka.messages.definition.DatabaseMessageDefinitionBuilder;
-import com.alatka.messages.definition.FixedDatabaseMessageDefinitionBuilder;
 import com.alatka.messages.definition.IsoDatabaseMessageDefinitionBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.sql.DataSource;
 
+
+@Profile(value = "local1")
 @RestController
 @RequestMapping("/test")
 public class TestController {

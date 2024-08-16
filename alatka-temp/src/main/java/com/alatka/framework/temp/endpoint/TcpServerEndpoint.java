@@ -18,20 +18,20 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 @Configuration
-public class TcpEndpoint {
+public class TcpServerEndpoint {
 
     @Bean
     public TcpInboundGateway tcpInboundGateway() throws Exception {
         TcpInboundGateway gateway = new TcpInboundGateway();
         gateway.setClientMode(false);
-        gateway.setConnectionFactory(factoryBean().getObject());
+        gateway.setConnectionFactory(tcpInboundFactoryBean().getObject());
         gateway.setRequestChannelName("requestChannel");
         gateway.setReplyChannelName("replyChannel");
         return gateway;
     }
 
     @Bean
-    public TcpConnectionFactoryFactoryBean factoryBean() {
+    public TcpConnectionFactoryFactoryBean tcpInboundFactoryBean() {
         TcpConnectionFactoryFactoryBean factoryBean = new TcpConnectionFactoryFactoryBean();
         factoryBean.setType("server");
         factoryBean.setPort(9999);
@@ -59,16 +59,16 @@ public class TcpEndpoint {
     }
 
     @Bean
-    public MessageChannel requestChannel() {
+    public MessageChannel tcpInboundRequestChannel() {
         return new DirectChannel();
     }
 
     @Bean
-    public MessageChannel replyChannel() {
+    public MessageChannel tcpInboundReplyChannel() {
         return new DirectChannel();
     }
 
-    @Transformer(inputChannel = "requestChannel", outputChannel = "replyChannel")
+    @Transformer(inputChannel = "tcpInboundRequestChannel", outputChannel = "tcpInboundReplyChannel")
     public byte[] transformer(byte[] payload) throws InterruptedException {
         System.out.println(new String(payload));
         Thread.sleep(100L);
