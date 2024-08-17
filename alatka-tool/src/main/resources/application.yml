@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: alatka-tool
+  profiles:
+    active: local,config
+server:
+  port: 8081

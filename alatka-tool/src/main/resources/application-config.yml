@@ -1,0 +1,24 @@
+alatka:
+  tool:
+    tcp-outbound:
+      enabled: true
+      simplex: true
+      clientMode: true
+      singleUse: false
+      host: localhost
+      port: 19999
+      connectionTimeout: 2000
+      soTimeout: 5000
+      pollerMetadata:
+        maxMessagesPerPoll: 1
+        trigger:
+          initialDelay: 3000
+          period: 3000
+          fixedRate: true
+      taskExecutor:
+        corePoolSize: 2
+        maxPoolSize: 10
+        queueCapacity: 1
+        keepAliveSeconds: 60
+        threadNamePrefix: alatka-tool-
+

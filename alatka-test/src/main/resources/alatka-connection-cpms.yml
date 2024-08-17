@@ -2,12 +2,12 @@ alatka.connection:
   route:
     inbound:
       mocker:
-        enabled: true
+        enabled: false
         poller: defaultPollerMetadata
         taskScheduler: defaultTaskScheduler
         className: com.alatka.connection.test.support.MessageMocker
       tcp_simplex:
-        enabled: false
+        enabled: true
         port: 19999
         serializer: fallback@byteArrayCrLfSerializer
         deserializer: fallback@byteArrayCrLfSerializer

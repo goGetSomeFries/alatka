@@ -1,6 +1,5 @@
-package com.alatka.framework.temp.endpoint;
+package com.alatka.framework.tool.endpoint;
 
-import com.alibaba.druid.filter.config.ConfigTools;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.annotation.Transformer;
@@ -18,7 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 @Configuration
-public class TcpServerEndpoint {
+public class TcpInboundEndpoint {
 
     @Bean
     public TcpInboundGateway tcpInboundGateway() throws Exception {
