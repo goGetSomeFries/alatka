@@ -26,6 +26,7 @@
     <!-- 本地环境 -->
     <springProfile name="local">
         <logger name="com.alatka.messages" level="DEBUG"/>
+        <logger name="org.springframework" level="DEBUG"/>
         <root level="INFO">
             <appender-ref ref="STDOUT"/>
         </root>

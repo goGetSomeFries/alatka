@@ -9,6 +9,7 @@ alatka.connection:
       tcp_simplex:
         enabled: true
         port: 19999
+        readTimeout: 40000
         serializer: fallback@byteArrayCrLfSerializer
         deserializer: fallback@byteArrayCrLfSerializer
         tcpMessageMapper: defaultTcpMessageMapper
