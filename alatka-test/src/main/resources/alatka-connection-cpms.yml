@@ -40,11 +40,11 @@ alatka.connection:
         enabled: false
         className: com.alatka.connection.test.support.MessageMocker
       http:
-        enabled: false
+        enabled: true
         url: http://localhost:8888
         method: GET
       tcp_simplex:
-        enabled: true
+        enabled: false
         host: localhost
         port: 19999
         serializer: fallback@byteArrayCrLfSerializer
@@ -65,7 +65,7 @@ alatka.connection:
           type: periodic
           params:
             initialDelay: 3000
-            period: 3000
+            period: 300000
             fixedRate: true
     taskExecutors:
       - id: defaultTaskExecutor
