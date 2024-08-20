@@ -13,7 +13,7 @@
         <!-- 同alatka pom.xml project.parent.version -->
         <spring-boot-version>2.7.18</spring-boot-version>
         <reflections-version>0.10.2</reflections-version>
-        <alatka-connection-version>0.1.0-SNAPSHOT</alatka-connection-version>
+        <alatka-connection-version>0.1.0</alatka-connection-version>
         <alatka-messages-version>1.0.2</alatka-messages-version>
     </properties>
 
