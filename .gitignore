@@ -1,7 +1,8 @@
-alatka-messages.wiki/
 alatka-messages/
 alatka-connection/
-alatka-gateway/
+alatka-support/
+alatka-test/
+alatka-tool/
 **/.flattened-pom.xml
 logs/
 HELP.md
