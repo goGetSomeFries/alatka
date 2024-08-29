@@ -2,7 +2,7 @@ alatka.connection:
   route:
     inbound:
       mocker:
-        enabled: true
+        enabled: false
         poller: defaultPollerMetadata
         taskScheduler: defaultTaskScheduler
         className: com.alatka.connection.test.support.MessageMocker
@@ -15,11 +15,12 @@ alatka.connection:
         tcpMessageMapper: defaultTcpMessageMapper
         taskExecutor: defaultTaskScheduler
       http:
-        enabled: false
+        enabled: true
         pathPatterns:
           - /test
         methods:
           - GET
+          - POST
     processors:
       - handler:
           type: custom

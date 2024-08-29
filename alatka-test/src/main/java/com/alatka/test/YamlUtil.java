@@ -1,11 +1,8 @@
 package com.alatka.test;
 
-import com.alatka.connection.core.model.RootModel;
-import com.alatka.connection.core.module.DefinitionModuleBuilder;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import org.springframework.core.io.ClassPathResource;
 
 import java.io.File;
 import java.io.IOException;
