@@ -1,39 +1,25 @@
-## TODO
+## 项目介绍
 
-- validate为验证gateway.yml配置是否完整还是构建组件时是否完整
-- JavaUtils
-- upstream 多个接收组件
-- 封装alatka-gateway-ip.pom alatka-gateway-http.pom ...
-- 解析gateway.yml逻辑重构
-- 项目结构重构
-- 系统监控
-- 单元测试
-- 同步转异步 响应
+项目开发父pom，包括`alatka-connection`、`alatka-messages`、`alatka-dependencies`三个子模块
 
-## maven引入方式
+## 版本对应关系
 
-### parent引入
-
-parent引入会导入`spring-boot-starter-parent.pom`，使用`spring-boot-starter-parent`中的springboot版本、相关插件、配置及依赖，适用于项目无parent引入的情况。
-
-```
-<parent>
-    <artifactId>alatka</artifactId>
-    <groupId>com.alatka</groupId>
-    <version>x.x.x</version>
-</parent>
-```
-
-### import引入
-
-import引入只会`alatka.pom`和`spring-boot-starter-parent.pom`
-
-``` 
-<dependency>
-    <artifactId>alatka</artifactId>
-    <groupId>com.alatka</groupId>
-    <version>x.x.x</version>
-    <type>pom</type>
-    <scope>import</scope>
-</dependency>
-```
+| alatka | alatka-dependencies | alatka-messages | alatka-connection |
+|:------:|:-------------------:|:---------------:|:-----------------:|
+| 1.0.6  |        1.0.6        |      1.0.2      |       0.4.0       |
+| 1.0.5  |        1.0.5        |      1.0.2      |       0.3.0       |
+| 1.0.4  |        1.0.4        |      1.0.2      |       0.2.0       |
+| 1.0.3  |        1.0.3        |      1.0.2      |       0.1.0       |
+| 1.0.2  |        1.0.2        |      1.0.2      |         /         |
+| 1.0.1  |        1.0.1        |      1.0.1      |         /         |
+| 1.0.0  |        1.0.0        |      1.0.0      |         /         |
+| 0.2.3  |        0.2.3        |      0.2.3      |         /         |
+| 0.2.2  |        0.2.2        |      0.2.2      |         /         |
+| 0.2.1  |        0.2.1        |      0.2.1      |         /         |
+| 0.2.0  |        0.2.0        |      0.2.0      |         /         |
+| 0.1.5  |        0.1.5        |      0.1.5      |         /         |
+| 0.1.4  |        0.1.4        |      0.1.4      |         /         |
+| 0.1.3  |        0.1.3        |      0.1.3      |         /         |
+| 0.1.2  |        0.1.2        |      0.1.2      |         /         |
+| 0.1.1  |        0.1.1        |      0.1.1      |         /         |
+| 0.1.0  |        0.1.0        |      0.1.0      |         /         | 

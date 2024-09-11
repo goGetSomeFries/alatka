@@ -16,7 +16,7 @@
     <version>1.0.6</version>
 
     <modules>
-<!--        <module>alatka-messages</module>-->
+        <module>alatka-messages</module>
         <module>alatka-dependencies</module>
         <module>alatka-connection</module>
     </modules>
