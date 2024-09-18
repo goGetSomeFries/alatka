@@ -1,6 +1,6 @@
 alatka-messages/
 alatka-connection/
-alatka-support/
+alatka-rule/
 alatka-test/
 alatka-tool/
 **/.flattened-pom.xml
