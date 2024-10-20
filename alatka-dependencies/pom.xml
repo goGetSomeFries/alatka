@@ -7,17 +7,18 @@
     <groupId>com.alatka</groupId>
     <artifactId>alatka-dependencies</artifactId>
     <packaging>pom</packaging>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 
     <properties>
         <!-- 同alatka pom.xml project.parent.version -->
         <spring-boot-version>2.7.18</spring-boot-version>
+        <spring-data-redis>2.3.9.RELEASE</spring-data-redis>
         <guava-version>33.3.0-jre</guava-version>
         <aviator-version>5.4.3</aviator-version>
         <reflections-version>0.10.2</reflections-version>
         <jmh-version>1.37</jmh-version>
         <alatka-connection-version>0.4.0</alatka-connection-version>
-        <alatka-rule-version>0.2.0</alatka-rule-version>
+        <alatka-rule-version>0.3.0</alatka-rule-version>
         <alatka-messages-version>1.0.3</alatka-messages-version>
     </properties>
 
@@ -29,6 +30,11 @@
                 <version>${spring-boot-version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.data</groupId>
+                <artifactId>spring-data-redis</artifactId>
+                <version>${spring-data-redis}</version>
             </dependency>
             <dependency>
                 <groupId>com.google.guava</groupId>
