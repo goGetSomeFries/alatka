@@ -7,7 +7,7 @@
     <groupId>com.alatka</groupId>
     <artifactId>alatka-dependencies</artifactId>
     <packaging>pom</packaging>
-    <version>1.58.0-jdk17</version>
+    <version>1.59.0-jdk17</version>
 
     <properties>
         <!-- 同alatka pom.xml project.parent.version -->
@@ -19,7 +19,7 @@
         <reflections-version>0.10.2</reflections-version>
         <jmh-version>1.37</jmh-version>
         <alatka-connection-version>0.24.0</alatka-connection-version>
-        <alatka-rule-version>2.11.0-jdk17</alatka-rule-version>
+        <alatka-rule-version>2.12.0-jdk17</alatka-rule-version>
         <alatka-messages-version>3.7.1-jdk17</alatka-messages-version>
     </properties>
 
@@ -88,6 +88,11 @@
                 <groupId>org.webjars.npm</groupId>
                 <artifactId>bootstrap-icons</artifactId>
                 <version>1.13.1</version>
+            </dependency>
+            <dependency>
+                <groupId>org.webjars.npm</groupId>
+                <artifactId>tom-select</artifactId>
+                <version>2.0.0</version>
             </dependency>
             <dependency>
                 <groupId>org.webjars.npm</groupId>
