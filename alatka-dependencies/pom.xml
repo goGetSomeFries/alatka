@@ -7,7 +7,7 @@
     <groupId>com.alatka</groupId>
     <artifactId>alatka-dependencies</artifactId>
     <packaging>pom</packaging>
-    <version>1.62.0-jdk17</version>
+    <version>1.63.0-jdk17</version>
 
     <properties>
         <!-- 同alatka pom.xml project.parent.version -->
@@ -18,8 +18,15 @@
         <aviator-version>5.4.3</aviator-version>
         <reflections-version>0.10.2</reflections-version>
         <jmh-version>1.37</jmh-version>
+        <webjars-locator-version>0.52</webjars-locator-version>
+        <jquery-version>3.7.1</jquery-version>
+        <interactjs-version>1.10.27</interactjs-version>
+        <bootstrap-version>5.3.3</bootstrap-version>
+        <bootstrap-icons-version>1.13.1</bootstrap-icons-version>
+        <bootstrap-table-version>1.24.1</bootstrap-table-version>
+        <tom-select-version>2.0.0</tom-select-version>
         <alatka-connection-version>0.24.0</alatka-connection-version>
-        <alatka-rule-version>2.13.0-jdk17</alatka-rule-version>
+        <alatka-rule-version>2.14.0-jdk17</alatka-rule-version>
         <alatka-messages-version>3.9.0-jdk17</alatka-messages-version>
     </properties>
 
@@ -72,37 +79,37 @@
             <dependency>
                 <groupId>org.webjars</groupId>
                 <artifactId>webjars-locator</artifactId>
-                <version>0.52</version>
+                <version>${webjars-locator-version}</version>
             </dependency>
             <dependency>
                 <groupId>org.webjars</groupId>
                 <artifactId>jquery</artifactId>
-                <version>3.7.1</version>
+                <version>${jquery-version}</version>
             </dependency>
             <dependency>
                 <groupId>org.webjars.npm</groupId>
                 <artifactId>interactjs</artifactId>
-                <version>1.10.27</version>
+                <version>${interactjs-version}</version>
             </dependency>
             <dependency>
                 <groupId>org.webjars</groupId>
                 <artifactId>bootstrap</artifactId>
-                <version>5.3.3</version>
+                <version>${bootstrap-version}</version>
             </dependency>
             <dependency>
                 <groupId>org.webjars.npm</groupId>
                 <artifactId>bootstrap-icons</artifactId>
-                <version>1.13.1</version>
+                <version>${bootstrap-icons-version}</version>
             </dependency>
             <dependency>
                 <groupId>org.webjars.npm</groupId>
                 <artifactId>tom-select</artifactId>
-                <version>2.0.0</version>
+                <version>${tom-select-version}</version>
             </dependency>
             <dependency>
                 <groupId>org.webjars.npm</groupId>
                 <artifactId>bootstrap-table</artifactId>
-                <version>1.24.1</version>
+                <version>${bootstrap-table-version}</version>
             </dependency>
 
             <!-- connection -->
