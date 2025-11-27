@@ -7,7 +7,7 @@
     <groupId>com.alatka</groupId>
     <artifactId>alatka-dependencies</artifactId>
     <packaging>pom</packaging>
-    <version>1.63.0-jdk17</version>
+    <version>1.64.0-jdk17</version>
 
     <properties>
         <!-- 同alatka pom.xml project.parent.version -->
@@ -21,12 +21,13 @@
         <webjars-locator-version>0.52</webjars-locator-version>
         <jquery-version>3.7.1</jquery-version>
         <interactjs-version>1.10.27</interactjs-version>
+        <highlightjs-version>11.11.1</highlightjs-version>
         <bootstrap-version>5.3.3</bootstrap-version>
         <bootstrap-icons-version>1.13.1</bootstrap-icons-version>
         <bootstrap-table-version>1.24.1</bootstrap-table-version>
         <tom-select-version>2.0.0</tom-select-version>
         <alatka-connection-version>0.24.0</alatka-connection-version>
-        <alatka-rule-version>2.14.0-jdk17</alatka-rule-version>
+        <alatka-rule-version>2.15.0-jdk17</alatka-rule-version>
         <alatka-messages-version>3.9.0-jdk17</alatka-messages-version>
     </properties>
 
@@ -90,6 +91,11 @@
                 <groupId>org.webjars.npm</groupId>
                 <artifactId>interactjs</artifactId>
                 <version>${interactjs-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.webjars</groupId>
+                <artifactId>highlightjs</artifactId>
+                <version>${highlightjs-version}</version>
             </dependency>
             <dependency>
                 <groupId>org.webjars</groupId>
@@ -183,6 +189,11 @@
             <dependency>
                 <groupId>com.alatka.rule</groupId>
                 <artifactId>alatka-rule-core</artifactId>
+                <version>${alatka-rule-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.rule</groupId>
+                <artifactId>alatka-rule-example</artifactId>
                 <version>${alatka-rule-version}</version>
             </dependency>
             <dependency>
