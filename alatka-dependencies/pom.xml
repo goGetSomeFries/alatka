@@ -7,7 +7,7 @@
     <groupId>com.alatka</groupId>
     <artifactId>alatka-dependencies</artifactId>
     <packaging>pom</packaging>
-    <version>1.64.0-jdk17</version>
+    <version>1.65.0-jdk17</version>
 
     <properties>
         <!-- 同alatka pom.xml project.parent.version -->
@@ -28,7 +28,7 @@
         <tom-select-version>2.0.0</tom-select-version>
         <alatka-connection-version>0.24.0</alatka-connection-version>
         <alatka-rule-version>2.15.0-jdk17</alatka-rule-version>
-        <alatka-messages-version>3.9.0-jdk17</alatka-messages-version>
+        <alatka-messages-version>3.10.0-jdk17</alatka-messages-version>
     </properties>
 
     <dependencyManagement>
@@ -178,6 +178,11 @@
             <dependency>
                 <groupId>com.alatka.messages</groupId>
                 <artifactId>alatka-messages-admin</artifactId>
+                <version>${alatka-messages-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.messages</groupId>
+                <artifactId>alatka-messages-example</artifactId>
                 <version>${alatka-messages-version}</version>
             </dependency>
             <dependency>
