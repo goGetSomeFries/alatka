@@ -4,10 +4,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.alatka</groupId>
+    <parent>
+        <artifactId>alatka</artifactId>
+        <groupId>com.alatka</groupId>
+        <version>${revision}</version>
+    </parent>
+
     <artifactId>alatka-dependencies</artifactId>
     <packaging>pom</packaging>
-    <version>1.67.0-jdk17</version>
 
     <properties>
         <!-- 同alatka pom.xml project.parent.version -->
@@ -26,9 +30,9 @@
         <bootstrap-icons-version>1.13.1</bootstrap-icons-version>
         <bootstrap-table-version>1.24.1</bootstrap-table-version>
         <tom-select-version>2.0.0</tom-select-version>
-        <alatka-connection-version>0.24.0-jdk17</alatka-connection-version>
-        <alatka-rule-version>2.15.0-jdk17</alatka-rule-version>
-        <alatka-messages-version>3.11.0-jdk17</alatka-messages-version>
+        <alatka-connection-version>0.25.0-jdk17</alatka-connection-version>
+        <alatka-rule-version>2.16.0-jdk17</alatka-rule-version>
+        <alatka-messages-version>3.12.0-jdk17</alatka-messages-version>
     </properties>
 
     <dependencyManagement>
@@ -218,4 +222,23 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <configuration>
+                    <flattenMode>bom</flattenMode>
+                    <pomElements>
+                        <properties>keep</properties>
+                        <description>remove</description>
+                        <url>remove</url>
+                        <developers>remove</developers>
+                        <scm>remove</scm>
+                    </pomElements>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
