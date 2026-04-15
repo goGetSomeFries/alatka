@@ -27,7 +27,7 @@
     </modules>
 
     <properties>
-        <alatka-version>1.69.0</alatka-version>
+        <alatka-version>1.70.0</alatka-version>
         <revision>${alatka-version}</revision>
         <flattern-version>1.7.3</flattern-version>
     </properties>
