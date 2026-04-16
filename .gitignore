@@ -4,6 +4,7 @@ alatka-rule/
 alatka-test/
 alatka-tool/
 **/.flattened-pom.xml
+.attach_pid*
 logs/
 HELP.md
 target/
