@@ -17,7 +17,7 @@
         <alatka-connection-version>0.25.0</alatka-connection-version>
         <alatka-rule-version>2.19.0</alatka-rule-version>
         <alatka-messages-version>3.14.0</alatka-messages-version>
-        <alatka-batch-version>0.4.0</alatka-batch-version>
+        <alatka-batch-version>0.5.0</alatka-batch-version>
         <!-- 同alatka pom.xml project.parent.version -->
         <spring-boot-version>2.7.18</spring-boot-version>
         <spring-data-redis>2.3.9.RELEASE</spring-data-redis>
