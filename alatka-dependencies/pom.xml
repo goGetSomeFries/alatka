@@ -15,7 +15,7 @@
 
     <properties>
         <alatka-connection-version>0.25.0</alatka-connection-version>
-        <alatka-rule-version>2.19.0</alatka-rule-version>
+        <alatka-rule-version>2.20.0</alatka-rule-version>
         <alatka-messages-version>3.14.0</alatka-messages-version>
         <alatka-batch-version>0.5.0</alatka-batch-version>
         <!-- 同alatka pom.xml project.parent.version -->
