@@ -17,7 +17,7 @@
         <alatka-connection-version>0.25.0</alatka-connection-version>
         <alatka-rule-version>2.20.0</alatka-rule-version>
         <alatka-messages-version>3.14.0</alatka-messages-version>
-        <alatka-batch-version>0.5.0</alatka-batch-version>
+        <alatka-batch-version>0.6.0</alatka-batch-version>
         <!-- 同alatka pom.xml project.parent.version -->
         <spring-boot-version>2.7.18</spring-boot-version>
         <spring-data-redis>2.3.9.RELEASE</spring-data-redis>
@@ -33,6 +33,7 @@
         <bootstrap-version>5.3.3</bootstrap-version>
         <bootstrap-icons-version>1.13.1</bootstrap-icons-version>
         <bootstrap-table-version>1.24.1</bootstrap-table-version>
+        <flatpickr-version>4.6.13</flatpickr-version>
         <tom-select-version>2.0.0</tom-select-version>
         <mxgraph-version>4.2.2</mxgraph-version>
     </properties>
@@ -125,6 +126,11 @@
             </dependency>
             <dependency>
                 <groupId>org.webjars.npm</groupId>
+                <artifactId>flatpickr</artifactId>
+                <version>${flatpickr-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.webjars.npm</groupId>
                 <artifactId>mxgraph</artifactId>
                 <version>${mxgraph-version}</version>
             </dependency>
@@ -158,6 +164,16 @@
             <dependency>
                 <groupId>com.alatka.batch.param</groupId>
                 <artifactId>alatka-batch-param-admin</artifactId>
+                <version>${alatka-batch-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.batch.monitor</groupId>
+                <artifactId>alatka-batch-monitor</artifactId>
+                <version>${alatka-batch-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.batch.monitor</groupId>
+                <artifactId>alatka-batch-monitor-admin</artifactId>
                 <version>${alatka-batch-version}</version>
             </dependency>
             <!-- connection -->
