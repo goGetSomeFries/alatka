@@ -17,7 +17,7 @@
         <alatka-connection-version>0.25.0-jdk17</alatka-connection-version>
         <alatka-rule-version>2.20.0-jdk17</alatka-rule-version>
         <alatka-messages-version>3.14.0-jdk17</alatka-messages-version>
-        <alatka-batch-version>0.6.0-jdk17</alatka-batch-version>
+        <alatka-batch-version>0.7.0-jdk17</alatka-batch-version>
         <!-- 同alatka pom.xml project.parent.version -->
         <spring-boot-version>3.5.4</spring-boot-version>
         <spring-data-redis>3.5.2</spring-data-redis>
@@ -145,6 +145,18 @@
                 <groupId>com.alatka.batch</groupId>
                 <artifactId>alatka-batch-example</artifactId>
                 <version>${alatka-batch-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.batch</groupId>
+                <artifactId>alatka-batch-bundle</artifactId>
+                <version>${alatka-batch-version}</version>
+                <type>pom</type>
+            </dependency>
+            <dependency>
+                <groupId>com.alatka.batch</groupId>
+                <artifactId>alatka-batch-admin-bundle</artifactId>
+                <version>${alatka-batch-version}</version>
+                <type>pom</type>
             </dependency>
             <dependency>
                 <groupId>com.alatka.batch.flow</groupId>
