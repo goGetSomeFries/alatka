@@ -16,7 +16,7 @@
     <properties>
         <alatka-connection-version>0.25.0-jdk17</alatka-connection-version>
         <alatka-rule-version>2.22.0-jdk17</alatka-rule-version>
-        <alatka-messages-version>3.17.0-jdk17</alatka-messages-version>
+        <alatka-messages-version>3.18.0-jdk17</alatka-messages-version>
         <alatka-batch-version>0.11.0-jdk17</alatka-batch-version>
         <!-- 同alatka pom.xml project.parent.version -->
         <spring-boot-version>3.5.4</spring-boot-version>
