@@ -1,4 +1,4 @@
-name: Build And Publish Snapshot
+name: Publish Snapshot
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
       - name: Validate Snapshot Version
         id: validateVersion
         run: |
-          VERSION=$(mvn -q help:evaluate -Dexpression=project.version -DforceStdout)
+          VERSION=$(mvn -q help:evaluate -Dexpression=project.version -DforceStdout -s "$GITHUB_WORKSPACE"/settings.xml)
           if [[ "$VERSION" == *-SNAPSHOT ]]; then
             echo "is_snapshot=true" >> "$GITHUB_OUTPUT"
           else
@@ -43,7 +43,7 @@ jobs:
 
       - name: Test with Maven
         if: steps.validateVersion.outputs.is_snapshot == 'true'
-        run: mvn -B test
+        run: mvn -B test -s "$GITHUB_WORKSPACE"/settings.xml
 
       - name: Publish to GitHub Packages
         if: steps.validateVersion.outputs.is_snapshot == 'true'

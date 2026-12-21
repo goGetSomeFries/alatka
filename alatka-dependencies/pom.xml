@@ -15,7 +15,7 @@
 
     <properties>
         <alatka-connection-version>0.25.0</alatka-connection-version>
-        <alatka-rule-version>2.23.0</alatka-rule-version>
+        <alatka-rule-version>2.24.0</alatka-rule-version>
         <alatka-messages-version>3.23.0</alatka-messages-version>
         <alatka-batch-version>0.11.0</alatka-batch-version>
         <!-- 同alatka pom.xml project.parent.version -->
@@ -135,6 +135,11 @@
                 <version>${mxgraph-version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.alatka</groupId>
+                <artifactId>alatka-admin-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
             <!-- batch -->
             <dependency>
                 <groupId>com.alatka.batch</groupId>
