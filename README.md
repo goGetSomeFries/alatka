@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat&logo=mit&logoColor=white)](LICENSE)
 [![JDK](https://img.shields.io/badge/JDK-17+-orange?style=flat)]()
-[![Version](https://img.shields.io/badge/version-2.0.0--jdk17-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka/tree/master-jdk17)
+[![Version](https://img.shields.io/badge/version-2.1.0--jdk17-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka/tree/master-jdk17)
 [![Publish Release](https://github.com/goGetSomeFries/alatka/actions/workflows/publish-release.yml/badge.svg)](https://github.com/goGetSomeFries/alatka/actions/workflows/publish-release.yml)
 [![Publish Snapshot](https://github.com/goGetSomeFries/alatka/actions/workflows/publish-snapshot.yml/badge.svg)](https://github.com/goGetSomeFries/alatka/actions/workflows/publish-snapshot.yml)
 [![Aliyun Packages](https://img.shields.io/badge/Maven%20Repository-Aliyun%20Packages-orange?logo=alibabacloud)](https://packages.aliyun.com)
@@ -91,6 +91,7 @@
 
 | alatka<br>alatka-dependencies<br>alatka-admin-common | alatka-messages | alatka-connection |  alatka-rule   |  alatka-batch  |
 |:----------------------------------------------------:|:---------------:|:-----------------:|:--------------:|:--------------:|
+|                    `2.1.0-jdk17`                     | `3.24.0-jdk17`  |  `0.25.0-jdk17`   | `2.24.0-jdk17` | `0.11.0-jdk17` |
 |                    `2.0.0-jdk17`                     | `3.23.0-jdk17`  |  `0.25.0-jdk17`   | `2.24.0-jdk17` | `0.11.0-jdk17` |
 |                    `1.92.0-jdk17`                    | `3.23.0-jdk17`  |  `0.25.0-jdk17`   | `2.23.0-jdk17` | `0.11.0-jdk17` |
 |                    `1.91.0-jdk17`                    | `3.22.0-jdk17`  |  `0.25.0-jdk17`   | `2.23.0-jdk17` | `0.11.0-jdk17` |
