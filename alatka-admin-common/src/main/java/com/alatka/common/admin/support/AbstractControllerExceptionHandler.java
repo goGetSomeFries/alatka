@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 public abstract class AbstractControllerExceptionHandler {
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     /**
      * 处理@RequestBody/@ModelAttribute标记的参数@Valid校验错误抛出的异常
