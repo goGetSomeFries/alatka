@@ -28,9 +28,10 @@
     </modules>
 
     <properties>
-        <alatka-version>2.1.0-jdk17</alatka-version>
+        <alatka-version>2.2.0-jdk17</alatka-version>
         <revision>${alatka-version}</revision>
         <flattern-version>1.7.3</flattern-version>
+        <jacoco-version>0.8.12</jacoco-version>
     </properties>
 
     <build>
@@ -57,6 +58,26 @@
                             <phase>clean</phase>
                             <goals>
                                 <goal>clean</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco-version}</version>
+                    <executions>
+                        <execution>
+                            <id>prepare-agent</id>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                            </goals>
+                        </execution>
+                        <execution>
+                            <id>report</id>
+                            <phase>test</phase>
+                            <goals>
+                                <goal>report</goal>
                             </goals>
                         </execution>
                     </executions>
