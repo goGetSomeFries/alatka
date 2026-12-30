@@ -1,9 +1,23 @@
 function initTable() {
     $("#resetButton").off('click').on('click', function () {
         const $searchForm = $("#searchForm");
+        const cache = {};
+
+        $searchForm.find(".is-readonly").each(function () {
+            const key = this.name || this.id;
+            cache[key] = $(this).val();
+        });
+
         $searchForm[0].reset();
+        $searchForm.find(".is-readonly").each(function () {
+            const key = this.name || this.id;
+            if (cache[key] !== undefined) {
+                $(this).val(cache[key]);
+            }
+        });
+
         $searchForm.find('select').each(function () {
-            if (this.tomselect) {
+            if (this.tomselect && !this.tomselect.isLocked) {
                 this.tomselect.clear();
                 const initValue = $(this).data('alk-init-value');
                 if (initValue) {
@@ -124,7 +138,7 @@ function showEditModal(url, created) {
     } else {
         const selection = $('#dataTable').bootstrapTable('getSelections');
         if (selection.length !== 1) {
-            showWarningToast("请选择一条记录进行编辑");
+            showWarningToast("请选择一条记录");
             return;
         }
 

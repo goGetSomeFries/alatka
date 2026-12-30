@@ -28,7 +28,7 @@
     </modules>
 
     <properties>
-        <alatka-version>2.2.0-jdk17</alatka-version>
+        <alatka-version>2.3.0-jdk17-SNAPSHOT</alatka-version>
         <revision>${alatka-version}</revision>
         <flattern-version>1.7.3</flattern-version>
         <jacoco-version>0.8.12</jacoco-version>
